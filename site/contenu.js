@@ -1,4 +1,5 @@
 // Le Voyage de Pli : tout ce qui se lit et se montre, hors de la page elle-même. C'est ici qu'on change un texte ou un extrait.
+// Les autres langues (en.html, contenu-en.js…) se fabriquent : textes dans atelier/textes/langues/site.txt, puis atelier/scripts/site_langues.py.
 // Les médias portent le nom écrit en premier : images/g-vol.webp, videos/g-vol.mp4… Ils sortent d'atelier/scripts/site.py.
 
 // La galerie de l'accueil, dans l'ordre. ou : l'endroit où Pli se tient dans l'image, en largeur ; il sert aux écrans en hauteur.
@@ -52,3 +53,15 @@ const OBJETS = {
   bug: { question: "Ce qui s'est passé", oubli: "Raconte ce qui s'est passé." },
 };
 const NOTES = ["Pas du tout", "Un peu", "Bien", "Beaucoup", "Énormément"];
+
+// Les petites phrases de script.js
+const MOTS = {
+  lancer: "Lancer la galerie",
+  pause: "Mettre la galerie en pause",
+  sur: "sur",
+  ailleurs: "Pli se joue sur un Mac : ouvre cette page sur le tien pour le télécharger. Voici ce qui t'y attend.",
+  quandMeme: "Télécharger quand même",
+  part: "Ça part…",
+  recu: "Bien reçu ! Merci, le courrier passe toujours.",
+  rate: "Ton avis n'est pas parti. Il est gardé ici : réessaie dans un moment.",
+};

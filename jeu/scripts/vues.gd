@@ -11,6 +11,9 @@ func _ready() -> void:
 	var fl := Flanelle.new(m)
 	add_child(fl)
 	fl.montrer(Jeu.arg("flanelle", "1") == "1")
+	m.ecriteaux(m.poses.Panneau, 0)  # langue=en : les panneaux traduits
+	m.ecriteaux(fl.poses.Panneau, 5)
+	m.enseignes()
 	for q: TeteIle in [m.tete, fl.tete]:  # tete=1 : éveillée, tournée vers le large ; tete=0 : éveillée, de notre côté
 		if Jeu.arg("tete") != "":
 			q.paupiere.rotation.z = 1.45

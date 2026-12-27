@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le Voyage de Pli : une aventure gratuite, née sur Mac</title>
-<meta name="description" content="Tu es Pli, renard et facteur. Une aventure mignonne et gratuite pour Mac : l'histoire en 1 h, tout le jeu en 2 h, au clavier et au pad tactile. Disponible maintenant.">
+<meta name="description" content="Tu es Pli, renard et facteur. Une aventure mignonne et gratuite pour Mac, en quatre langues : l'histoire en 1 h, tout le jeu en 2 h, au clavier et au pad tactile. Disponible maintenant.">
+<link rel="alternate" hreflang="fr" href="fr">
+<link rel="alternate" hreflang="en" href="en">
+<link rel="alternate" hreflang="es" href="es">
+<link rel="alternate" hreflang="de" href="de">
 <meta name="theme-color" content="#3a2433">
 <meta property="og:title" content="Le Voyage de Pli">
 <meta property="og:description" content="Un renard facteur, deux îles vivantes, et des cauchemars à renvoyer au lit. Gratuit, disponible maintenant sur Mac.">
@@ -31,6 +35,12 @@
     <a href="#avis">Ton avis</a>
   </nav>
   <button class="musique" id="musique" type="button" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Musique</span></button>
+  <div class="langues" role="group" aria-label="Langue du site">
+    <a href="fr" lang="fr" hreflang="fr" aria-current="true"><img src="images/drapeau-fr.webp" alt="Français" title="Français" width="208" height="152"></a>
+    <a href="en" lang="en" hreflang="en"><img src="images/drapeau-en.webp" alt="English" title="English" width="208" height="152"></a>
+    <a href="es" lang="es" hreflang="es"><img src="images/drapeau-es.webp" alt="Español" title="Español" width="208" height="152"></a>
+    <a href="de" lang="de" hreflang="de"><img src="images/drapeau-de.webp" alt="Deutsch" title="Deutsch" width="208" height="152"></a>
+  </div>
 </header>
 
 <!-- Un seul bouton pour toute la page : il part de l'accueil, suit dans le coin, et se pose à la fin (script.js, « Le bouton ») -->
@@ -85,7 +95,7 @@
   <img class="fond" src="images/fond-clavier.webp" alt="" loading="lazy">
   <div>
     <h2 class="plis" id="t-jouer">Un clavier, et tu voles</h2>
-    <p class="chapo cerne">Tout se joue au clavier et au pad tactile. Choisis une touche orange : c'est le vrai jeu qui répond.</p>
+    <p class="chapo cerne">Tout se joue au clavier et au pad tactile, et les touches suivent ta langue. Choisis une touche orange : c'est le vrai jeu qui répond.</p>
     <div class="geste feuille coin" id="geste" aria-live="polite"><kbd class="touche" id="g-touche"></kbd><div><strong id="g-titre"></strong><p id="g-texte"></p></div></div>
   </div>
   <div class="portable">
@@ -112,14 +122,16 @@
     <p>L'histoire tient dans ton sac : tu joues sans souris ni manette, tu livres quelques lettres et tu refermes. Dans le train, l'avion ou ton amphi de fac, la partie se sauvegarde toute seule, tout le temps.</p>
     <svg class="cachet" viewBox="0 0 320 200" role="img" aria-label="Cachet postal : Playable on the go, with your Mac"><g fill="none" stroke="#3a2433" stroke-width="5"><circle cx="104" cy="100" r="92"/><circle cx="104" cy="100" r="56"/><path d="M190 58q16-14 32 0t32 0 32 0 32 0M196 86q16-14 32 0t32 0 32 0 26 2M196 114q16-14 32 0t32 0 32 0 26 2M190 142q16-14 32 0t32 0 32 0 32 0"/></g><defs><path id="arc" d="M104 170a70 70 0 1 1 .1 0"/></defs><text lang="en"><textPath href="#arc" textLength="426" startOffset="3">PLAYABLE ON THE GO, WITH YOUR MAC</textPath></text><path d="M72 78h64v44H72zM72 78l32 26 32-26" fill="none" stroke="#3a2433" stroke-width="5" stroke-linejoin="round"/></svg>
   </div>
-  <ul class="billets trois">
+  <ul class="billets quatre">
     <li class="billet feuille coin"><strong>1 h</strong><span>pour vivre l'histoire</span></li>
     <li class="billet feuille coin"><strong>2 h</strong><span>pour tout découvrir</span></li>
+    <li class="billet feuille coin"><strong>4</strong><span>langues, et le clavier qui va avec</span></li>
     <li class="billet feuille coin"><strong>0 €</strong><span>sans compte, sans publicité</span></li>
   </ul>
-  <dl class="besoins trois feuille">
-    <div><dt>Ton Mac</dt><dd>M1 ou plus récent, MacBook Neo compris. Le jeu est optimisé pour les puces Apple.</dd></div>
+  <dl class="besoins deux feuille">
+    <div><dt>Ton Mac</dt><dd>M1 ou plus récent, MacBook Neo compris. Sur un petit Mac, le mode performance allège l'image et garde toutes ses couleurs.</dd></div>
     <div><dt>Tes mains</dt><dd>Le clavier et le pad tactile suffisent. Une souris marche aussi.</dd></div>
+    <div><dt>Ta langue</dt><dd>Français, English, Español ou Deutsch : l'histoire, les menus et les touches changent d'un clic sur un drapeau.</dd></div>
     <div><dt>Ton système</dt><dd>macOS 13 Ventura ou plus récent.</dd></div>
   </dl>
 </section>

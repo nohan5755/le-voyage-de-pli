@@ -17,19 +17,31 @@ func _init(rubans: Texture2D) -> void:
 	tx = rubans
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_to_group("traduit")
 
 
 func ajouter(s: String, f: Callable) -> Button:
 	var b := Button.new()
-	b.text = s
-	b.set_meta("mot", s.to_upper())
-	b.set_meta("long", Papier.ajuster(maxf(Papier.large(s.to_upper(), CORPS) + 118.0, 300.0)))
+	b.set_meta("fr", s)
+	_ecrire(b)
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	Pan.muet(b)
 	Pan.sonner(b, f)
 	b.pressed.connect(func(): _pousse[b] = 1.0)
 	add_child(b)
 	return b
+
+
+func _ecrire(b: Button) -> void:
+	var s: String = b.get_meta("fr")
+	b.text = Langue.t(s)
+	b.set_meta("mot", Langue.capitales(s))
+	b.set_meta("long", Papier.ajuster(maxf(Papier.large(b.get_meta("mot"), CORPS) + 118.0, 300.0)))
+
+
+func retraduire() -> void:
+	for b in get_children():
+		_ecrire(b)
 
 
 func rejouer(retard := 0.0) -> void:

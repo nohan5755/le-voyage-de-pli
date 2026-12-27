@@ -378,9 +378,9 @@ func note_prise() -> void:
 	Sons.jouer("orgue", -2, 1.0, 0.0)
 	av.joueur.pli.gestes.actif = true
 	av.joueur.pli.acteur.jouer(["ecoute"], true)
-	var s := "La dernière note tremble dans ta patte. Quelque part, deux cent douze tuyaux retiennent leur souffle."
+	var s := Langue.t("La dernière note tremble dans ta patte. Quelque part, deux cent douze tuyaux retiennent leur souffle.")
 	av.ui.bulles.recit(s, "0".repeat(s.length()))
-	av.ui.bulles.bandeau.n = 130.0
+	av.ui.bulles.bandeau.n = 400.0
 	await av.get_tree().create_timer(3.6).timeout
 	av.joueur.pli.gestes.actif = false
 	av.joueur.pli.acteur.cesser()

@@ -73,6 +73,8 @@ const NOMS := {
 }
 const CROIX := [JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT]
 signal commandes_changees
+signal langue_changee
+signal allure_changee
 var manette := false  ## la dernière commande reçue vient d'une manette
 var _ps := false
 var _tenus := {}
@@ -84,6 +86,8 @@ var voix := 0.9
 var auto := true
 var plein := false
 var leger := false
+var langue := "fr"
+var clavier := "azerty"  ## les lettres montrées à l'écran ; les touches, elles, ne dépendent que de leur place
 
 
 func _enter_tree() -> void:
@@ -149,7 +153,21 @@ func _basculer(b: bool, n: int) -> void:
 
 func touche(s: String) -> String:
 	## le nom de la commande, tel qu'il est écrit sur ce que le joueur a en main
-	return NOMS[s][1 if _ps else 0] if manette and NOMS.has(s) else s
+	if manette and NOMS.has(s):
+		return Langue.t(NOMS[s][1 if _ps else 0])
+	if s == "Z Q S D":
+		return s if clavier == "azerty" else "W A S D"
+	return Langue.t(s)
+
+
+func parler(c: String) -> void:
+	## changer de langue change aussi le clavier : c'est celui qu'on a le plus souvent dans cette langue
+	langue = c
+	Langue.choisir(c)
+	clavier = Langue.clavier()
+	enregistrer()
+	Langue.reposer(get_tree())
+	langue_changee.emit()
 
 
 ## tout le monde ne sait pas faire un clic droit sur un Mac : on le dit à chaque nouvelle mécanique qui en a besoin
@@ -161,11 +179,12 @@ func sans_pave(s: String) -> String:
 
 
 func phrase(s: String) -> String:
+	s = Langue.t(s)
 	if manette:
-		s = sans_pave(s)
+		s = s.replace(" " + Langue.t(PAVE), "")
 		for k: String in ["Clic droit", "Clic gauche"]:
-			s = s.replace(k, touche(k))
-		if s.begins_with("F pour "):
+			s = s.replace(Langue.t(k), touche(k))
+		if s.begins_with("F "):
 			s = touche("F") + s.substr(1)
 	return s
 
@@ -187,9 +206,7 @@ func _ready() -> void:
 
 
 func adapter() -> void:
-	## l'image 3D est plafonnée en hauteur, l'interface reste à la définition de l'écran
-	var h := float(DisplayServer.window_get_size().y)
-	get_viewport().scaling_3d_scale = clampf((900.0 if leger else 1250.0) / maxf(h, 1.0), 0.4, 1.0)
+	Allure.image(get_viewport(), float(DisplayServer.window_get_size().y))
 
 
 func arg(n: String, d := "") -> String:
@@ -201,7 +218,16 @@ func arg(n: String, d := "") -> String:
 
 func charger() -> void:
 	var c := ConfigFile.new()
-	if c.load("user://reglages.cfg") != OK:
+	var la := c.load("user://reglages.cfg") == OK
+	# un essai parle français, sauf si on lui demande une autre langue
+	langue = arg("langue", "fr" if arg("essai") + arg("vue") != "" else c.get_value("r", "langue", Langue.du_mac()))
+	Langue.choisir(langue)
+	clavier = Langue.clavier()
+	if arg("essai") + arg("langue") == "":
+		clavier = c.get_value("r", "clavier", clavier)
+	leger = arg("leger") == "1"
+	Allure.choisir(leger)
+	if not la:
 		return
 	sensibilite = c.get_value("r", "sens", 1.0)
 	inverser = c.get_value("r", "inv", false)
@@ -210,7 +236,7 @@ func charger() -> void:
 	voix = c.get_value("r", "voix", 0.9)
 	auto = c.get_value("r", "auto", true)
 	plein = c.get_value("r", "plein", false)
-	leger = c.get_value("r", "leger", false)
+	leger = leger or arg("essai") == "" and c.get_value("r", "leger", false)
 	appliquer()
 
 
@@ -224,14 +250,18 @@ func enregistrer() -> void:
 	c.set_value("r", "auto", auto)
 	c.set_value("r", "plein", plein)
 	c.set_value("r", "leger", leger)
+	c.set_value("r", "langue", langue)
+	c.set_value("r", "clavier", clavier)
 	if arg("essai") == "":  # un test ne touche jamais aux réglages du joueur
 		c.save("user://reglages.cfg")
 	appliquer()
 
 
 func appliquer() -> void:
+	Allure.choisir(leger)
 	if is_inside_tree() and is_node_ready():
 		adapter()
+		allure_changee.emit()
 	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(volume, 0.0001)))
 	Sons.regler(musique)
 	if arg("essai") == "" and arg("vue") == "":

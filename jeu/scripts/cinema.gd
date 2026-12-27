@@ -377,7 +377,7 @@ func _process(d: float) -> void:
 		f.call(d, _t)
 	for o in _dits.duplicate():
 		o.t += d
-		var n: float = o.t * Repliques.CADENCE
+		var n: float = o.t * Repliques.CADENCE * o.l.vite
 		if o.bulle:
 			var b := Repliques.bouche(o.l, o.t)
 			o.V.ouv = b

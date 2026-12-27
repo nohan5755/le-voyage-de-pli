@@ -1,6 +1,6 @@
 """Assemble l'enseigne du jeu à partir des lettres pliées (blender/lettres.py).
 enseigne.py <dossier des lettres> <dossier interface> [apercu.png]
-écrit titre.png (toutes les pièces du titre, contour compris), rubans.png (les bandes du menu) et enseigne.json (découpes et places)"""
+écrit titre.png et titres/titre_<langue>.png (toutes les pièces du titre, contour compris), rubans.png (les bandes du menu) et enseigne.json (découpes et places)"""
 
 import glob, json, os, sys
 import numpy as np
@@ -77,11 +77,8 @@ def poser(nom, src, ech, x, y, rot=0.0, r=15, bas=11, pivot=None):
 
 
 XL, XI = X0 + 0.80 * E, X0 + 1.85 * E  # pied du L, pied du I
-poser("P", "p_P", E, X0, Y0)
-poser("L", "p_L", E, XL, Y0)
-poser("I", "p_I", E, XI, Y0)
 # « LE VOYAGE DE » : des petites lettres sur un arc, le mot du milieu en grand
-CRENAGE = {"VO": -0.05, "OY": -0.05, "YA": -0.17, "AG": -0.03}
+CRENAGE = {"VO": -0.05, "OY": -0.05, "YA": -0.17, "AG": -0.03, "RN": 0.0, "AJ": -0.04, "VI": -0.02}
 R = 2500.0
 
 
@@ -100,24 +97,6 @@ def arc(mots, xm, ym, jeu=0.115):
         bx, by = xm + r * np.sin(a), ym + R - r * np.cos(a)
         poser("t%d" % i, "t_" + c, e, bx - w * e / 2 * np.cos(a), by - w * e / 2 * np.sin(a), -np.degrees(a), 12, 9)
 
-
-arc([("LE", 128, 62), ("VOYAGE", 218, 0), ("DE", 128, 62)], 790, 176)
-
-# « L'ARCHIPEL ENDORMI » imprimé sur le ruban, déjà réuni à lui
-im, rep = ouvrir("p_ruban")
-im = vif(im)
-POL = os.path.join(DST, "../polices/Pliure-")
-ecrit = Image.new("RGBA", (im.width * 4, im.height * 4), (0, 0, 0, 0))  # la police du jeu, et ses plis d'un ton plus chaud
-for f, c in (("Titre", (0xFF, 0xF6, 0xE6, 255)), ("Rabats", (0xFF, 0xD5, 0x92, 255))):
-    ImageDraw.Draw(ecrit).text((0.95 * 640 * 4, (im.height - 0.20 * 640) * 4), "L'ARCHIPEL ENDORMI", c, ImageFont.truetype(POL + f + ".ttf", 66 / 0.7 * 4), "mm")
-ecrit = ecrit.resize(im.size, Image.LANCZOS)
-o = Image.new("RGBA", im.size, (0x24, 0x10, 0x20, 0))
-o.putalpha(ecrit.getchannel("A").filter(ImageFilter.GaussianBlur(2)).point(lambda v: v * 6 // 10))
-im.alpha_composite(o, (2, 4))
-im.alpha_composite(ecrit)
-im.save(SRC + "/ruban_ecrit.png")
-REP["ruban_ecrit"] = rep
-poser("ruban", "ruban_ecrit", E, X0 + 0.03 * E, Y0 + 0.155 * E, 1.6, 12, 9)
 
 def atlas(ims, larg, pas=6):
     """range des images dans une planche ; rend l'image et les découpes"""
@@ -148,22 +127,75 @@ def saigner(im):
     return Image.fromarray(a)
 
 
-# le cadre : au plus juste, le P tout à gauche
-x0, y0 = min(q[3] for q in pieces), min(q[4] for q in pieces)
-for q in pieces:
-    q[3], q[4] = q[3] - x0, q[4] - y0
-L = int(np.ceil(max(q[3] + q[1].width for q in pieces)))
-H = int(np.ceil(max(q[4] + q[1].height for q in pieces)))
+# un titre par langue : « PLI » et le numéro du renard ne changent pas, seuls les petits mots et le ruban sont traduits
+# les mots : (texte, corps, remontée) ; la même forme partout, deux petits mots autour d'un grand
+TITRES = {
+    "fr": ([("LE", 128, 62), ("VOYAGE", 218, 0), ("DE", 128, 62)], "L'ARCHIPEL ENDORMI"),
+    "en": ([("THE", 118, 66), ("JOURNEY", 196, 0), ("OF", 118, 66)], "THE SLEEPING ISLES"),
+    "es": ([("EL", 128, 62), ("VIAJE", 232, 0), ("DE", 128, 62)], "EL ARCHIPIÉLAGO DORMIDO"),
+    "de": ([("DIE", 118, 62), ("REISE", 224, 0), ("VON", 118, 62)], "DER SCHLAFENDE ARCHIPEL"),
+}
+POL = os.path.join(DST, "../polices/Pliure-")
 
-# planche du titre
-ims = [saigner(q[k]) for q in pieces for k in (1, 2)]
-P, D = atlas(ims, 2048)
-P.save(DST + "/titre.png", optimize=True)
-# les repères du renard : le haut du I, la barre du L, le pied de l'enseigne
-rep_ = lambda x, y: [round(x - x0, 1), round(y - y0, 1)]
-J = {"titre": {"taille": [L, H], "pieces": [], "i": rep_(XI + 0.1175 * E, Y0 - E), "barre": rep_(XL + 0.62 * E, Y0 - 0.235 * E), "pied": rep_(X0, Y0), "e": E}}
-for i, (n, f, g, x, y) in enumerate(pieces):
-    J["titre"]["pieces"].append({"nom": n, "x": round(x, 1), "y": round(y, 1), "fond": D[2 * i], "face": D[2 * i + 1]})
+
+def imprimer(texte):
+    """le sous-titre imprimé sur le ruban, déjà réuni à lui"""
+    im, rep = ouvrir("p_ruban")
+    im = vif(im)
+    corps = 66 / 0.7 * 4
+    place = 1.27 * 640 * 4
+    lg = ImageFont.truetype(POL + "Titre.ttf", corps).getlength(texte)
+    corps *= min(1.0, place / lg)
+    ecrit = Image.new("RGBA", (im.width * 4, im.height * 4), (0, 0, 0, 0))  # la police du jeu, et ses plis d'un ton plus chaud
+    for f, c in (("Titre", (0xFF, 0xF6, 0xE6, 255)), ("Rabats", (0xFF, 0xD5, 0x92, 255))):
+        ImageDraw.Draw(ecrit).text((0.95 * 640 * 4, (im.height - 0.20 * 640) * 4), texte, c, ImageFont.truetype(POL + f + ".ttf", corps), "mm")
+    ecrit = ecrit.resize(im.size, Image.LANCZOS)
+    o = Image.new("RGBA", im.size, (0x24, 0x10, 0x20, 0))
+    o.putalpha(ecrit.getchannel("A").filter(ImageFilter.GaussianBlur(2)).point(lambda v: v * 6 // 10))
+    im.alpha_composite(o, (2, 4))
+    im.alpha_composite(ecrit)
+    im.save(SRC + "/ruban_ecrit.png")
+    REP["ruban_ecrit"] = rep
+
+
+J = {}
+os.makedirs(DST + "/titres", exist_ok=True)
+for LANGUE, (MOTS, SOUS) in TITRES.items():
+    pieces.clear()
+    poser("P", "p_P", E, X0, Y0)
+    poser("L", "p_L", E, XL, Y0)
+    poser("I", "p_I", E, XI, Y0)
+    arc(MOTS, 790, 176)
+    imprimer(SOUS)
+    poser("ruban", "ruban_ecrit", E, X0 + 0.03 * E, Y0 + 0.155 * E, 1.6, 12, 9)
+    # le cadre : au plus juste, le P tout à gauche
+    x0, y0 = min(q[3] for q in pieces), min(q[4] for q in pieces)
+    for q in pieces:
+        q[3], q[4] = q[3] - x0, q[4] - y0
+    L = int(np.ceil(max(q[3] + q[1].width for q in pieces)))
+    H = int(np.ceil(max(q[4] + q[1].height for q in pieces)))
+
+    # planche du titre
+    ims = [saigner(q[k]) for q in pieces for k in (1, 2)]
+    P, D = atlas(ims, 2048)
+    P.save(DST + ("/titre.png" if LANGUE == "fr" else f"/titres/titre_{LANGUE}.png"), optimize=True)
+    # les repères du renard : le haut du I, la barre du L, le pied de l'enseigne
+    rep_ = lambda x, y: [round(x - x0, 1), round(y - y0, 1)]
+    T = {"taille": [L, H], "pieces": [], "i": rep_(XI + 0.1175 * E, Y0 - E), "barre": rep_(XL + 0.62 * E, Y0 - 0.235 * E), "pied": rep_(X0, Y0), "e": E}
+    for i, (n, f, g, x, y) in enumerate(pieces):
+        T["pieces"].append({"nom": n, "x": round(x, 1), "y": round(y, 1), "fond": D[2 * i], "face": D[2 * i + 1]})
+    J["titre" if LANGUE == "fr" else "titre_" + LANGUE] = T
+    if APERCU:
+        ciel = np.zeros((H, L, 4), "uint8")
+        t = np.linspace(0, 1, H)[:, None, None]
+        ciel[..., :3] = (np.array([80, 165, 235]) * (1 - t) + np.array([190, 232, 250]) * t).astype("uint8")
+        ciel[..., 3] = 255
+        A = Image.fromarray(ciel)
+        for q in pieces:
+            for k in (1, 2):
+                A.alpha_composite(q[k], (int(q[3]), int(q[4])))
+        A.convert("RGB").save(APERCU if LANGUE == "fr" else APERCU.replace(".jpg", f"_{LANGUE}.jpg"), quality=93)
+        print(LANGUE, L, H, P.size)
 
 # planche des menus : les bandes de papier, contour compris, et l'avion
 bandes = []
@@ -193,18 +225,6 @@ if APERCU:
     f.convert("RGB").save(APERCU.replace(".jpg", "_rubans.jpg"))
 
 json.dump(J, open(DST + "/enseigne.json", "w"), separators=(",", ":"))
-
-if APERCU:
-    ciel = np.zeros((H, L, 4), "uint8")
-    t = np.linspace(0, 1, H)[:, None, None]
-    ciel[..., :3] = (np.array([80, 165, 235]) * (1 - t) + np.array([190, 232, 250]) * t).astype("uint8")
-    ciel[..., 3] = 255
-    A = Image.fromarray(ciel)
-    for q in pieces:
-        for k in (1, 2):
-            A.alpha_composite(q[k], (int(q[3]), int(q[4])))
-    A.convert("RGB").save(APERCU, quality=93)
-    print(L, H, P.size, os.path.getsize(DST + "/titre.png") // 1024, "ko")
 
 
 # --- l'icône de l'app : le renard-enveloppe devant un ciel plissé, au gabarit de macOS (824 points sur 1024)

@@ -14,7 +14,8 @@ const TYPES = { html: "text/html; charset=utf-8", css: "text/css", js: "text/jav
 const ASSETS = {
   async fetch(q) {
     const p = decodeURIComponent(new URL(q.url).pathname);
-    const f = path.join(D, p.endsWith("/") ? p + "index.html" : p);
+    let f = path.join(D, p.endsWith("/") ? p + "index.html" : p);
+    if (!path.extname(f) && fs.existsSync(f + ".html")) f += ".html";  // comme Cloudflare : /en montre en.html
     if (!f.startsWith(D + path.sep) || path.basename(f).startsWith("_") || !fs.existsSync(f) || !fs.statSync(f).isFile()) return new Response("Introuvable", { status: 404 });
     const T = fs.statSync(f).size, h = { "Content-Type": TYPES[path.extname(f).slice(1)] || "application/octet-stream", "Accept-Ranges": "bytes", "Cache-Control": "no-cache" };
     const m = /^bytes=(\d+)-(\d*)$/.exec(q.headers.get("Range") || "");

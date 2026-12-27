@@ -236,7 +236,7 @@ func _replique(l: Dictionary, suiv: Dictionary) -> void:
 		V.pendant("peur", 0.9)
 	# la lettre continue
 	var g: Array = l.gestes.duplicate()
-	if _a_lire and _recu and l.nom == _lecteur and g.is_empty() and l.texte.begins_with("«") and l.texte.ends_with("»"):
+	if _a_lire and _recu and l.nom == _lecteur and g.is_empty() and l.lu:
 		g = ["lit"]
 	A.jouer(g, true)
 	A.parle = true
@@ -279,7 +279,7 @@ func _replique(l: Dictionary, suiv: Dictionary) -> void:
 	b.bout = func(): return tete(l.nom)
 	_der = l.nom
 	var t := 0.0
-	var D: float = l.d
+	var D: float = l.d if Langue.code == "fr" else maxf(l.d, l.texte.length() / Repliques.CADENCE + 0.25)  # une traduction plus longue a le temps de s'écrire
 	var ac: Array = l.a.duplicate()
 	var reagi := false
 	var lu := false

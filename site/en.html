@@ -1,0 +1,210 @@
+<!doctype html>
+<!-- Page fabriquée par atelier/scripts/site_langues.py : ne pas la corriger à la main -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Journey of Pli: a free adventure, born on Mac</title>
+<meta name="description" content="You are Pli, fox and postman. A cute, free adventure for Mac, in four languages: a 1-hour story, 2 hours to see it all, played on keyboard and trackpad. Out now.">
+<link rel="alternate" hreflang="fr" href="fr">
+<link rel="alternate" hreflang="en" href="en">
+<link rel="alternate" hreflang="es" href="es">
+<link rel="alternate" hreflang="de" href="de">
+<meta name="theme-color" content="#3a2433">
+<meta property="og:title" content="The Journey of Pli">
+<meta property="og:description" content="A fox postman, two living islands, and nightmares to send back to bed. Free, out now on Mac.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="images/partage-en.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icone.png">
+<link rel="preload" href="polices/Pliure-Titre.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" as="image" href="images/g-vol.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="passer" href="#histoire">Skip to content</a>
+
+<header class="barre">
+  <a class="marque" href="#haut" aria-label="The Journey of Pli, back to top"><img src="images/icone.png" alt="" width="256" height="256"></a>
+  <nav aria-label="Sections">
+    <a href="#iles">The islands</a>
+    <a href="#jouer">Play</a>
+    <a href="#heros">Your hero</a>
+    <a href="#mac">On your Mac</a>
+    <a href="#avis">Feedback</a>
+  </nav>
+  <button class="musique" id="musique" type="button" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Music</span></button>
+  <div class="langues" role="group" aria-label="Site language">
+    <a href="fr" lang="fr" hreflang="fr"><img src="images/drapeau-fr.webp" alt="Français" title="Français" width="208" height="152"></a>
+    <a href="en" lang="en" hreflang="en" aria-current="true"><img src="images/drapeau-en.webp" alt="English" title="English" width="208" height="152"></a>
+    <a href="es" lang="es" hreflang="es"><img src="images/drapeau-es.webp" alt="Español" title="Español" width="208" height="152"></a>
+    <a href="de" lang="de" hreflang="de"><img src="images/drapeau-de.webp" alt="Deutsch" title="Deutsch" width="208" height="152"></a>
+  </div>
+</header>
+
+<a class="bande roux dl" id="dl" href="telecharger"><span>Download<em> now</em></span></a>
+
+<main>
+
+<section class="accueil" id="haut" aria-label="Home">
+  <div class="scene" id="scene" aria-hidden="true"><video src="videos/g-vol.mp4" poster="images/g-vol.webp" muted playsinline tabindex="-1"></video></div>
+  <div class="enseigne">
+    <h1><img src="images/titre-en.webp" width="1400" height="913" alt="The Journey of Pli, the Sleeping Isles" fetchpriority="high"></h1>
+    <p class="accroche cerne">You are Pli, fox and postman. Two living islands are waiting for their mail.</p>
+    <span class="bande dl place" id="place-haut" aria-hidden="true"><span>Download<em> now</em></span></span>
+  </div>
+  <div class="galerie">
+    <p class="legende cerne" id="legende"></p>
+    <div class="planche" id="planche" role="group" aria-label="Clips from the game"></div>
+    <button class="rond pause" type="button" id="pause"></button>
+  </div>
+  <div class="crepuscule" aria-hidden="true"><i></i><i></i><i></i></div>
+</section>
+
+<section class="histoire" id="histoire">
+  <picture><source media="(max-width: 800px)" srcset="images/eteint-1280.webp"><img class="fond" src="images/eteint-2560.webp" alt="The archipelago's Lighthouse, dark in the night above the clouds" loading="lazy"></picture>
+  <picture aria-hidden="true"><source media="(max-width: 800px)" srcset="images/phare-1280.webp"><img class="fond allume" src="images/phare-2560.webp" alt="" loading="lazy"></picture>
+  <div class="recit">
+    <h2><span class="plis">The Lighthouse has gone out.</span> <span class="plis">It's up to you to save the islands.</span></h2>
+    <p>In the dark, bad dreams are on the prowl and the islands no longer speak. Face the first, reconcile the second: here, peace travels by mail, and the postman is the hero.</p>
+  </div>
+  <div class="aube" aria-hidden="true"><i></i><i></i></div>
+</section>
+
+<section class="iles" id="iles" aria-labelledby="t-iles">
+  <h2 class="plis" id="t-iles">Two islands, and they snore</h2>
+  <div class="archipel">
+    <div class="carte" id="carte"><img src="images/archipel.webp" width="1280" height="1248" alt="The two islands from above: green Édredon, russet Flanelle, and the bridge between them" loading="lazy"></div>
+    <article class="postale feuille" id="postale" aria-live="polite">
+      <img class="vue" id="c-vue" width="960" height="600" alt="" loading="lazy">
+      <img class="affranchi" id="c-timbre" width="192" height="240" alt="" loading="lazy">
+      <h3 id="c-titre"></h3>
+      <p id="c-texte"></p>
+      <div class="tourne"><button class="rond" type="button" id="c-avant" aria-label="Previous place"></button><span id="c-compte"></span><button class="rond" type="button" id="c-apres" aria-label="Next place"></button></div>
+    </article>
+  </div>
+</section>
+
+<section class="jouer" id="jouer" aria-labelledby="t-jouer">
+  <img class="fond" src="images/fond-clavier.webp" alt="" loading="lazy">
+  <div>
+    <h2 class="plis" id="t-jouer">One keyboard, and you're flying</h2>
+    <p class="chapo cerne">Everything plays on keyboard and trackpad, and the keys follow your language. Pick an orange key: the real game answers.</p>
+    <div class="geste feuille coin" id="geste" aria-live="polite"><kbd class="touche" id="g-touche"></kbd><div><strong id="g-titre"></strong><p id="g-texte"></p></div></div>
+  </div>
+  <div class="portable">
+    <div class="ecran"><video id="g-video" muted loop playsinline preload="none" aria-label="Clip from the game"></video></div>
+    <div class="socle">
+      <div class="clavier" id="clavier" role="group" aria-label="Game keys"></div>
+      <div class="pad" role="group" aria-label="Trackpad"><button class="touche" type="button" data-k="clic">Click</button><button class="touche" type="button" data-k="droit">Right-click</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="heros" id="heros" aria-labelledby="t-heros">
+  <h2 class="plis" id="t-heros">101 stamps to find and a hero to dress up!</h2>
+  <div class="rouleau" role="img" aria-label="Stamps from the collection, mixed with Pli's capes, outfits and dances"><i></i><i></i></div>
+</section>
+
+<section class="mac" id="mac" aria-labelledby="t-mac">
+  <img class="fond" src="images/fond-mac.webp" alt="" loading="lazy">
+  <h2 class="plis" id="t-mac">At last, a pretty game born on Mac</h2>
+  <div class="feuillet feuille">
+    <p><b>Pretty, snappy games have always preferred Windows. Not any more.</b></p>
+    <p>The story fits in your bag: no mouse, no controller, just deliver a few letters and close the lid. On the train, on a plane or in a lecture hall, the game saves itself, all the time.</p>
+    <svg class="cachet" viewBox="0 0 320 200" role="img" aria-label="Postmark: Playable on the go, with your Mac"><g fill="none" stroke="#3a2433" stroke-width="5"><circle cx="104" cy="100" r="92"/><circle cx="104" cy="100" r="56"/><path d="M190 58q16-14 32 0t32 0 32 0 32 0M196 86q16-14 32 0t32 0 32 0 26 2M196 114q16-14 32 0t32 0 32 0 26 2M190 142q16-14 32 0t32 0 32 0 32 0"/></g><defs><path id="arc" d="M104 170a70 70 0 1 1 .1 0"/></defs><text lang="en"><textPath href="#arc" textLength="426" startOffset="3">PLAYABLE ON THE GO, WITH YOUR MAC</textPath></text><path d="M72 78h64v44H72zM72 78l32 26 32-26" fill="none" stroke="#3a2433" stroke-width="5" stroke-linejoin="round"/></svg>
+  </div>
+  <ul class="billets quatre">
+    <li class="billet feuille coin"><strong>1 h</strong><span>to live the story</span></li>
+    <li class="billet feuille coin"><strong>2 h</strong><span>to discover it all</span></li>
+    <li class="billet feuille coin"><strong>4</strong><span>languages, each with its own keyboard</span></li>
+    <li class="billet feuille coin"><strong>$0</strong><span>no account, no ads</span></li>
+  </ul>
+  <dl class="besoins deux feuille">
+    <div><dt>Your Mac</dt><dd>M1 or newer, MacBook Neo included. On a small Mac, performance mode lightens the load and keeps every colour.</dd></div>
+    <div><dt>Your hands</dt><dd>Keyboard and trackpad are all you need. A mouse works too.</dd></div>
+    <div><dt>Your language</dt><dd>English, Français, Español or Deutsch: the story, the menus and the keys all switch with one click on a flag.</dd></div>
+    <div><dt>Your system</dt><dd>macOS 13 Ventura or newer.</dd></div>
+  </dl>
+</section>
+
+<section class="avis" id="avis" aria-labelledby="t-avis">
+  <div>
+    <h2 class="plis" id="t-avis">Pli can get better: tell us what you think!</h2>
+    <p class="chapo">What you loved, what's missing, what broke: your mail writes the next version.</p>
+    <img src="images/pli-course.webp" alt="" width="900" height="900" loading="lazy">
+  </div>
+  <form class="lettre feuille avion" id="lettre" novalidate>
+    <fieldset>
+      <legend>What's it about?</legend>
+      <div class="objets">
+        <label><input type="radio" name="objet" value="avis" checked><span>A review</span></label>
+        <label><input type="radio" name="objet" value="idee"><span>An idea</span></label>
+        <label><input type="radio" name="objet" value="bug"><span>A bug</span></label>
+      </div>
+    </fieldset>
+    <fieldset data-pour="avis">
+      <legend>Did you like the game?</legend>
+      <div class="coeurs" id="coeurs"></div>
+    </fieldset>
+    <div class="champ" data-pour="bug" hidden>
+      <label for="l-ou">Where were you in the game?</label>
+      <input id="l-ou" name="ou" maxlength="120" autocomplete="off">
+    </div>
+    <div class="champ" data-pour="bug" hidden>
+      <label for="l-mac">Which Mac do you use?</label>
+      <input id="l-mac" name="mac" maxlength="80" autocomplete="off" placeholder="MacBook Air M2">
+    </div>
+    <div class="champ">
+      <label for="l-mot" id="l-question"></label>
+      <textarea id="l-mot" name="mot" rows="6" maxlength="2000" required aria-describedby="l-erreur"></textarea>
+      <p class="erreur" id="l-erreur" role="alert"></p>
+    </div>
+    <div class="champ">
+      <label for="l-nom">Your first name <small>(if you like)</small></label>
+      <input id="l-nom" name="nom" maxlength="40" autocomplete="given-name">
+    </div>
+    <div class="piege" aria-hidden="true"><label>Leave this field empty<input name="site" tabindex="-1" autocomplete="off"></label></div>
+    <div class="envoi">
+      <button class="bande roux" type="submit" id="l-poster"><span>Send my feedback</span></button>
+      <p id="l-etat" role="status">Your message and first name are only used to improve the game.</p>
+    </div>
+  </form>
+</section>
+
+<section class="fin" id="fin" aria-labelledby="t-fin">
+  <video class="fond" id="fete" src="videos/fete.mp4" poster="images/fete.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  <div class="carton feuille avion">
+    <img src="images/pli-salue.webp" alt="Pli, in his postman's cap, waves at you" width="900" height="900" loading="lazy">
+    <h2 class="plis" id="t-fin">Already waiting in your mailbox</h2>
+    <p>The Journey of Pli is on Mac, for free.</p>
+    <span class="bande dl place" id="place-bas" aria-hidden="true"><span>Download</span></span>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><b>A game by Nohan.</b> Made with <a href="https://godotengine.org">Godot</a> and <a href="https://www.blender.org">Blender</a>.</p>
+  <p>Code under the <a href="licences/LICENCE-CODE.txt">MIT</a> licence, world under <a href="licences/LICENCE-UNIVERS.txt">CC BY-NC-SA 4.0</a>, <a href="licences/LICENCE-GODOT.txt">Godot engine licences</a>.</p>
+  <p>Site hosted by Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA.</p>
+  <p><button class="lien" type="button" id="aide">Help with opening it the first time</button></p>
+</footer>
+
+<dialog class="ouvrir feuille avion" id="ouvrir" aria-labelledby="t-ouvrir">
+  <h2 class="plis" id="t-ouvrir">Opening it the first time</h2>
+  <p id="o-intro">The game isn't on the App Store, so your Mac will ask you to confirm, just once.</p>
+  <ol>
+    <li>Open the downloaded file, drag <b>Le Voyage de Pli</b> into Applications, then launch it.</li>
+    <li>Your Mac blocks it: click <b>Done</b>.</li>
+    <li>In <b>System Settings</b>, <b>Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. The button stays there for about an hour.</li>
+  </ol>
+  <div><button class="bande lagon" type="button" id="fermer"><span>Got it</span></button><a class="lien" href="telecharger" id="o-lien">Download the game</a></div>
+</dialog>
+
+<script src="contenu-en.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

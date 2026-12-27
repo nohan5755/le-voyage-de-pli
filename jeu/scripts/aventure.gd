@@ -266,11 +266,21 @@ func _ready() -> void:
 	_appliquer()
 	var suite := FileAccess.file_exists(chemin()) or FileAccess.file_exists(chemin() + ".secours")
 	ui.b_continuer.visible = suite
+	_ecriteaux()
+	Jeu.langue_changee.connect(_ecriteaux)
+	Allure.monde(monde)
+	Jeu.allure_changee.connect(func(): Allure.monde(monde))
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	ui.premier_bouton.call_deferred()
 	Sons.musique("musique")
 	if Jeu.arg("essai") != "":
 		add_child(load("res://scripts/film.gd" if Jeu.arg("essai").begins_with("film") else "res://scripts/essai.gd").new())
+
+
+func _ecriteaux() -> void:
+	monde.ecriteaux(monde.poses.Panneau, 0)
+	monde.ecriteaux(flanelle.poses.Panneau, 5)
+	monde.enseignes()
 
 
 func _exit_tree() -> void:
@@ -1390,7 +1400,7 @@ func _braise() -> void:
 	Sons.jouer("eveil", -4)
 	joueur.pli.gestes.actif = true
 	joueur.pli.acteur.jouer(["ecoute"], true)
-	ui.bulles.recit("Tu tiens la Braise. Tout autour, le rêve s'apaise. L'île soupire.", "0".repeat(66))
+	ui.bulles.recit(Langue.t("Tu tiens la Braise. Tout autour, le rêve s'apaise. L'île soupire."), "")
 	ui.bulles.bandeau.n = 90.0
 	await get_tree().create_timer(3.2).timeout
 	joueur.pli.gestes.actif = false
@@ -1402,9 +1412,9 @@ func _braise() -> void:
 	Sons.jouer("souffle", 0, 0.6)
 	joueur.pli.cape.vent = Vector3(0, 6, 14)
 	joueur.pli.visage.pendant("peur", 2.0)
-	var s := "L'île soupire d'aise… et la lettre pour Aurore s'envole en haut de la colline. Rattrape-la !"
+	var s := Langue.t("L'île soupire d'aise… et la lettre pour Aurore s'envole en haut de la colline. Rattrape-la !")
 	ui.bulles.recit(s, "0".repeat(s.length()))
-	ui.bulles.bandeau.n = 130.0
+	ui.bulles.bandeau.n = 400.0
 	await get_tree().create_timer(3.4).timeout
 	ui.bulles.bandeau = {}
 	joueur.pli.cape.vent = Vector3.ZERO

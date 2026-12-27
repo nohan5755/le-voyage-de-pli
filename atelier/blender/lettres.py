@@ -317,7 +317,7 @@ def cadre(s, nom, x0, y0, l, h, ppu):
 if "titre" in TRAVAUX:
     s = studio(40)
     r, v = papier("r", hx(PAPIER)), papier("v", hx(ENVERS))
-    for n in "LEVOYAGD":
+    for n in "LEVOYAGDTHJURNFIS":  # les mots de tous les titres : français, anglais, espagnol, allemand
         if "t_" + n not in CADRES:
             vider()
             lettre(n, r, v)

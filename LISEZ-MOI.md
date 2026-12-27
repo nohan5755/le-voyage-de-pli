@@ -1,14 +1,20 @@
-# Le Voyage de Pli, 1.0.1
+# Le Voyage de Pli, 1.1.0
 
 *L'Archipel Endormi*
 
 Double-cliquez sur `Le Voyage de Pli.app`.
 
+## Langues
+
+Français, anglais, espagnol et allemand. Un clic sur un drapeau, en haut à droite du menu principal, change toute l'histoire, les menus, le titre et les panneaux du village. Au premier lancement, le jeu prend la langue du Mac.
+
+Les touches de déplacement suivent la langue : Z Q S D en français, W A S D dans les autres. Si ton clavier est différent : Réglages, puis « Touches de déplacement ». Cela ne change que les lettres affichées, les touches restent à la même place sous les doigts.
+
 ## Commandes
 
 | Action | Touche |
 |---|---|
-| Bouger | Z Q S D ou flèches |
+| Bouger | Z Q S D (W A S D sur un clavier QWERTY ou QWERTZ) ou flèches |
 | Regarder | Souris, molette pour reculer |
 | Sauter | Espace |
 | Frapper | Clic gauche, trois fois de suite |
@@ -33,7 +39,7 @@ Double-cliquez sur `Le Voyage de Pli.app`.
 
 La partie s'enregistre toute seule, à chaque étape, toutes les 20 secondes et à la fermeture. La sauvegarde précédente est gardée en secours.
 
-Si l'image n'est pas fluide : Échap, puis « Image plus légère ».
+Si l'image n'est pas fluide, ou sur un petit Mac : Réglages, puis « Mode performance ». Les ombres, l'herbe lointaine et les détails s'allègent ; les couleurs et les animations ne changent pas.
 
 Réglages des dialogues : Échap, puis « Voix des habitants » et « Dialogues qui s'enchaînent ».
 

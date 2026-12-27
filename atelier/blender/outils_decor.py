@@ -311,7 +311,7 @@ def ecrire(p, texte, w, corps, col, gras=0.185, centre=True, mat="uni"):
     if _SIGNES is None or _SIGNES[0] != gras:
         _SIGNES = (gras, {**capitales(gras), **chiffres(gras), **petites(gras), **signes(gras)})
     S = _SIGNES[1]
-    AC = {"é": ("e", "aigu"), "è": ("e", "grave"), "ê": ("e", "circonflexe"), "à": ("a", "grave"), "î": ("ı", "circonflexe"), "ô": ("o", "circonflexe"), "É": ("E", "aigu"), "Î": ("I", "circonflexe")}
+    AC = {"é": ("e", "aigu"), "è": ("e", "grave"), "ê": ("e", "circonflexe"), "à": ("a", "grave"), "î": ("ı", "circonflexe"), "ô": ("o", "circonflexe"), "É": ("E", "aigu"), "Î": ("I", "circonflexe"), "Í": ("I", "aigu"), "Ó": ("O", "aigu"), "í": ("ı", "aigu"), "ó": ("o", "aigu"), "ä": ("a", "trema"), "ö": ("o", "trema"), "ü": ("u", "trema")}
     x, L = 0.0, []
     for ch in texte:
         if ch == " ":

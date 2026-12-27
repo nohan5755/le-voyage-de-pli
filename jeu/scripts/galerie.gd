@@ -3,6 +3,10 @@ extends Node3D
 
 ## Contrôle visuel des modèles : galerie=Nom,Nom ; fichier=decor5 ; plongee=0.6 pour voir de haut, angles=50,120 ; ou titre=1.0,2.5 : le titre à ces secondes
 func _ready() -> void:
+	if Jeu.arg("logo") != "":
+		await _logo(Jeu.arg("logo"))
+		get_tree().quit()
+		return
 	if Jeu.arg("titre") != "":
 		_titre(Jeu.arg("titre").split_floats(","))
 		return
@@ -74,6 +78,27 @@ func _bandeaux(L: PackedStringArray) -> void:
 			await get_tree().process_frame
 		await Fabrique.photo(self, Jeu.arg("dossier", "res://../captures") + "/b_%02d.png" % k)
 	get_tree().quit()
+
+
+func _logo(fichier: String) -> void:
+	## logo=/chemin/logo.png langue=en : le titre fini, renard compris, sur fond transparent, pour le site
+	var vp := SubViewport.new()
+	vp.transparent_bg = true
+	vp.msaa_2d = Viewport.MSAA_4X
+	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	add_child(vp)
+	var L := Enseigne.new(Enseigne.image())
+	L.size = L.format() * 2.5
+	vp.size = Vector2i(L.size * 1.25)
+	L.position = L.size * 0.08
+	vp.add_child(L)
+	await get_tree().create_timer(6.0).timeout
+	for k in 200:  # les yeux ouverts, et pas en plein geste
+		await get_tree().process_frame
+		if not L._r.ferme and L._signe <= 0.0:
+			break
+	await RenderingServer.frame_post_draw
+	vp.get_texture().get_image().save_png(fichier)
 
 
 func _titre(temps: PackedFloat64Array) -> void:

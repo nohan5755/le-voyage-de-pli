@@ -28,7 +28,7 @@ addEventListener("pointerdown", (e) => { const b = e.target.closest(".bande, .to
   let video = scene.firstElementChild, ici = 0, arret = calme || !!navigator.connection?.saveData, vu = true;
 
   const tourner = () => { if (arret || !vu || document.hidden) video.pause(); else lancer(video); };
-  const arreter = (oui) => { arret = oui; pause.ariaPressed = oui; pause.ariaLabel = oui ? "Lancer la galerie" : "Mettre la galerie en pause"; tourner(); };
+  const arreter = (oui) => { arret = oui; pause.ariaPressed = oui; pause.ariaLabel = oui ? MOTS.lancer : MOTS.pause; tourner(); };
   const preparer = (n) => {  // le suivant se charge d'avance ; rien si la galerie est arrêtée
     const href = `videos/g-${EXTRAITS[n % EXTRAITS.length].nom}.mp4`;
     if (!arret && !$(`link[href="${href}"]`)) document.head.append(creer("link", { rel: "prefetch", href }));
@@ -122,14 +122,20 @@ const aide = $("#ouvrir");
 {
   const surMac = /Mac/.test(navigator.platform) && navigator.maxTouchPoints < 2;  // un iPad se dit Mac, mais se touche
   if (!surMac) {
-    $("#o-intro").textContent = "Pli se joue sur un Mac : ouvre cette page sur le tien pour le télécharger. Voici ce qui t'y attend.";
-    $("#o-lien").textContent = "Télécharger quand même";
+    $("#o-intro").textContent = MOTS.ailleurs;
+    $("#o-lien").textContent = MOTS.quandMeme;
   }
   $("#dl").addEventListener("click", (e) => { if (!surMac) e.preventDefault(); aide.showModal(); });
   $("#aide").onclick = () => aide.showModal();
   $("#fermer").onclick = () => aide.close();
   aide.onclick = (e) => { if (e.target === aide) aide.close(); };  // un clic à côté de la feuille
 }
+
+// --- Les drapeaux : on retrouve l'autre langue au même endroit de la page
+for (const a of $$(".langues a")) a.addEventListener("click", () => {
+  const s = $$("main > section").findLast((q) => q.getBoundingClientRect().top < innerHeight * .5);
+  a.hash = s && scrollY > 8 ? s.id : "";
+});
 
 // --- Le Phare : allumé quand on arrive, il s'éteint sous les yeux
 if (!calme) {
@@ -166,7 +172,7 @@ if (!calme) {
     affranchi.src = `images/t-${nom}.webp`;
     $("#c-titre").textContent = titre;
     $("#c-texte").textContent = texte;
-    $("#c-compte").textContent = `${ici + 1} sur ${LIEUX.length}`;
+    $("#c-compte").textContent = `${ici + 1} ${MOTS.sur} ${LIEUX.length}`;
   };
   const aller = (n, sens = Math.sign(n - ici)) => {
     n = (n + LIEUX.length) % LIEUX.length;
@@ -287,7 +293,7 @@ if (!calme) guetter($("#fete"), (oui) => { if (oui) lancer($("#fete")); else $("
     if (objet === "avis") avis.note = note;
     if (objet === "bug") Object.assign(avis, { ou: champs.ou.value, mac: champs.mac.value });
 
-    enRoute = true; poster.ariaDisabled = "true"; mots.textContent = "Ça part…"; etat.textContent = "";
+    enRoute = true; poster.ariaDisabled = "true"; mots.textContent = MOTS.part; etat.textContent = "";
     try {
       const r = await fetch("avis", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(avis), signal: AbortSignal.timeout(15000) });
       if (!r.ok) throw new Error(r.status);
@@ -295,9 +301,9 @@ if (!calme) guetter($("#fete"), (oui) => { if (oui) lancer($("#fete")); else $("
       try { localStorage.removeItem("lettre"); } catch {}
       lettre.reset(); note = 0; battre(); trier();
       lettre.classList.remove("partie");
-      etat.textContent = "Bien reçu ! Merci, le courrier passe toujours.";
+      etat.textContent = MOTS.recu;
     } catch {
-      etat.textContent = "Ton avis n'est pas parti. Il est gardé ici : réessaie dans un moment.";
+      etat.textContent = MOTS.rate;
     }
     enRoute = false; poster.ariaDisabled = "false"; mots.textContent = envoyer;
   });

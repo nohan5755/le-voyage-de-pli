@@ -64,6 +64,7 @@ var onglet := 0
 var _onglets: Array[Button] = []
 var accueil: Control
 var logo: Enseigne
+var drapeaux: Drapeaux
 var _acc := 1.0
 var _boutons: Ruban
 var b_continuer: Button
@@ -165,7 +166,7 @@ func gagner_timbre(n: int) -> void:
 
 func dire_rappel(s: String, duree: float) -> void:
 	## un mot en bas de l'écran, qui reste un moment sans rien demander
-	_rappel = s.split("\n")
+	_rappel = Langue.t(s).split("\n")
 	_rap_t = 0.0
 	_rap_d = duree
 
@@ -236,7 +237,8 @@ func _process(d: float) -> void:
 	if accueil.visible:
 		# à la sortie, le titre s'envole et la bande repart d'où elle vient
 		var s := (1.0 - _acc) ** 2
-		logo.position = Vector2(accueil.size.x * 0.04, accueil.size.y * 0.5 - 420.0 - s * 160.0)
+		logo.position = Vector2(accueil.size.x * 0.04, accueil.size.y * 0.5 - 420.0 - s * 160.0) + logo.decalage()
+		drapeaux.position = Vector2(accueil.size.x - drapeaux.size.x - 32.0, 26.0 - s * 160.0)
 		_boutons.position = Vector2(accueil.size.x * 0.04 + 112.0 - s * 260.0, accueil.size.y * 0.5 + 96.0)
 	_pupitre.visible = _ouv > 0.0
 	if _pupitre.visible:
@@ -265,6 +267,7 @@ func _box(c: CanvasItem, n: String, r: Rect2) -> void:
 func _txt(
 	c: CanvasItem, p: Vector2, s: String, t: int, col: Color, f: Font = null, al := HORIZONTAL_ALIGNMENT_LEFT, l := -1.0, ct := 0
 ) -> void:
+	s = Langue.t(s)
 	if f == null:
 		f = police
 	if ct > 0:
@@ -276,6 +279,7 @@ func _plie(
 	c: CanvasItem, p: Vector2, s: String, t: int, encre := "encre", al := HORIZONTAL_ALIGNMENT_LEFT, l := -1.0, ct := 0
 ) -> void:
 	## un titre, en capitales de papier plié : la lettre, puis ses plis d'un autre ton
+	s = Langue.t(s)
 	var f := Papier.police("Titre")
 	if ct > 0:
 		c.draw_string_outline(f, p, s, al, l, t, ct, ENC)
@@ -308,7 +312,7 @@ func _place(c: CanvasItem, p: Vector2, s: String, t: int, coul: Color, l: float,
 
 
 func _large(s: String, t: int, f: Font = null) -> float:
-	return (f if f else police).get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, t).x
+	return (f if f else police).get_string_size(Langue.t(s), HORIZONTAL_ALIGNMENT_LEFT, -1, t).x
 
 
 func _touche(c: CanvasItem, p: Vector2, s: String) -> float:
@@ -424,12 +428,10 @@ func _dessiner() -> void:
 		if astuce != "":
 			var al := ease(clampf(_ast_t / ThemePli.AMPLE, 0, 1), 0.3)
 			var parts := astuce.split("|")
-			for k in range(0, parts.size(), 2):
-				parts[k] = Jeu.touche(parts[k])
 			var w := 72.0
 			var bas := 92.0 if boss_vie < 0.0 else 226.0
 			for k in parts.size():
-				w += (maxf(38.0, _large(parts[k], 20, gras) + 24.0) if k % 2 == 0 else _large(parts[k], 24)) + 14
+				w += (maxf(38.0, _large(Jeu.touche(parts[k]), 20, gras) + 24.0) if k % 2 == 0 else _large(parts[k], 24)) + 14
 			var r := Rect2((S.x - w) * 0.5, S.y - bas + (1 - al) * 120, w, 62)
 			ThemePli.ruban(c, r, "nuit")
 			var x := r.position.x + 42
@@ -574,7 +576,7 @@ func _reperes(S: Vector2) -> void:
 # --- textes et réglages
 func _etiquette(s: String, t: int, c: Color, f: Font = null) -> Label:
 	var l := Label.new()
-	l.text = s
+	Langue.poser(l, s)
 	l.add_theme_font_override("font", f if f else police)
 	l.add_theme_font_size_override("font_size", t)
 	l.add_theme_color_override("font_color", c)
@@ -584,7 +586,7 @@ func _etiquette(s: String, t: int, c: Color, f: Font = null) -> Label:
 func _ligne(v: VBoxContainer, s: String, c: Control) -> void:
 	var h := HBoxContainer.new()
 	var l := _etiquette(s, ThemePli.FORT, ENC)
-	l.custom_minimum_size = Vector2(340, 54)
+	l.custom_minimum_size = Vector2(340, 46)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	h.add_child(l)
 	c.focus_mode = Control.FOCUS_ALL if Jeu.manette else Control.FOCUS_NONE
@@ -681,7 +683,7 @@ func _coche(v: bool, f: Callable) -> Button:
 func _reglages(l := 640) -> Control:
 	var v := VBoxContainer.new()
 	v.custom_minimum_size.x = l
-	v.add_theme_constant_override("separation", 8)
+	v.add_theme_constant_override("separation", 3)
 	# chaque réglage porte le nom de sa variable dans jeu.gd
 	for q in [
 		["Volume général", "volume", 0.0, 1.0],
@@ -694,10 +696,37 @@ func _reglages(l := 640) -> Control:
 		["Dialogues qui s'enchaînent", "auto"],
 		["Inverser haut et bas", "inverser"],
 		["Plein écran", "plein"],
-		["Image plus légère", "leger"]
+		["Mode performance", "leger"]
 	]:
 		_ligne(v, q[0], _coche(Jeu.get(q[1]), _regler.bind(q[1])))
+	_ligne(v, "Touches de déplacement", _lettres())
 	return v
+
+
+func _lettres() -> Button:
+	## les lettres qui font bouger Pli, telles qu'elles sont écrites sur le clavier du joueur ; un clic passe de l'un à l'autre
+	var b := Button.new()
+	b.custom_minimum_size = Vector2(206, 54)
+	for q in ["normal", "hover", "pressed", "disabled"]:
+		b.add_theme_stylebox_override(q, StyleBoxEmpty.new())
+	b.add_theme_stylebox_override("focus", _cadre())
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.draw.connect(
+		func():
+			var L := ["Z", "Q", "S", "D"] if Jeu.clavier == "azerty" else ["W", "A", "S", "D"]
+			for i in 4:
+				var r := Rect2(3 + i * 50, 7 + (2 if b.button_pressed or b.is_pressed() else 0), 42, 38)
+				_box(b, "touche", r)
+				_txt(b, r.position + Vector2(0, 26), L[i], 20, ENC, gras, HORIZONTAL_ALIGNMENT_CENTER, 42)
+	)
+	b.pressed.connect(
+		func():
+			_regler("qwerty" if Jeu.clavier == "azerty" else "azerty", "clavier")
+			Sons.jouer("valide", -8)
+			b.queue_redraw()
+	)
+	Jeu.langue_changee.connect(b.queue_redraw)
+	return b
 
 
 func _regler(valeur: Variant, nom: String) -> void:
@@ -709,8 +738,9 @@ func _regler(valeur: Variant, nom: String) -> void:
 func _accueil() -> void:
 	accueil = _plein(Control.new())
 	add_child(accueil)
-	logo = Enseigne.new(tx.titre)
-	logo.size = Vector2(648, 648.0 * Papier.pieces().titre.taille[1] / Papier.pieces().titre.taille[0])
+	logo = Enseigne.new(Enseigne.image())
+	logo.size = logo.format()
+	Jeu.langue_changee.connect(logo.parler)
 	accueil.add_child(logo)
 	_boutons = Ruban.new(tx.rubans)
 	accueil.add_child(_boutons)
@@ -719,6 +749,8 @@ func _accueil() -> void:
 	_boutons.ajouter("Réglages", func(): _carton(true))
 	_boutons.ajouter("Quitter", func(): get_tree().quit())
 	_boutons.rejouer(0.95)
+	drapeaux = Drapeaux.new(tx)
+	accueil.add_child(drapeaux)
 	_cartons = _plein(CenterContainer.new())
 	_cartons.visible = false
 	accueil.add_child(_cartons)
@@ -753,9 +785,9 @@ func _panneau(t: String, ou: Control = null) -> VBoxContainer:
 	e.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	e.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	p.add_child(e)
-	Enseigne.guetteur(tx.titre, p, 0.66)
-	var mot := t.to_upper()
+	var mot := Langue.capitales(t)
 	var l := Papier.ajuster(Papier.large(mot, 30.0) + 120.0)
+	Enseigne.guetteur(tx.titre, p, 0.66, l + 36.0)
 	e.draw.connect(
 		func():
 			var o := Vector2(-28.0, -92.0)
@@ -772,6 +804,7 @@ func _panneau(t: String, ou: Control = null) -> VBoxContainer:
 	if titre:
 		_boutons.visible = false
 		logo.visible = false
+		drapeaux.visible = false
 	return v
 
 
@@ -839,7 +872,7 @@ func demander_nom(titre: String, idees: Array) -> String:
 	var v := _deplier(titre)
 	var e := LineEdit.new()
 	e.max_length = 12
-	e.placeholder_text = "Écris son nom"
+	e.placeholder_text = Langue.t("Écris son nom")
 	e.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	e.custom_minimum_size = Vector2(560, 74)
 	e.add_theme_font_override("font", gras)
@@ -862,7 +895,7 @@ func demander_nom(titre: String, idees: Array) -> String:
 	h.add_theme_constant_override("separation", 34)
 	v.add_child(h)
 	var idee := func():
-		e.text = idees.filter(func(x): return x != e.text).pick_random()
+		e.text = idees.map(func(x): return Langue.t(x)).filter(func(x): return x != e.text).pick_random()
 		e.caret_column = e.text.length()
 	h.add_child(pan("Une idée", idee))
 	var ok := func():
@@ -892,6 +925,7 @@ func _fermer_carton() -> void:
 	_cartons.visible = false
 	_boutons.visible = true
 	logo.visible = true
+	drapeaux.visible = true
 	_boutons.rejouer()
 	premier_bouton()
 
@@ -945,7 +979,7 @@ func _carnet() -> void:
 	_pupitre.add_child(livre)
 	for i in 5:
 		var b := Button.new()
-		b.text = ONGLETS[i]
+		Langue.poser(b, ONGLETS[i])
 		b.position = Vector2(34 + i * 246, 0)
 		b.size = Vector2(240, 74)
 		b.focus_mode = Control.FOCUS_NONE
@@ -960,7 +994,7 @@ func _carnet() -> void:
 					b,
 					"roux" if onglet == i else "papier",
 					Vector2(0, 33.0 - 11.0 * h),
-					ONGLETS[i].to_upper(),
+					Langue.capitales(ONGLETS[i]),
 					19.5,
 					Papier.ajuster(232.0)
 				)
@@ -1167,7 +1201,7 @@ func sur_carte(p: Vector3, r: Rect2) -> Vector2:
 
 func _titre_page(x: float, s: String) -> void:
 	## le titre d'une page est écrit sur un bout de la bande du menu
-	var mot := s.to_upper()
+	var mot := Langue.capitales(s)
 	var l := Papier.ajuster(maxf(Papier.large(mot, 24.0) + 124.0, 230.0))
 	Papier.bande(page, tx.rubans, "lagon", Transform2D(-0.014, Vector2(x - 6.0, 84.0)), l, true)
 	Papier.ecrire(page, mot, Transform2D(-0.014, Vector2(x + 28.0, 95.5)), 24.0, "clair")
@@ -1190,7 +1224,7 @@ func _page() -> void:
 				_txt(c, Vector2(158, y - 2), m[0], ThemePli.FORT, ENC if m[1] else GRI, gras)
 				(
 					c.draw_multiline_string(
-						police, Vector2(158, y + 27), m[2], HORIZONTAL_ALIGNMENT_LEFT, 540, ThemePli.MENU, 2, GRI
+						police, Vector2(158, y + 27), Langue.t(m[2]), HORIZONTAL_ALIGNMENT_LEFT, 540, ThemePli.MENU, 2, GRI
 					)
 					if m[1]
 					else null
@@ -1332,7 +1366,7 @@ func _page_carte(c: Control) -> void:
 	c.draw_multiline_string(
 		gras,
 		Vector2(914, 160 if _large(_but(), ThemePli.FORT, gras) > 530.0 else 173),
-		_but(),
+		Langue.t(_but()),
 		HORIZONTAL_ALIGNMENT_LEFT,
 		540,
 		ThemePli.FORT,

@@ -413,5 +413,5 @@ func _process(d: float) -> void:
 				m = o
 	_nom.visible = not m.is_empty()
 	if m:
-		_nom.text = m.nom
+		Langue.poser(_nom, m.nom)
 		_nom.position = m.p + Vector3(0, 0.62 if m.p.y > 1.7 else 0.46, 0) + Vector3(0, 0, 0.1)

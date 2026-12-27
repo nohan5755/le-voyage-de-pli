@@ -118,6 +118,7 @@ static func ecrit(
 	c: CanvasItem, p: Vector2, s: String, t: int, coul := ENCRE, f := "Gras", al := HORIZONTAL_ALIGNMENT_LEFT, l := -1.0
 ) -> void:
 	## un texte clair porte toujours un contour d'encre
+	s = Langue.t(s)
 	var q := Papier.police(f)
 	if coul.get_luminance() > 0.6:
 		c.draw_string_outline(q, p, s, al, l, t, maxi(6, t / 4), Color(ENCRE, coul.a))
@@ -125,7 +126,7 @@ static func ecrit(
 
 
 static func large(s: String, t: int, f := "Gras") -> float:
-	return Papier.police(f).get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, t).x
+	return Papier.police(f).get_string_size(Langue.t(s), HORIZONTAL_ALIGNMENT_LEFT, -1, t).x
 
 
 static func losange(c: CanvasItem, p: Vector2, r: float, ton: String, mot := "") -> void:

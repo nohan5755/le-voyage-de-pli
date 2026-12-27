@@ -133,6 +133,13 @@ ${L.map((l) => `<article><b>${OBJETS[l.objet]}${l.note ? ` : ${l.note} sur 5` : 
   return new Response(page, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex", "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'", "Referrer-Policy": "no-referrer" } });
 }
 
+// Une page par langue ; /fr et / montrent la même. L'adresse nue choisit d'après le navigateur, l'anglais si on ne parle pas sa langue.
+const PAGES = ["/", "/fr", "/en", "/es", "/de"];
+const langue = (q) => {
+  const voulues = (q.headers.get("Accept-Language") || "fr").split(",").map((x) => { const [l, p] = x.trim().split(";q="); return [l.slice(0, 2).toLowerCase(), +(p ?? 1)]; }).sort((a, b) => b[1] - a[1]);
+  return voulues.find(([l]) => PAGES.includes("/" + l))?.[0] ?? "en";
+};
+
 /** Safari ne lit une vidéo ou une musique que par morceaux, et Cloudflare Pages l'envoie toujours entière : on découpe ici */
 async function morceau(q, env) {
   const m = /^bytes=(\d*)-(\d*)$/.exec(q.headers.get("Range") || "");
@@ -167,11 +174,17 @@ async function repondre(q, env, ctx) {
     return new Response("Le jeu n'est pas encore rangé ici. Reviens vite !", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
   }
   if (q.method === "GET" && /^\/(videos|sons)\//.test(u.pathname)) return morceau(q, env);
-  if (u.pathname === "/") ctx.waitUntil(compter(q, env, "visite"));
-  const r = await env.ASSETS.fetch(q);
-  if (u.pathname !== "/" || typeof HTMLRewriter === "undefined") return r;
-  // l'image des liens partagés a besoin d'une adresse complète
-  return new HTMLRewriter().on('meta[property="og:image"]', { element(e) { e.setAttribute("content", u.origin + "/images/partage.jpg"); } }).transform(r);
+  if (!PAGES.includes(u.pathname)) return env.ASSETS.fetch(q);
+  if (u.pathname === "/") {
+    const l = langue(q);
+    if (l !== "fr") return new Response(null, { status: 302, headers: { Location: `/${l}${u.search}`, Vary: "Accept-Language", "Cache-Control": "no-store" } });
+  }
+  ctx.waitUntil(compter(q, env, "visite"));
+  const r = await env.ASSETS.fetch(u.pathname === "/fr" ? new Request(new URL("/", u), q) : q);
+  if (typeof HTMLRewriter === "undefined") return r;
+  // l'image des liens partagés et les adresses des autres langues doivent être complètes
+  const entiere = (a) => ({ element(e) { e.setAttribute(a, new URL(e.getAttribute(a), u.origin).href); } });
+  return new HTMLRewriter().on('meta[property="og:image"]', entiere("content")).on('link[rel="alternate"]', entiere("href")).transform(r);
 }
 
 export default {

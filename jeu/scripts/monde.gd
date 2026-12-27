@@ -57,13 +57,41 @@ func _init() -> void:
 	decor5 = (load("res://modeles/decor5.glb") as PackedScene).instantiate()
 	decor6 = (load("res://modeles/decor6.glb") as PackedScene).instantiate()
 	decor7 = (load("res://modeles/decor7.glb") as PackedScene).instantiate()
+	mots = (load("res://modeles/panneaux.glb") as PackedScene).instantiate()
 	betes = (load("res://modeles/mouton.glb") as PackedScene).instantiate()
 	mat_decor = _mat("decor")
-	for d in [betes, decor, decor2, decor3, decor5, decor6, decor7, temple, temple2]:
+	for d in [mots, betes, decor, decor2, decor3, decor5, decor6, decor7, temple, temple2]:
 		for m: MeshInstance3D in d.find_children("*", "MeshInstance3D", true, false):
 			mailles[String(m.name)] = m.mesh
 		for f: Node3D in d.find_children("*_feu*", "Node3D", true, false):
 			feux.get_or_add(String(f.name).get_slice("_feu", 0), []).append(f.position)
+
+
+var mots: Node3D  ## les panneaux dans les autres langues (panneaux.py)
+
+
+func ecriteaux(poteaux: Array, debut: int) -> void:
+	## les poteaux indicateurs parlent la langue du jeu
+	var l := "" if Langue.code == "fr" else "_" + Langue.code
+	for i in poteaux.size():
+		poteaux[i].mesh = mailles["Panneau%d%s" % [debut + i, l]]
+
+
+func enseignes() -> void:
+	## la poste et la mairie ont leur mot gravé en français ; une planchette traduite vient se poser devant
+	for q in [["Relais", "EnseignePoste"], ["Mairie", "EnseigneMairie"]]:
+		var m: MeshInstance3D = poses[q[0]][0]
+		var e := m.get_node_or_null("Mot") as MeshInstance3D
+		if not e:
+			e = MeshInstance3D.new()
+			e.name = "Mot"
+			e.material_override = mat_decor
+			e.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			e.visibility_range_end = 120.0
+			m.add_child(e)
+		e.visible = Langue.code != "fr"
+		if e.visible:
+			e.mesh = mailles["%s_%s" % [q[1], Langue.code]]
 
 
 func cacher(b: bool) -> void:
@@ -82,6 +110,7 @@ func _exit_tree() -> void:
 	decor6.queue_free()
 	decor7.queue_free()
 	betes.queue_free()
+	mots.queue_free()
 	temple.queue_free()
 	temple2.queue_free()
 

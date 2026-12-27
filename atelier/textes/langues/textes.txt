@@ -1,0 +1,836 @@
+// Tout ce qui s'affiche hors des dialogues. Une ligne : français ¦ English ¦ Español ¦ Deutsch
+// %s un mot ou une phrase, %d un nombre, %.1f un nombre à virgule, dans l'ordre du français ; {1}, {2} pour en changer l'ordre. \n : à la ligne
+
+// --- menus et réglages
+Le Voyage de Pli ¦ The Journey of Pli ¦ El viaje de Pli ¦ Die Reise von Pli
+Continuer ¦ Continue ¦ Continuar ¦ Weiterspielen
+Nouvelle partie ¦ New game ¦ Nueva partida ¦ Neues Spiel
+Réglages ¦ Settings ¦ Ajustes ¦ Einstellungen
+Quitter ¦ Quit ¦ Salir ¦ Beenden
+Retour ¦ Back ¦ Volver ¦ Zurück
+Volume général ¦ Main volume ¦ Volumen general ¦ Gesamtlautstärke
+Musique ¦ Music ¦ Música ¦ Musik
+Voix des habitants ¦ Villagers' voices ¦ Voces de los vecinos ¦ Stimmen der Bewohner
+Sensibilité de la caméra ¦ Camera sensitivity ¦ Sensibilidad de la cámara ¦ Kamera-Empfindlichkeit
+Dialogues qui s'enchaînent ¦ Auto-advance dialogue ¦ Diálogos automáticos ¦ Dialoge laufen weiter
+Inverser haut et bas ¦ Invert up and down ¦ Invertir arriba y abajo ¦ Oben und unten tauschen
+Plein écran ¦ Full screen ¦ Pantalla completa ¦ Vollbild
+Mode performance ¦ Performance mode ¦ Modo rendimiento ¦ Leistungsmodus
+Touches de déplacement ¦ Movement keys ¦ Teclas de movimiento ¦ Lauftasten
+Tout recommencer ? ¦ Start over? ¦ ¿Empezar de cero? ¦ Neu anfangen?
+Ta partie enregistrée sera remplacée par une nouvelle. ¦ Your saved game will be replaced by a new one. ¦ Tu partida guardada se sustituirá por una nueva. ¦ Dein Spielstand wird durch einen neuen ersetzt.
+Garder ma partie ¦ Keep my game ¦ Conservar la mía ¦ Spiel behalten
+Recommencer ¦ Start over ¦ Empezar ¦ Neu anfangen
+Reprendre ¦ Resume ¦ Seguir ¦ Weiter
+Menu principal ¦ Main menu ¦ Menú principal ¦ Hauptmenü
+D'accord ! ¦ Will do! ¦ ¡De acuerdo! ¦ Mach ich!
+Écris son nom ¦ Type a name ¦ Escribe su nombre ¦ Gib ihm einen Namen
+Une idée ¦ An idea ¦ Una idea ¦ Eine Idee
+C'est lui ! ¦ That's it! ¦ ¡Ese es! ¦ Genau so!
+Plus tard ¦ Later ¦ Más tarde ¦ Später
+passer ¦ skip ¦ saltar ¦ überspringen
+garder pour passer ¦ hold to skip ¦ mantén para saltar ¦ halten zum Überspringen
+Cinématique finale. Voulez-vous vraiment la passer ? ¦ This is the final scene. Really skip it? ¦ Es la escena final. ¿Seguro que quieres saltarla? ¦ Das ist die Schlussszene. Wirklich überspringen?
+
+// --- touches
+Espace ¦ Space ¦ Espacio ¦ Leertaste
+Espace gardé ¦ Hold Space ¦ Mantener Espacio ¦ Leertaste halten
+Maj ¦ Shift ¦ Mayús ¦ Umschalt
+Tab ¦ Tab ¦ Tab ¦ Tab
+Souris ¦ Mouse ¦ Ratón ¦ Maus
+Clic gauche ¦ Click ¦ Clic ¦ Klick
+Clic droit ¦ Right-click ¦ Clic derecho ¦ Rechtsklick
+Clic droit  ¦ Right-click ¦ Clic derecho ¦ Rechtsklick
+clic droit ¦ right-click ¦ clic derecho ¦ Rechtsklick
+F en l'air ¦ F in mid-air ¦ F en el aire ¦ F in der Luft
+1 à 8 ¦ 1 to 8 ¦ 1 a 8 ¦ 1 bis 8
+Croix ¦ Cross ¦ Cruz ¦ Kreuz
+A gardé ¦ Hold A ¦ Mantener A ¦ A halten
+Croix gardé ¦ Hold Cross ¦ Mantener Cruz ¦ Kreuz halten
+Carré ¦ Square ¦ Cuadrado ¦ Quadrat
+Rond ¦ Circle ¦ Círculo ¦ Kreis
+Triangle ¦ Triangle ¦ Triángulo ¦ Dreieck
+RB en l'air ¦ RB in mid-air ¦ RB en el aire ¦ RB in der Luft
+R1 en l'air ¦ R1 in mid-air ¦ R1 en el aire ¦ R1 in der Luft
+Stick gauche ¦ Left stick ¦ Stick izquierdo ¦ Linker Stick
+Stick droit ¦ Right stick ¦ Stick derecho ¦ Rechter Stick
+Croix directionnelle ¦ D-pad ¦ Cruceta ¦ Steuerkreuz
+Flèches ¦ D-pad ¦ Cruceta ¦ Richtungstasten
+Haut ¦ Up ¦ Arriba ¦ Oben
+Droite ¦ Right ¦ Derecha ¦ Rechts
+Bas ¦ Down ¦ Abajo ¦ Unten
+Gauche ¦ Left ¦ Izquierda ¦ Links
+LB + haut ¦ LB + up ¦ LB + arriba ¦ LB + oben
+LB + droite ¦ LB + right ¦ LB + derecha ¦ LB + rechts
+LB + bas ¦ LB + down ¦ LB + abajo ¦ LB + unten
+LB + gauche ¦ LB + left ¦ LB + izquierda ¦ LB + links
+L1 + haut ¦ L1 + up ¦ L1 + arriba ¦ L1 + oben
+L1 + droite ¦ L1 + right ¦ L1 + derecha ¦ L1 + rechts
+L1 + bas ¦ L1 + down ¦ L1 + abajo ¦ L1 + unten
+L1 + gauche ¦ L1 + left ¦ L1 + izquierda ¦ L1 + links
+(un clic à deux doigts sur le pavé tactile) ¦ (two-finger click on the trackpad) ¦ (dos dedos en el trackpad) ¦ (zwei Finger auf dem Trackpad)
+Clic droit (un clic à deux doigts sur le pavé tactile), juste au bon moment ¦ Right-click (two-finger click on the trackpad), at just the right moment ¦ Clic derecho (dos dedos en el trackpad), en el momento justo ¦ Rechtsklick (zwei Finger auf dem Trackpad), genau im richtigen Moment
+Clic droit (un clic à deux doigts sur le pavé tactile) vers un anneau doré ¦ Right-click (two-finger click on the trackpad) towards a golden ring ¦ Clic derecho (dos dedos en el trackpad) hacia una anilla dorada ¦ Rechtsklick (zwei Finger auf dem Trackpad) auf einen goldenen Ring
+%s (un clic à deux doigts sur le pavé tactile) ¦ %s (two-finger click on the trackpad) ¦ %s (dos dedos en el trackpad) ¦ %s (zwei Finger auf dem Trackpad)
+
+// --- page des commandes
+Commandes ¦ Controls ¦ Controles ¦ Steuerung
+bouger ¦ move ¦ moverse ¦ bewegen
+regarder ¦ look around ¦ mirar ¦ umsehen
+regarder, molette pour reculer ¦ look around, scroll to zoom out ¦ mirar, rueda para alejar ¦ umsehen, Mausrad zoomt
+sauter ¦ jump ¦ saltar ¦ springen
+planer ¦ glide ¦ planear ¦ gleiten
+frapper, trois fois de suite ¦ strike, three in a row ¦ golpear, tres seguidas ¦ schlagen, dreimal hintereinander
+bourrasque ¦ gust of wind ¦ ráfaga ¦ Windstoß
+écraser, bondir ou piquer ¦ slam, bounce or dive ¦ aplastar, rebotar o caer en picado ¦ stampfen, abprallen, stürzen
+s'accrocher à un anneau ¦ hook onto a ring ¦ engancharse a una anilla ¦ an einem Ring einhaken
+bouclier : juste à temps, il renvoie ¦ shield: well timed, it sends shots back ¦ escudo: a tiempo, lo devuelve ¦ Schild: im richtigen Moment prallt alles ab
+esquiver ¦ dodge ¦ esquivar ¦ ausweichen
+glisser sur la cape, se relever ¦ slide on the cape, stand up ¦ deslizarse en la capa, levantarse ¦ auf dem Umhang rutschen, aufstehen
+danser, saluer ¦ dance, wave ¦ bailar, saludar ¦ tanzen, winken
+parler, agir ¦ talk, act ¦ hablar, actuar ¦ reden, handeln
+carnet ¦ notebook ¦ cuaderno ¦ Notizbuch
+D'autres gestes t'attendent en route. ¦ More moves await you on the way. ¦ Te esperan más movimientos por el camino. ¦ Unterwegs lernst du noch mehr.
+
+// --- carnet
+Carte ¦ Map ¦ Mapa ¦ Karte
+Tournée ¦ Round ¦ Reparto ¦ Tour
+Timbres ¦ Stamps ¦ Sellos ¦ Marken
+Garde-robe ¦ Wardrobe ¦ Armario ¦ Garderobe
+La tournée ¦ The round ¦ El reparto ¦ Die Tour
+Livraisons ¦ Deliveries ¦ Entregas ¦ Lieferungen
+Personne ne t'a encore rien demandé ¦ Nobody has asked you for anything yet ¦ Nadie te ha pedido nada todavía ¦ Noch hat dich niemand um etwas gebeten
+Livré ¦ Delivered ¦ Entregado ¦ Geliefert
+Toi ¦ You ¦ Tú ¦ Du
+Histoire ¦ Story ¦ Historia ¦ Geschichte
+En cours ¦ Under way ¦ En curso ¦ Läuft
+À prendre ¦ Available ¦ Disponible ¦ Verfügbar
+Où aller ? ¦ Where to? ¦ ¿Adónde ir? ¦ Wohin?
+Personne n'a besoin de toi pour l'instant. ¦ Nobody needs you right now. ¦ Nadie te necesita por ahora. ¦ Gerade braucht dich niemand.
+Tu es dans un temple. ¦ You are inside a temple. ¦ Estás en un templo. ¦ Du bist in einem Tempel.
+L'histoire se repose. À toi de choisir. ¦ The story is taking a rest. It's up to you. ¦ La historia descansa. Tú eliges. ¦ Die Geschichte macht Pause. Du hast die Wahl.
+Ailleurs… ¦ Elsewhere… ¦ En otra parte… ¦ Anderswo…
+D'autres timbres t'attendent plus loin. ¦ More stamps await you further on. ¦ Te esperan más sellos más adelante. ¦ Weiter weg warten noch mehr Marken.
+%d / %d, %d vaincus ¦ {1} / {2}, {3} beaten ¦ {1} / {2}, {3} vencidos ¦ {1} / {2}, {3} besiegt
+Tenue ¦ Outfit ¦ Traje ¦ Outfit
+Cape ¦ Cape ¦ Capa ¦ Umhang
+Emote ¦ Emote ¦ Gesto ¦ Emote
+à découvrir ¦ to discover ¦ por descubrir ¦ zu entdecken
+%d timbres sur %d. Chaque collection finie t'offre un cadeau. ¦ %d stamps out of %d. Every finished collection earns you a gift. ¦ %d sellos de %d. Cada colección completa te da un regalo. ¦ %d von %d Marken. Jede volle Sammlung bringt dir ein Geschenk.
+Tes cadeaux t'attendent dans la garde-robe. ¦ Your gifts are waiting in the wardrobe. ¦ Tus regalos te esperan en el armario. ¦ Deine Geschenke warten in der Garderobe.
+Tenues ¦ Outfits ¦ Trajes ¦ Outfits
+Capes ¦ Capes ¦ Capas ¦ Umhänge
+Emotes, avec les chiffres du clavier ¦ Emotes, with the number keys ¦ Gestos, con los números del teclado ¦ Emotes, mit den Zifferntasten
+Emotes, avec la croix directionnelle (et %s) ¦ Emotes, with the D-pad (and %s) ¦ Gestos, con la cruceta (y %s) ¦ Emotes, mit dem Steuerkreuz (und %s)
+Pas encore à toi ¦ Not yours yet ¦ Aún no es tuyo ¦ Gehört dir noch nicht
+
+// --- lieux et moments
+Bergerie ¦ Sheepfold ¦ Aprisco ¦ Schafstall
+Orgues ¦ Organ ¦ Órgano ¦ Orgel
+Citrouilles ¦ Pumpkins ¦ Calabazas ¦ Kürbisse
+Piliers ¦ Pillars ¦ Pilares ¦ Säulen
+Nuit-Blanche ¦ Wideawake ¦ Nochenvela ¦ Schlaflosingen
+Relais de poste ¦ Post office ¦ Correos ¦ Poststation
+Chez Pli ¦ Pli's house ¦ Casa de Pli ¦ Bei Pli
+Moulin ¦ Windmill ¦ Molino ¦ Mühle
+Terrier ¦ Burrow ¦ Madriguera ¦ Bau
+Lagon ¦ Lagoon ¦ Laguna ¦ Lagune
+Temple ¦ Temple ¦ Templo ¦ Tempel
+Phare ¦ Lighthouse ¦ Faro ¦ Leuchtturm
+Île de Puce ¦ Puce's isle ¦ Isla de Puce ¦ Puces Insel
+Île d'Oscar ¦ Oscar's isle ¦ Isla de Oscar ¦ Oscars Insel
+Belvédère ¦ Lookout ¦ Mirador ¦ Aussichtspunkt
+Il fait nuit, le jour revient vite ¦ It's night, but dawn comes quickly ¦ Es de noche, pronto amanece ¦ Es ist Nacht, bald wird es Tag
+Petit matin ¦ Early morning ¦ Primera hora ¦ Früher Morgen
+Matinée ¦ Morning ¦ Por la mañana ¦ Vormittag
+Plein midi ¦ Midday ¦ Mediodía ¦ Mittag
+Après-midi ¦ Afternoon ¦ Por la tarde ¦ Nachmittag
+Le soir tombe ¦ Evening falls ¦ Cae la tarde ¦ Der Abend kommt
+Averse ¦ Shower ¦ Chaparrón ¦ Schauer
+Arc-en-ciel ¦ Rainbow ¦ Arcoíris ¦ Regenbogen
+Brume du matin ¦ Morning mist ¦ Niebla matinal ¦ Morgennebel
+Grand vent ¦ Strong wind ¦ Mucho viento ¦ Starker Wind
+Beau temps ¦ Fine weather ¦ Buen tiempo ¦ Schönes Wetter
+
+// --- noms
+Madame Cachet ¦ Madame Cachet ¦ Madame Cachet ¦ Madame Cachet
+Bernique, le maire ¦ Bernique, the mayor ¦ Bernique, el alcalde ¦ Bernique, Bürgermeister
+Girolle, maire de Nuit-Blanche ¦ Girolle, mayor of Wideawake ¦ Girolle, alcaldesa de Nochenvela ¦ Girolle, Bürgermeisterin
+Séraphin, organiste ¦ Séraphin, organist ¦ Séraphin, organista ¦ Séraphin, Organist
+
+// --- missions
+Premier jour ¦ First day ¦ Primer día ¦ Der erste Tag
+Trois lettres envolées, une tortue pressée ¦ Three runaway letters, one tortoise in a hurry ¦ Tres cartas voladas y una tortuga con prisa ¦ Drei verwehte Briefe, eine eilige Schildkröte
+Le courrier du vent ¦ Wind mail ¦ El correo del viento ¦ Post vom Wind
+Rendre ses ailes au moulin de Zéphyrine ¦ Give Zéphyrine's windmill its sails back ¦ Devolver las aspas al molino de Zéphyrine ¦ Zéphyrines Mühle ihre Flügel zurückgeben
+La plage qui respire ¦ The breathing beach ¦ La playa que respira ¦ Der atmende Strand
+D'île en île, chez Puce et chez Oscar ¦ From isle to isle, to Puce and Oscar ¦ De isla en isla, a casa de Puce y de Oscar ¦ Von Insel zu Insel, zu Puce und Oscar
+Le temple sous la colline ¦ The temple under the hill ¦ El templo bajo la colina ¦ Der Tempel unterm Hügel
+Descendre là où naissent les cauchemars ¦ Go down to where nightmares are born ¦ Bajar adonde nacen las pesadillas ¦ Hinab, wo die Albträume entstehen
+La dernière lettre ¦ The last letter ¦ La última carta ¦ Der letzte Brief
+Grimper au Phare et trouver Aurore ¦ Climb the Lighthouse and find Aurore ¦ Subir al Faro y encontrar a Aurore ¦ Den Leuchtturm hinauf und Aurore finden
+La voix d'en dessous ¦ The voice from below ¦ La voz de abajo ¦ Die Stimme von unten
+Porter une feuille d'automne à l'île elle-même ¦ Deliver an autumn leaf to the island itself ¦ Llevar una hoja de otoño a la propia isla ¦ Der Insel selbst ein Herbstblatt bringen
+L'île qui ne dort pas ¦ The island that never sleeps ¦ La isla que no duerme ¦ Die Insel, die nicht schläft
+Relancer les moulinets de Girolle ¦ Get Girolle's wind wheels spinning ¦ Poner en marcha los molinillos de Girolle ¦ Girolles Windräder wieder anwerfen
+L'écharpe de Tricotin ¦ Tricotin's scarf ¦ La bufanda de Tricotin ¦ Tricotins Schal
+Reprendre trois pelotes aux voleurs ¦ Take three balls of yarn back from the thieves ¦ Quitarles tres ovillos a los ladrones ¦ Den Dieben drei Wollknäuel abnehmen
+La course de Ficelle ¦ Ficelle's race ¦ La carrera de Ficelle ¦ Ficelles Rennen
+Apprendre à tomber, comme il faut ¦ Learn to fall, properly ¦ Aprender a caer como es debido ¦ Richtig fallen lernen
+Les Grandes Orgues ¦ The Great Organ ¦ El Gran Órgano ¦ Die Große Orgel
+Lever l'Insomnie de la dernière note ¦ Get Insomnia off the last note ¦ Levantar a la Insomnia de la última nota ¦ Die Schlaflosigkeit vom letzten Ton holen
+La berceuse à deux voix ¦ A lullaby for two voices ¦ La nana a dos voces ¦ Das zweistimmige Schlaflied
+Endormir Flanelle ¦ Lull Flanelle to sleep ¦ Dormir a Flanelle ¦ Flanelle in den Schlaf wiegen
+Mission %d ¦ Mission %d ¦ Misión %d ¦ Mission %d
+Mission accomplie ¦ Mission complete ¦ Misión cumplida ¦ Mission erfüllt
+Fin du premier chapitre ¦ End of chapter one ¦ Fin del primer capítulo ¦ Ende des ersten Kapitels
+Merci d'avoir porté ces lettres ¦ Thank you for carrying these letters ¦ Gracias por llevar estas cartas ¦ Danke, dass du diese Briefe getragen hast
+Fin du deuxième chapitre ¦ End of chapter two ¦ Fin del segundo capítulo ¦ Ende des zweiten Kapitels
+Deux îles, et du courrier tous les jours ¦ Two islands, and mail every day ¦ Dos islas y correo todos los días ¦ Zwei Inseln, und jeden Tag Post
+
+// --- livraisons
+Le collier de Toufik ¦ Toufik's necklace ¦ El collar de Toufik ¦ Toufiks Kette
+La nacre ¦ Mother-of-pearl ¦ El nácar ¦ Perlmutt
+Les lunettes d'Oscar ¦ Oscar's glasses ¦ Las gafas de Oscar ¦ Oscars Brille
+Le savant ¦ The scholar ¦ El sabio ¦ Der Gelehrte
+La berceuse de Lichen ¦ Lichen's lullaby ¦ La nana de Lichen ¦ Lichens Schlaflied
+La berceuse ¦ The lullaby ¦ La nana ¦ Das Schlaflied
+Un colis pour Puce ¦ A parcel for Puce ¦ Un paquete para Puce ¦ Ein Paket für Puce
+L'aventure ¦ Adventure ¦ La aventura ¦ Das Abenteuer
+Une galette encore chaude ¦ A pancake, still hot ¦ Una torta aún caliente ¦ Ein noch heißer Pfannkuchen
+Le goûter ¦ Snack time ¦ La merienda ¦ Der Imbiss
+Le chapeau du maire ¦ The mayor's hat ¦ El sombrero del alcalde ¦ Der Hut des Bürgermeisters
+Le protocole ¦ Protocol ¦ El protocolo ¦ Das Protokoll
+Nouvelle livraison ¦ New delivery ¦ Nueva entrega ¦ Neue Lieferung
+Timbre rare : %s ¦ Rare stamp: %s ¦ Sello raro: %s ¦ Seltene Marke: %s
+Un cœur de plus ! ¦ One more heart! ¦ ¡Un corazón más! ¦ Ein Herz mehr!
+Lettre retrouvée ¦ Letter found ¦ Carta encontrada ¦ Brief gefunden
+Les trois lettres sont là ! ¦ All three letters are here! ¦ ¡Ya están las tres cartas! ¦ Alle drei Briefe sind da!
+Aile du moulin ¦ Windmill sail ¦ Aspa del molino ¦ Mühlenflügel
+%d sur 3 ¦ %d out of 3 ¦ %d de 3 ¦ %d von 3
+Les cinq coquillages ! ¦ All five shells! ¦ ¡Las cinco conchas! ¦ Alle fünf Muscheln!
+Toufik va être content ¦ Toufik will be pleased ¦ Toufik se va a alegrar ¦ Toufik wird sich freuen
+Trouvé ! ¦ Found it! ¦ ¡Encontrado! ¦ Gefunden!
+Il n'y a plus qu'à livrer ¦ Now just deliver it ¦ Solo falta entregarlo ¦ Jetzt nur noch ausliefern
+La galette est froide ¦ The pancake is cold ¦ La torta está fría ¦ Der Pfannkuchen ist kalt
+Retourne voir Zéphyrine ¦ Go back to Zéphyrine ¦ Vuelve con Zéphyrine ¦ Geh zurück zu Zéphyrine
+
+// --- objectifs, chapitre 1
+Rejoins Madame Cachet devant le Relais ¦ Meet Madame Cachet outside the post office ¦ Ve con Madame Cachet, delante de Correos ¦ Triff Madame Cachet vor der Poststation
+Retrouve les lettres envolées : %d / 3 ¦ Find the runaway letters: %d / 3 ¦ Encuentra las cartas voladas: %d / 3 ¦ Finde die verwehten Briefe: %d / 3
+Rapporte les lettres à Madame Cachet ¦ Bring the letters back to Madame Cachet ¦ Lleva las cartas a Madame Cachet ¦ Bring Madame Cachet die Briefe
+L'épreuve du facteur : fais le tour du village ¦ The postman's trial: race around the village ¦ La prueba del cartero: da la vuelta al pueblo ¦ Die Postbotenprüfung: einmal rund ums Dorf
+Retourne voir Madame Cachet ¦ Go back to Madame Cachet ¦ Vuelve con Madame Cachet ¦ Geh zurück zu Madame Cachet
+Porte la lettre à Zéphyrine, au moulin ¦ Take the letter to Zéphyrine, at the windmill ¦ Lleva la carta a Zéphyrine, al molino ¦ Bring Zéphyrine den Brief zur Mühle
+Retrouve les ailes du moulin : %d / 3 ¦ Find the windmill's sails: %d / 3 ¦ Encuentra las aspas del molino: %d / 3 ¦ Finde die Mühlenflügel: %d / 3
+Rapporte les ailes à Zéphyrine ¦ Bring the sails back to Zéphyrine ¦ Lleva las aspas a Zéphyrine ¦ Bring Zéphyrine die Flügel
+Plane à travers les cerceaux : %d / 4 ¦ Glide through the hoops: %d / 4 ¦ Planea por los aros: %d / 4 ¦ Gleite durch die Reifen: %d / 4
+Retourne voir Zéphyrine, au moulin ¦ Go back to Zéphyrine, at the windmill ¦ Vuelve con Zéphyrine, al molino ¦ Geh zurück zu Zéphyrine an der Mühle
+Descends du moulin, de cerceau en cerceau ¦ Fly down from the windmill, hoop by hoop ¦ Baja del molino, de aro en aro ¦ Von der Mühle hinab, Reifen für Reifen
+Trouve Toufik sur la plage, à l'est ¦ Find Toufik on the beach, to the east ¦ Encuentra a Toufik en la playa, al este ¦ Finde Toufik am Strand, im Osten
+Accroche-toi aux anneaux jusqu'à l'île de Puce ¦ Swing from ring to ring to Puce's isle ¦ Ve de anilla en anilla hasta la isla de Puce ¦ Von Ring zu Ring bis zu Puces Insel
+Rejoins Oscar sur son île ¦ Join Oscar on his isle ¦ Ve a la isla de Oscar ¦ Geh zu Oscar auf seine Insel
+Rejoins la plage d'île en île ¦ Get back to the beach, isle by isle ¦ Vuelve a la playa de isla en isla ¦ Von Insel zu Insel zurück zum Strand
+Va voir Lichen, au terrier de la forêt ¦ Go and see Lichen, at the forest burrow ¦ Ve a ver a Lichen, en la madriguera del bosque ¦ Geh zu Lichen, in den Bau im Wald
+Entre dans le temple, au nord ¦ Enter the temple, to the north ¦ Entra en el templo, al norte ¦ Betritt den Tempel im Norden
+Réveille les trois cristaux ¦ Wake the three crystals ¦ Despierta los tres cristales ¦ Wecke die drei Kristalle
+Traverse le souffle de l'île ¦ Cross the island's breath ¦ Atraviesa el aliento de la isla ¦ Durchquere den Atem der Insel
+Écrase les trois dalles ¦ Slam the three slabs ¦ Aplasta las tres losas ¦ Stampfe auf die drei Platten
+Affronte le Grand Cauchemar ¦ Face the Great Nightmare ¦ Enfréntate a la Gran Pesadilla ¦ Stell dich dem Großen Albtraum
+Rattrape la lettre pour Aurore ¦ Catch the letter for Aurore ¦ Atrapa la carta para Aurore ¦ Fang den Brief für Aurore
+Monte sur la colline, la lettre pour Aurore y tourne ¦ Climb the hill, Aurore's letter is whirling there ¦ Sube a la colina, allí gira la carta para Aurore ¦ Auf den Hügel, dort wirbelt der Brief für Aurore
+Grimpe au sommet du Phare ¦ Climb to the top of the Lighthouse ¦ Sube a lo alto del Faro ¦ Steig auf den Leuchtturm
+Il est à bout de souffle ¦ He's out of breath ¦ Está sin aliento ¦ Er ist außer Atem
+C'est le moment : tape-le ! ¦ Now's your chance: hit him! ¦ ¡Es el momento: dale! ¦ Jetzt oder nie: Schlag zu!
+Timbre de chasse, %d sur 12 ¦ Hunting stamp, %d out of 12 ¦ Sello de caza, %d de 12 ¦ Jagdmarke, %d von 12
+%d cauchemars renvoyés au lit ¦ %d nightmares sent back to bed ¦ %d pesadillas mandadas a la cama ¦ %d Albträume ins Bett geschickt
+Le Grand Cauchemar ¦ The Great Nightmare ¦ La Gran Pesadilla ¦ Der Große Albtraum
+L'Insomnie ¦ Insomnia ¦ La Insomnia ¦ Die Schlaflosigkeit
+
+// --- astuces
+un Chipeur a pris un timbre : rattrape-le et tape-le ¦ a Snatcher took a stamp: catch him and hit him ¦ un Birlón te quitó un sello: alcánzalo y dale ¦ ein Stibitzer hat eine Marke: Fang ihn und schlag zu
+danser ¦ dance ¦ bailar ¦ tanzen
+garde-robe : se changer ¦ wardrobe: get changed ¦ armario: cambiarse ¦ Garderobe: umziehen
+cette emote se gagne avec une collection de timbres ¦ earn this emote with a stamp collection ¦ este gesto se gana con una colección de sellos ¦ dieses Emote gibt es für eine Markensammlung
+frapper ¦ strike ¦ golpear ¦ schlagen
+sauter dans les cerceaux hauts ¦ jump through the high hoops ¦ saltar por los aros altos ¦ durch die hohen Reifen springen
+plonger pour gagner du temps ¦ dive to save time ¦ lanzarse para ganar tiempo ¦ hechten spart Zeit
+Ta cape sait planer ! ¦ Your cape can glide! ¦ ¡Tu capa sabe planear! ¦ Dein Umhang kann gleiten!
+Garde Espace appuyé en l'air ¦ Hold Space in mid-air ¦ Mantén Espacio en el aire ¦ Halte in der Luft die Leertaste
+garder en l'air pour planer ¦ hold in mid-air to glide ¦ mantener en el aire para planear ¦ in der Luft halten zum Gleiten
+Ta cape sait s'accrocher ! ¦ Your cape can hook on! ¦ ¡Tu capa sabe engancharse! ¦ Dein Umhang kann einhaken!
+garder en l'air ; le chrono part au premier cerceau ¦ hold in mid-air; the clock starts at the first hoop ¦ mantener en el aire; el crono empieza en el primer aro ¦ in der Luft halten; die Zeit läuft ab dem ersten Reifen
+%d cerceaux en %d secondes ¦ %d hoops in %d seconds ¦ %d aros en %d segundos ¦ %d Reifen in %d Sekunden
+%d portes en %d secondes ¦ %d gates in %d seconds ¦ %d puertas en %d segundos ¦ %d Tore in %d Sekunden
+Réussi en %.1f secondes ¦ Done in %.1f seconds ¦ Logrado en %.1f segundos ¦ Geschafft in %.1f Sekunden
+Au cœur de l'insomnie ¦ Deep inside the insomnia ¦ En el corazón del insomnio ¦ Im Herzen der Schlaflosigkeit
+Dans le rêve de l'île ¦ Inside the island's dream ¦ En el sueño de la isla ¦ Im Traum der Insel
+souffler sur les trois roues, sans traîner ¦ blow on all three wheels, and be quick ¦ soplar en las tres ruedas, sin entretenerse ¦ alle drei Räder anpusten, ohne zu trödeln
+réveiller les trois cristaux avant qu'ils ne se rendorment ¦ wake all three crystals before they doze off again ¦ despertar los tres cristales antes de que se duerman ¦ alle drei Kristalle wecken, ehe sie wieder einnicken
+juste à temps : rendre leur lueur aux hiboux ¦ just in time: send the owls their glow back ¦ justo a tiempo: devolver su luz a los búhos ¦ im richtigen Moment: den Eulen ihr Leuchten zurückschicken
+en l'air, près d'un tambour : bondir dessus, il te renvoie au suivant ¦ in mid-air, near a drum: bounce off it to the next one ¦ en el aire, junto a un tambor: rebota hasta el siguiente ¦ in der Luft, bei einer Trommel: abprallen, weiter zur nächsten
+garder dans le souffle doré pour monter ¦ hold inside the golden updraft to rise ¦ mantener en el soplo dorado para subir ¦ im goldenen Aufwind halten, um zu steigen
+saute au-dessus d'une dalle, puis ¦ jump above a slab, then ¦ salta sobre una losa y luego ¦ spring über eine Platte, dann
+écrase-la ¦ slam it ¦ aplástala ¦ draufstampfen
+juste à temps : lui rendre ses lueurs ¦ just in time: send her glow back ¦ justo a tiempo: devolverle sus luces ¦ im richtigen Moment: ihr Leuchten zurückschicken
+sauter au-dessus des ondes ¦ jump over the shockwaves ¦ saltar sobre las ondas ¦ über die Wellen springen
+esquiver la charge ¦ dodge the charge ¦ esquivar la embestida ¦ dem Ansturm ausweichen
+Elle se cache dans ses feuilles ¦ She's hiding in her leaves ¦ Se esconde entre sus hojas ¦ Sie versteckt sich in ihren Blättern
+Approche, et souffle : quatre fois F ¦ Get close and blow: F, four times ¦ Acércate y sopla: cuatro veces F ¦ Geh ran und puste: viermal F
+Elle prend son envol ¦ She's taking off ¦ Alza el vuelo ¦ Sie hebt ab
+Monte dans un souffle, puis F quand la cible apparaît ¦ Ride an updraft, then F when the target appears ¦ Sube en un soplo y pulsa F cuando salga la diana ¦ Steig im Aufwind, dann F, wenn das Ziel erscheint
+frappe son réveil, vite ! ¦ hit her alarm clock, quick! ¦ golpea su despertador, ¡rápido! ¦ schnell, schlag auf ihren Wecker!
+souffle ses feuilles : encore une fois ! ¦ blow her leaves away: once more! ¦ sopla sus hojas: ¡una vez más! ¦ puste die Blätter weg: noch einmal!
+souffle ses feuilles : encore deux fois ¦ blow her leaves away: twice more ¦ sopla sus hojas: dos veces más ¦ puste die Blätter weg: noch zweimal
+souffle ses feuilles : encore trois fois ¦ blow her leaves away: three more times ¦ sopla sus hojas: tres veces más ¦ puste die Blätter weg: noch dreimal
+souffle ses feuilles : quatre couches à chasser ¦ blow her leaves away: four layers to go ¦ sopla sus hojas: cuatro capas ¦ puste die Blätter weg: vier Schichten
+approche-toi d'elle, puis F pour souffler ses feuilles ¦ get close, then F to blow her leaves away ¦ acércate y pulsa F para soplar sus hojas ¦ geh ran, dann F, um die Blätter wegzupusten
+la cible est là : pique sur elle ! ¦ there's the target: dive on her! ¦ ahí está la diana: ¡cae sobre ella! ¦ da ist das Ziel: Stürz dich drauf!
+garder : monte dans un des quatre souffles ¦ hold: rise in one of the four updrafts ¦ mantener: sube en uno de los cuatro soplos ¦ halten: Steig in einem der vier Aufwinde
+garder : plane vers elle ¦ hold: glide towards her ¦ mantener: planea hacia ella ¦ halten: Gleite zu ihr
+Ses feuilles la protègent ¦ Her leaves protect her ¦ Sus hojas la protegen ¦ Ihre Blätter schützen sie
+F pour les souffler, puis frappe ! ¦ F to blow them away, then strike! ¦ F para soplarlas, ¡y golpea! ¦ F zum Wegpusten, dann zuschlagen!
+Tu tiens la Braise. Tout autour, le rêve s'apaise. L'île soupire. ¦ You hold the Ember. All around, the dream grows calm. The island sighs. ¦ Tienes la Brasa. Alrededor, el sueño se calma. La isla suspira. ¦ Du hältst die Glut. Ringsum wird der Traum ruhig. Die Insel seufzt.
+L'île soupire d'aise… et la lettre pour Aurore s'envole en haut de la colline. Rattrape-la ! ¦ The island sighs with relief… and Aurore's letter flies off to the top of the hill. Catch it! ¦ La isla suspira de gusto… y la carta para Aurore vuela a lo alto de la colina. ¡Atrápala! ¦ Die Insel seufzt vor Wohlbehagen… und Aurores Brief fliegt auf den Hügel. Fang ihn!
+La dernière note tremble dans ta patte. Quelque part, deux cent douze tuyaux retiennent leur souffle. ¦ The last note trembles in your paw. Somewhere, two hundred and twelve pipes hold their breath. ¦ La última nota tiembla en tu pata. En algún lugar, doscientos doce tubos contienen el aliento. ¦ Der letzte Ton zittert in deiner Pfote. Irgendwo halten zweihundertzwölf Pfeifen den Atem an.
+t'asseoir sur ta cape et dévaler la pente ¦ sit on your cape and race down the slope ¦ sentarte en la capa y bajar la cuesta ¦ setz dich auf den Umhang und saus den Hang hinab
+garder en l'air : le grand vent te porte vers l'est ¦ hold in mid-air: the strong wind carries you east ¦ mantener en el aire: el viento te lleva al este ¦ in der Luft halten: Der Wind trägt dich nach Osten
+bourrasque : souffle devant le moulinet ¦ gust: blow in front of the wind wheel ¦ ráfaga: sopla delante del molinillo ¦ Windstoß: Puste vor dem Windrad
+en l'air : écraser les Ronfleurs, ou frapper dans leur dos ¦ in mid-air: slam the Snorers, or hit them from behind ¦ en el aire: aplastar a los Roncones, o darles por detrás ¦ in der Luft: auf die Schnarcher stampfen, oder von hinten schlagen
+Quatre cerceaux ! ¦ Four hoops! ¦ ¡Cuatro aros! ¦ Vier Reifen!
+Zéphyrine a une idée derrière la tête ¦ Zéphyrine is up to something ¦ Zéphyrine trama algo ¦ Zéphyrine führt etwas im Schilde
+
+// --- touche E
+Parler ¦ Talk ¦ Hablar ¦ Reden
+Toquer ¦ Knock ¦ Llamar ¦ Klopfen
+Caresser ¦ Stroke ¦ Acariciar ¦ Streicheln
+Entrer dans le temple ¦ Enter the temple ¦ Entrar en el templo ¦ Tempel betreten
+Entrer dans les Orgues ¦ Enter the Organ ¦ Entrar en el Órgano ¦ Orgel betreten
+Rentrer au village ¦ Return to the village ¦ Volver al pueblo ¦ Zurück ins Dorf
+Sortir ¦ Go out ¦ Salir ¦ Rausgehen
+Appeler l'île ¦ Call the island ¦ Llamar a la isla ¦ Die Insel rufen
+Jouer la note ¦ Play the note ¦ Tocar la nota ¦ Den Ton spielen
+Monter dans la montgolfière ¦ Board the hot-air balloon ¦ Subir al globo ¦ In den Ballon steigen
+S'asseoir à côté ¦ Sit beside them ¦ Sentarse al lado ¦ Dazusetzen
+S'asseoir ¦ Sit down ¦ Sentarse ¦ Hinsetzen
+Câlin ¦ Hug ¦ Abrazo ¦ Umarmen
+Rentrer chez toi ¦ Go home ¦ Entrar en casa ¦ Nach Hause
+Dormir jusqu'au matin ¦ Sleep until morning ¦ Dormir hasta la mañana ¦ Bis zum Morgen schlafen
+Faire la sieste jusqu'au soir ¦ Nap until evening ¦ Echar la siesta hasta la tarde ¦ Bis zum Abend dösen
+Se changer ¦ Get changed ¦ Cambiarse ¦ Umziehen
+S'asseoir au coin du feu ¦ Sit by the fire ¦ Sentarse junto al fuego ¦ Ans Feuer setzen
+Pêcher ¦ Fish ¦ Pescar ¦ Angeln
+Remonter ! ¦ Reel it in! ¦ ¡Recoger! ¦ Einholen!
+Lire ton courrier ¦ Read your mail ¦ Leer tu correo ¦ Deine Post lesen
+Prendre la tournée ¦ Take the round ¦ Aceptar el reparto ¦ Tour übernehmen
+Glisser ¦ Slide ¦ Deslizarse ¦ Rutschen
+Courir ¦ Race ¦ Correr ¦ Rennen
+Ne plus suivre ¦ Stop following ¦ Dejar de seguir ¦ Nicht mehr folgen
+Viens avec moi ¦ Come with me ¦ Ven conmigo ¦ Komm mit
+Adopter ¦ Adopt ¦ Adoptar ¦ Adoptieren
+
+// --- chapitre 2
+Appuie sur F ¦ Press F ¦ Pulsa F ¦ Drück F
+Ta cape sait souffler ! ¦ Your cape can blow! ¦ ¡Tu capa sabe soplar! ¦ Dein Umhang kann pusten!
+bourrasque : souffle devant les moulinets ¦ gust: blow in front of the wind wheels ¦ ráfaga: sopla delante de los molinillos ¦ Windstoß: Puste vor den Windrädern
+Ta cape sait parer ! ¦ Your cape can block! ¦ ¡Tu capa sabe parar golpes! ¦ Dein Umhang kann parieren!
+se protéger ; juste à temps, le marron repart ¦ shield yourself; well timed, the conker flies back ¦ protegerse; a tiempo, la castaña vuelve ¦ schützen; im richtigen Moment fliegt die Kastanie zurück
+Ta cape sait piquer ! ¦ Your cape can dive! ¦ ¡Tu capa sabe caer en picado! ¦ Dein Umhang kann Sturzflug!
+En l'air, F près d'un tambour ¦ In mid-air, F near a drum ¦ En el aire, F junto a un tambor ¦ In der Luft, F bei einer Trommel
+saute près d'un tambour, puis F : il te renvoie au suivant ¦ jump near a drum, then F: it sends you to the next ¦ salta junto a un tambor y pulsa F: te lanza al siguiente ¦ spring neben eine Trommel, dann F: Sie wirft dich zur nächsten
+monter dans le souffle, puis planer de cerceau en cerceau ¦ rise in the updraft, then glide from hoop to hoop ¦ subir en el soplo y planear de aro en aro ¦ im Aufwind steigen, dann von Reifen zu Reifen gleiten
+Un moulinet tourne ! ¦ A wind wheel is spinning! ¦ ¡Un molinillo gira! ¦ Ein Windrad dreht sich!
+Une pelote de retrouvée ¦ One ball of yarn found ¦ Un ovillo recuperado ¦ Ein Knäuel gefunden
+Touché ! ¦ Got him! ¦ ¡Tocado! ¦ Getroffen!
+Encore un coup, il ne tient plus debout ¦ One more hit, he can barely stand ¦ Un golpe más, ya no se tiene en pie ¦ Noch ein Treffer, er kann kaum stehen
+Encore deux coups ¦ Two more hits ¦ Dos golpes más ¦ Noch zwei Treffer
+Il s'accroche : encore trois coups ¦ He's hanging on: three more hits ¦ Aguanta: tres golpes más ¦ Er hält durch: noch drei Treffer
+il souffle, tape-le maintenant ! ¦ he's catching his breath, hit him now! ¦ está jadeando, ¡dale ahora! ¦ er schnauft, schlag jetzt zu!
+plonger pour le rattraper ¦ dive to catch him ¦ lanzarse para alcanzarlo ¦ hechten, um ihn einzuholen
+le taper quand il ralentit ¦ hit him when he slows down ¦ darle cuando frene ¦ schlagen, wenn er langsamer wird
+BOUM ! ¦ BOOM! ¦ ¡BUM! ¦ BUMM!
+%d tambour sur 3 ¦ %d drum out of 3 ¦ %d tambor de 3 ¦ %d Trommel von 3
+%d tambours sur 3 ¦ %d drums out of 3 ¦ %d tambores de 3 ¦ %d Trommeln von 3
+Fais tourner les trois roues à la fois ¦ Get all three wheels spinning at once ¦ Haz girar las tres ruedas a la vez ¦ Dreh alle drei Räder gleichzeitig
+Endors les hiboux : renvoie-leur leur lueur ¦ Put the owls to sleep: send their glow back ¦ Duerme a los búhos: devuélveles su luz ¦ Schläfere die Eulen ein: Schick ihr Leuchten zurück
+Bondis sur les trois tambours ¦ Bounce on all three drums ¦ Rebota en los tres tambores ¦ Prall von allen drei Trommeln ab
+Attrape la note ¦ Catch the note ¦ Atrapa la nota ¦ Fang den Ton
+Affronte l'Insomnie ¦ Face Insomnia ¦ Enfréntate a la Insomnia ¦ Stell dich der Schlaflosigkeit
+Frappe son réveil ! ¦ Hit her alarm clock! ¦ ¡Golpea su despertador! ¦ Schlag auf ihren Wecker!
+Renvoie-lui ses lueurs ¦ Send her glow back ¦ Devuélvele sus luces ¦ Schick ihr Leuchten zurück
+Souffle ses feuilles, puis frappe ¦ Blow her leaves away, then strike ¦ Sopla sus hojas y golpea ¦ Puste die Blätter weg, dann schlag zu
+Pique sur elle depuis les airs ¦ Dive on her from above ¦ Cae sobre ella desde el aire ¦ Stürz dich von oben auf sie
+Une drôle de lettre attend chez Madame Cachet ¦ A strange letter awaits at Madame Cachet's ¦ Una carta rara espera en casa de Madame Cachet ¦ Bei Madame Cachet wartet ein seltsamer Brief
+Va parler à l'île, au bout du belvédère ¦ Go and talk to the island, at the end of the lookout ¦ Ve a hablar con la isla, al final del mirador ¦ Sprich mit der Insel, am Ende des Aussichtspunkts
+Traverse le pont et trouve Girolle ¦ Cross the bridge and find Girolle ¦ Cruza el puente y busca a Girolle ¦ Geh über die Brücke und finde Girolle
+Trouve Girolle, au centre du village ¦ Find Girolle, in the middle of the village ¦ Busca a Girolle, en el centro del pueblo ¦ Finde Girolle, mitten im Dorf
+Relance les moulinets : %d / 3 ¦ Get the wind wheels spinning: %d / 3 ¦ Pon en marcha los molinillos: %d / 3 ¦ Wirf die Windräder an: %d / 3
+Raconte la bonne nouvelle à Girolle ¦ Tell Girolle the good news ¦ Cuéntale a Girolle la buena noticia ¦ Erzähl Girolle die gute Nachricht
+Descends les crêtes, de cerceau en cerceau ¦ Fly down the ridges, hoop by hoop ¦ Baja las crestas, de aro en aro ¦ Die Grate hinab, Reifen für Reifen
+Va voir Tricotin, à la bergerie ¦ Go and see Tricotin, at the sheepfold ¦ Ve a ver a Tricotin, en el aprisco ¦ Geh zu Tricotin, in den Schafstall
+Rattrape le Chipeur et tape-le : %d / 3 ¦ Catch the Snatcher and hit him: %d / 3 ¦ Alcanza al Birlón y dale: %d / 3 ¦ Fang den Stibitzer und schlag zu: %d / 3
+Retrouve les pelotes volées : %d / 3 ¦ Find the stolen yarn: %d / 3 ¦ Encuentra los ovillos robados: %d / 3 ¦ Finde die geklauten Knäuel: %d / 3
+Rapporte la laine à Tricotin ¦ Bring the wool back to Tricotin ¦ Lleva la lana a Tricotin ¦ Bring Tricotin die Wolle
+Trouve Ficelle, passé le col ¦ Find Ficelle, beyond the pass ¦ Busca a Ficelle, pasado el paso ¦ Finde Ficelle, hinter dem Pass
+Bondis sur les tambours : %d / 3 ¦ Bounce on the drums: %d / 3 ¦ Rebota en los tambores: %d / 3 ¦ Prall von den Trommeln ab: %d / 3
+Retourne voir Ficelle ¦ Go back to Ficelle ¦ Vuelve con Ficelle ¦ Geh zurück zu Ficelle
+Passe les seize cerceaux dans l'ordre ¦ Fly through all sixteen hoops in order ¦ Pasa por los dieciséis aros en orden ¦ Flieg der Reihe nach durch alle sechzehn Reifen
+Porte la clé à Séraphin, devant les Orgues ¦ Take the key to Séraphin, outside the Organ ¦ Lleva la llave a Séraphin, ante el Órgano ¦ Bring Séraphin den Schlüssel, vor der Orgel
+Entre dans les Grandes Orgues ¦ Enter the Great Organ ¦ Entra en el Gran Órgano ¦ Betritt die Große Orgel
+Montre la note à Séraphin ¦ Show the note to Séraphin ¦ Enséñale la nota a Séraphin ¦ Zeig Séraphin den Ton
+Fais la grande ronde au-dessus de Flanelle ¦ Fly the grand round above Flanelle ¦ Haz la gran ronda sobre Flanelle ¦ Flieg die große Runde über Flanelle
+Madame Cachet a l'air de préparer quelque chose ¦ Madame Cachet seems to be up to something ¦ Parece que Madame Cachet prepara algo ¦ Madame Cachet scheint etwas vorzuhaben
+Joue la note à l'oreille de Flanelle, à l'ouest ¦ Play the note into Flanelle's ear, to the west ¦ Toca la nota al oído de Flanelle, al oeste ¦ Spiel Flanelle den Ton ins Ohr, im Westen
+bondis sur le tambour : il te relance vers le ciel ¦ bounce on the drum: it launches you skyward ¦ rebota en el tambor: te lanza al cielo ¦ prall von der Trommel ab: Sie wirft dich in den Himmel
+
+// --- quêtes d'à côté
+Les courses libres ¦ Free races ¦ Carreras libres ¦ Freie Rennen
+Un timbre par course, aux anneaux dorés : %d sur %d ¦ One stamp per race, at the golden rings: %d of %d ¦ Un sello por carrera, en las anillas doradas: %d de %d ¦ Eine Marke pro Rennen, an den goldenen Ringen: %d von %d
+Les glissades ¦ Slides ¦ Toboganes ¦ Rutschpartien
+Un timbre par piste, assis sur la cape : touche C ¦ One stamp per track, sitting on your cape: C key ¦ Un sello por pista, sentado en la capa: tecla C ¦ Eine Marke pro Bahn, auf dem Umhang sitzend: Taste C
+Va voir %s ¦ Go and see %s ¦ Ve a ver a %s ¦ Geh zu %s
+Des lettres à prendre : %s ¦ Letters to collect: %s ¦ Cartas por recoger: %s ¦ Briefe abzuholen: %s
+%s a quelque chose à te demander ¦ %s has something to ask you ¦ %s quiere pedirte algo ¦ %s möchte dich um etwas bitten
+Rapporte-les à Toufik, sur la plage ¦ Take them to Toufik, on the beach ¦ Llévaselas a Toufik, a la playa ¦ Bring sie Toufik an den Strand
+Ramasse-les autour du lagon : %d sur 5 ¦ Pick them up around the lagoon: %d of 5 ¦ Recógelas alrededor de la laguna: %d de 5 ¦ Sammle sie rund um die Lagune: %d von 5
+Rapporte-les à Oscar, sur son île ¦ Take them to Oscar, on his isle ¦ Llévaselas a Oscar, a su isla ¦ Bring sie Oscar auf seine Insel
+Cherche dans la grotte tiède, au nord-ouest ¦ Look in the warm cave, to the northwest ¦ Busca en la gruta tibia, al noroeste ¦ Such in der lauwarmen Höhle im Nordwesten
+Rapporte la partition à Lichen ¦ Take the sheet music to Lichen ¦ Llévale la partitura a Lichen ¦ Bring Lichen die Noten
+La partition s'est envolée au nord-ouest ¦ The sheet music blew away to the northwest ¦ La partitura voló hacia el noroeste ¦ Die Noten sind nach Nordwesten geweht
+Rends-le au maire ¦ Return it to the mayor ¦ Devuélveselo al alcalde ¦ Gib ihn dem Bürgermeister zurück
+Il est tombé dans un nid, au nord-ouest ¦ It ended up in a nest, to the northwest ¦ Acabó en un nido, al noroeste ¦ Er ist in einem Nest gelandet, im Nordwesten
+Porte-le à Puce, sur son île ¦ Take it to Puce, on her isle ¦ Llévaselo a Puce, a su isla ¦ Bring es Puce auf ihre Insel
+Vite, à la mairie, avant qu'elle refroidisse ! ¦ Quick, to the town hall before it gets cold! ¦ ¡Rápido, al ayuntamiento, antes de que se enfríe! ¦ Schnell zum Rathaus, bevor er kalt wird!
+Elle a refroidi : Zéphyrine en a une autre ¦ It went cold: Zéphyrine has another one ¦ Se ha enfriado: Zéphyrine tiene otra ¦ Er ist kalt geworden: Zéphyrine hat noch einen
+La tournée du jour ¦ Round of the day ¦ El reparto del día ¦ Tour des Tages
+Tournée du jour ¦ Round of the day ¦ Reparto del día ¦ Tour des Tages
+Prends un colis au kiosque du village ¦ Pick up a parcel at the village bandstand ¦ Recoge un paquete en el quiosco del pueblo ¦ Hol ein Paket am Pavillon im Dorf
+À livrer : %s ¦ To deliver: %s ¦ Por entregar: %s ¦ Zu liefern: %s
+Porte-la à Girolle, sans un seul choc ¦ Take it to Girolle, without a single knock ¦ Llévasela a Girolle, sin un solo golpe ¦ Bring ihn Girolle, ohne einen einzigen Stoß
+La citrouille de Marron ¦ Marron's pumpkin ¦ La calabaza de Marron ¦ Marrons Kürbis
+Marron cherche un porteur délicat ¦ Marron needs someone with gentle paws ¦ Marron busca un porteador delicado ¦ Marron sucht einen behutsamen Träger
+Les veillées ¦ Vigils ¦ Las veladas ¦ Nachtwachen
+Calmer les temples qui rêvent encore : %d lunes sur %d ¦ Calm the temples that still dream: %d moons of %d ¦ Calmar los templos que aún sueñan: %d lunas de %d ¦ Die noch träumenden Tempel beruhigen: %d von %d Monden
+
+// --- courses et tournées
+Le tour du village ¦ Around the village ¦ La vuelta al pueblo ¦ Rund ums Dorf
+La descente du moulin ¦ The windmill run ¦ La bajada del molino ¦ Die Mühlenabfahrt
+Du temple au village ¦ From temple to village ¦ Del templo al pueblo ¦ Vom Tempel zum Dorf
+D'île en île ¦ From isle to isle ¦ De isla en isla ¦ Von Insel zu Insel
+Les crêtes rousses ¦ The russet ridges ¦ Las crestas rojizas ¦ Die roten Grate
+La grande ronde ¦ The grand round ¦ La gran ronda ¦ Die große Runde
+La rampe du moulin ¦ The windmill ramp ¦ La rampa del molino ¦ Die Mühlenrampe
+Le slalom de la colline ¦ The hill slalom ¦ El eslalon de la colina ¦ Der Hügelslalom
+Le grand toboggan roux ¦ The great russet slide ¦ El gran tobogán rojizo ¦ Die große rote Rutsche
+assis sur la cape, c'est la règle ! ¦ sitting on your cape, that's the rule! ¦ sentado en la capa, ¡es la regla! ¦ auf dem Umhang sitzen, so ist die Regel!
+t'accrocher à l'anneau ¦ hook onto the ring ¦ engancharte a la anilla ¦ in den Ring einhaken
+fondre sur le tambour et rebondir ¦ dive onto the drum and bounce ¦ caer sobre el tambor y rebotar ¦ auf die Trommel stürzen und abprallen
+Elle part devant le Relais ¦ It starts outside the post office ¦ Sale de delante de Correos ¦ Start vor der Poststation
+Elle part du pied du moulin ¦ It starts at the foot of the windmill ¦ Sale del pie del molino ¦ Start am Fuß der Mühle
+Elle part de la plus haute des petites îles ¦ It starts on the highest of the little isles ¦ Sale de la islita más alta ¦ Start auf der höchsten der kleinen Inseln
+Elle part de la colline du temple ¦ It starts on the temple hill ¦ Sale de la colina del templo ¦ Start auf dem Tempelhügel
+Elle part des crêtes de Flanelle, au nord-ouest ¦ It starts on Flanelle's ridges, to the northwest ¦ Sale de las crestas de Flanelle, al noroeste ¦ Start auf Flanelles Graten, im Nordwesten
+Elle part à côté de Ficelle ¦ It starts next to Ficelle ¦ Sale de al lado de Ficelle ¦ Start neben Ficelle
+Elle part à l'est de Flanelle, près du grand souffle ¦ It starts east of Flanelle, near the big updraft ¦ Sale del este de Flanelle, junto al gran soplo ¦ Start im Osten von Flanelle, beim großen Aufwind
+En haut du moulin, à dévaler sur la cape ¦ At the top of the windmill, ridden on your cape ¦ En lo alto del molino, para bajar en la capa ¦ Oben an der Mühle, auf dem Umhang hinab
+Au sommet de la colline du temple ¦ At the top of the temple hill ¦ En la cima de la colina del templo ¦ Oben auf dem Tempelhügel
+Au moulinet du plateau, à Flanelle ¦ By the wind wheel on Flanelle's plateau ¦ Junto al molinillo de la meseta, en Flanelle ¦ Beim Windrad auf Flanelles Hochebene
+Un soufflé au fromage ¦ A cheese soufflé ¦ Un suflé de queso ¦ Ein Käsesoufflé
+Trois cartes postales ¦ Three postcards ¦ Tres postales ¦ Drei Postkarten
+Un télégramme ¦ A telegram ¦ Un telegrama ¦ Ein Telegramm
+Un vase bleu ¦ A blue vase ¦ Un jarrón azul ¦ Eine blaue Vase
+Des croissants chauds ¦ Warm croissants ¦ Cruasanes calientes ¦ Warme Croissants
+La gazette du matin ¦ The morning paper ¦ El diario de la mañana ¦ Die Morgenzeitung
+Une tarte aux prunes ¦ A plum tart ¦ Una tarta de ciruelas ¦ Ein Pflaumenkuchen
+Un colis qui fait tic-tac ¦ A parcel that goes tick-tock ¦ Un paquete que hace tictac ¦ Ein Paket, das tickt
+Des œufs frais ¦ Fresh eggs ¦ Huevos frescos ¦ Frische Eier
+Deux invitations ¦ Two invitations ¦ Dos invitaciones ¦ Zwei Einladungen
+Une lettre parfumée ¦ A scented letter ¦ Una carta perfumada ¦ Ein duftender Brief
+Trop tard ! ¦ Too late! ¦ ¡Demasiado tarde! ¦ Zu spät!
+Retour au départ : on recommence ¦ Back to the start: let's go again ¦ Vuelta a la salida: otra vez ¦ Zurück zum Start: noch einmal
+%d nouvelles courses ¦ %d new races ¦ %d carreras nuevas ¦ %d neue Rennen
+Elles t'attendent sur la carte ¦ They're waiting on the map ¦ Te esperan en el mapa ¦ Sie warten auf der Karte
+Nouvelle glissade : %s ¦ New slide: %s ¦ Nuevo tobogán: %s ¦ Neue Rutschpartie: %s
+Nouvelle course : %s ¦ New race: %s ¦ Nueva carrera: %s ¦ Neues Rennen: %s
+s'asseoir sur la cape, et la pente fait le reste ¦ sit on your cape and let the slope do the rest ¦ siéntate en la capa y la cuesta hace el resto ¦ setz dich auf den Umhang, den Rest macht der Hang
+Fragile ! Pas un seul coup ¦ Fragile! Not a single knock ¦ ¡Frágil! Ni un solo golpe ¦ Zerbrechlich! Kein einziger Stoß
+Urgent ! %d secondes ¦ Urgent! %d seconds ¦ ¡Urgente! %d segundos ¦ Eilig! %d Sekunden
+%d adresses, %d secondes ¦ %d addresses, %d seconds ¦ %d direcciones, %d segundos ¦ %d Adressen, %d Sekunden
+évite les monstres, ou pare leurs coups ¦ avoid the monsters, or block their hits ¦ evita a los monstruos, o para sus golpes ¦ meide die Monster oder pariere ihre Schläge
+coupe par les airs ¦ take a shortcut through the air ¦ ataja por el aire ¦ nimm die Abkürzung durch die Luft
+commence par la plus proche ¦ start with the nearest one ¦ empieza por la más cercana ¦ fang mit der nächsten an
+Marron en a une autre ¦ Marron has another one ¦ Marron tiene otra ¦ Marron hat noch einen
+Il y en a un autre au kiosque ¦ There's another one at the bandstand ¦ Hay otro en el quiosco ¦ Am Pavillon gibt es noch einen
+Patatras… ¦ Whoops… ¦ Cataplum… ¦ Hoppla…
+Et d'une ! ¦ One down! ¦ ¡Una menos! ¦ Die erste ist geschafft!
+Plus qu'une ! ¦ One to go! ¦ ¡Solo falta una! ¦ Nur noch eine!
+Livré, sans une égratignure ¦ Delivered without a scratch ¦ Entregado sin un rasguño ¦ Geliefert, ohne einen Kratzer
+Un nouveau timbre ¦ A new stamp ¦ Un sello nuevo ¦ Eine neue Marke
+%.1f secondes ¦ %.1f seconds ¦ %.1f segundos ¦ %.1f Sekunden
+Nouveau record ! ¦ New record! ¦ ¡Nuevo récord! ¦ Neuer Rekord!
+Record à battre : %.1f s ¦ Record to beat: %.1f s ¦ Récord a batir: %.1f s ¦ Zu schlagen: %.1f s
+Un Chipeur doré rôde ¦ A golden Snatcher is about ¦ Un Birlón dorado anda suelto ¦ Ein goldener Stibitzer schleicht umher
+Attrape-le avant l'aube ¦ Catch him before dawn ¦ Atrápalo antes del alba ¦ Fang ihn vor dem Morgengrauen
+Une étoile est tombée ¦ A star has fallen ¦ Ha caído una estrella ¦ Ein Stern ist gefallen
+Va la ramasser avant l'aube ¦ Go and pick it up before dawn ¦ Ve a recogerla antes del alba ¦ Heb ihn vor dem Morgengrauen auf
+Ramasse-la avant l'aube ¦ Pick it up before dawn ¦ Recógela antes del alba ¦ Heb ihn vor dem Morgengrauen auf
+Le Chipeur doré est pris ! ¦ The golden Snatcher is caught! ¦ ¡El Birlón dorado ha caído! ¦ Der goldene Stibitzer ist gefasst!
+Il promet de ne plus recommencer. Encore. ¦ He promises never to do it again. Again. ¦ Promete no volver a hacerlo. Otra vez. ¦ Er verspricht, es nie wieder zu tun. Schon wieder.
+Le kiosque garde toujours une tournée ¦ The bandstand always has another round ¦ En el quiosco siempre hay otro reparto ¦ Am Pavillon wartet immer eine Tour
+Une étoile dans la besace ¦ A star in the mailbag ¦ Una estrella en la cartera ¦ Ein Stern in der Posttasche
+Elle est encore tiède ¦ It's still warm ¦ Aún está tibia ¦ Er ist noch warm
+
+// --- collections, tenues, capes, emotes
+Le village ¦ The village ¦ El pueblo ¦ Das Dorf
+La forêt et le moulin ¦ Forest and windmill ¦ El bosque y el molino ¦ Wald und Mühle
+Le rivage ¦ The shore ¦ La orilla ¦ Das Ufer
+Les hauteurs du nord ¦ Northern heights ¦ Las alturas del norte ¦ Die Nordhöhen
+Les petites îles ¦ The little isles ¦ Las islitas ¦ Die kleinen Inseln
+Les livraisons ¦ Deliveries ¦ Las entregas ¦ Lieferungen
+Les veillées des temples ¦ Temple vigils ¦ Veladas en los templos ¦ Tempel-Nachtwachen
+Les cauchemars ¦ Nightmares ¦ Las pesadillas ¦ Albträume
+Le bourg du vent ¦ The windy town ¦ El pueblo del viento ¦ Das Winddorf
+Les vergers ¦ The orchards ¦ Los huertos ¦ Die Obstgärten
+Les crêtes ¦ The ridges ¦ Las crestas ¦ Die Grate
+Les courses ¦ Races ¦ Las carreras ¦ Rennen
+Les nuits ¦ Nights ¦ Las noches ¦ Nächte
+Les tournées du jour ¦ Daily rounds ¦ Repartos del día ¦ Tagestouren
+Les correspondances ¦ Pen pals ¦ Correspondencia ¦ Briefwechsel
+Facteur ¦ Postman ¦ Cartero ¦ Postbote
+Jardinier ¦ Gardener ¦ Jardinero ¦ Gärtner
+Bondinet ¦ Bouncy cap ¦ Saltaseta ¦ Hüpfpilz
+Citrouille ¦ Pumpkin ¦ Calabaza ¦ Kürbis
+Aviateur ¦ Aviator ¦ Aviador ¦ Flieger
+Rêveur ¦ Dreamer ¦ Soñador ¦ Träumer
+Lugeur ¦ Sledger ¦ Trineísta ¦ Rodler
+Roi des songes ¦ King of dreams ¦ Rey de los sueños ¦ König der Träume
+Nacre ¦ Pearl ¦ Nácar ¦ Perlmutt
+Nuit étoilée ¦ Starry night ¦ Noche estrellada ¦ Sternennacht
+Tartan ¦ Tartan ¦ Tartán ¦ Schottenkaro
+Feuilles mortes ¦ Autumn leaves ¦ Hojas secas ¦ Herbstlaub
+Cape d'or ¦ Golden cape ¦ Capa de oro ¦ Goldumhang
+Cauchemar ¦ Nightmare ¦ Pesadilla ¦ Albtraum
+Les deux îles ¦ The two islands ¦ Las dos islas ¦ Die zwei Inseln
+Feu de camp ¦ Campfire ¦ Hoguera ¦ Lagerfeuer
+Coucou ¦ Hello ¦ Hola ¦ Hallo
+Youpi ¦ Yippee ¦ Yupi ¦ Juhu
+Le déhanché ¦ The hip sway ¦ El contoneo ¦ Der Hüftschwung
+Le salto ¦ The somersault ¦ La voltereta ¦ Der Salto
+La révérence ¦ The bow ¦ La reverencia ¦ Die Verbeugung
+La toupie ¦ The spinning top ¦ La peonza ¦ Der Kreisel
+Le casse-noisette ¦ The nutcracker ¦ El cascanueces ¦ Der Nussknacker
+La sieste ¦ The nap ¦ La siesta ¦ Das Nickerchen
+Nouvelle tenue : %s ¦ New outfit: %s ¦ Traje nuevo: %s ¦ Neues Outfit: %s
+Nouvelle cape : %s ¦ New cape: %s ¦ Capa nueva: %s ¦ Neuer Umhang: %s
+Nouvelle emote : %s ¦ New emote: %s ¦ Gesto nuevo: %s ¦ Neues Emote: %s
+Exclusive : renvoyer cent cauchemars au lit ¦ Exclusive: send a hundred nightmares back to bed ¦ Exclusiva: manda cien pesadillas a la cama ¦ Exklusiv: hundert Albträume ins Bett schicken
+Tu l'as depuis le premier jour ¦ Yours since day one ¦ Tuyo desde el primer día ¦ Hast du seit dem ersten Tag
+Exclusive : trois lunes à la veillée de chaque temple ¦ Exclusive: three moons in each temple's vigil ¦ Exclusiva: tres lunas en la velada de cada templo ¦ Exklusiv: drei Monde in jeder Tempel-Nachtwache
+Cadeau de Flanelle, quand elle s'endort ¦ A gift from Flanelle, when she falls asleep ¦ Regalo de Flanelle, cuando se duerme ¦ Flanelles Geschenk, wenn sie einschläft
+Finir les sept collections d'Édredon ¦ Finish Édredon's seven collections ¦ Completa las siete colecciones de Édredon ¦ Alle sieben Sammlungen von Édredon beenden
+Finir toutes les collections ¦ Finish every collection ¦ Completa todas las colecciones ¦ Alle Sammlungen beenden
+Collection : %s ¦ Collection: %s ¦ Colección: %s ¦ Sammlung: %s
+
+// --- veillées
+La veillée ¦ The vigil ¦ La velada ¦ Die Nachtwache
+Le temple rêve encore : calme ses trois salles ¦ The temple still dreams: calm its three rooms ¦ El templo aún sueña: calma sus tres salas ¦ Der Tempel träumt noch: Beruhige seine drei Räume
+Ton record : %s, à toi de jouer ¦ Your record: %s, over to you ¦ Tu récord: %s, te toca ¦ Dein Rekord: %s, du bist dran
+La salle des cristaux ¦ The crystal room ¦ La sala de los cristales ¦ Der Kristallraum
+La salle des dalles ¦ The slab room ¦ La sala de las losas ¦ Der Plattenraum
+Le nid du Grand Cauchemar ¦ The Great Nightmare's nest ¦ El nido de la Gran Pesadilla ¦ Das Nest des Großen Albtraums
+La salle des roues ¦ The wheel room ¦ La sala de las ruedas ¦ Der Räderraum
+La salle des hiboux ¦ The owl room ¦ La sala de los búhos ¦ Der Eulenraum
+La chambre de l'Insomnie ¦ Insomnia's bedroom ¦ El cuarto de la Insomnia ¦ Das Zimmer der Schlaflosigkeit
+Renvoie tous les cauchemars au lit ¦ Send every nightmare back to bed ¦ Manda todas las pesadillas a la cama ¦ Schick alle Albträume ins Bett
+Salle apaisée ¦ Room calmed ¦ Sala en calma ¦ Raum beruhigt
+%d sur %d, continue ! ¦ %d out of %d, keep going! ¦ %d de %d, ¡sigue! ¦ %d von %d, weiter so!
+Une lune sur trois ¦ One moon out of three ¦ Una luna de tres ¦ Einer von drei Monden
+Deux lunes sur trois ¦ Two moons out of three ¦ Dos lunas de tres ¦ Zwei von drei Monden
+Trois lunes sur trois ¦ Three moons out of three ¦ Tres lunas de tres ¦ Alle drei Monde
+%s, nouveau record ! ¦ %s, new record! ¦ %s, ¡nuevo récord! ¦ %s, neuer Rekord!
+%s, record : %s ¦ %s, record: %s ¦ %s, récord: %s ¦ %s, Rekord: %s
+%d min %d ¦ %d min %d ¦ %d min %d ¦ %d min %d
+%d s ¦ %d s ¦ %d s ¦ %d s
+%d m ¦ %d m ¦ %d m ¦ %d m
+près du feu : rentrer au village ¦ by the fire: return to the village ¦ junto al fuego: volver al pueblo ¦ am Feuer: zurück ins Dorf
+
+// --- loisirs
+Tout le monde à bord ! ¦ All aboard! ¦ ¡Todos a bordo! ¦ Alle an Bord!
+Un tour de Flanelle, vu d'en haut ¦ Around Flanelle, seen from above ¦ Una vuelta a Flanelle, vista desde arriba ¦ Eine Runde um Flanelle, von oben gesehen
+sauter de la nacelle, et planer ¦ jump from the basket and glide ¦ saltar de la cesta y planear ¦ aus dem Korb springen und gleiten
+regarder autour de toi ¦ look around you ¦ mirar a tu alrededor ¦ dich umsehen
+te lever ¦ stand up ¦ levantarte ¦ aufstehen
+Bonjour, Pli ! ¦ Hello, Pli! ¦ ¡Hola, Pli! ¦ Guten Tag, Pli!
+Salut, facteur ! ¦ Hi, postman! ¦ ¡Buenas, cartero! ¦ Hallo, Postbote!
+Belle place ! ¦ Nice spot! ¦ ¡Buen sitio! ¦ Schöner Platz!
+Repose-toi bien. ¦ Have a good rest. ¦ Descansa bien. ¦ Ruh dich gut aus.
+Oh, Pli ! ¦ Oh, Pli! ¦ ¡Oh, Pli! ¦ Oh, Pli!
+On est bien, là, hein ? ¦ Lovely here, isn't it? ¦ Se está bien aquí, ¿eh? ¦ Schön hier, was?
+Hi hi ! ¦ Hee hee! ¦ ¡Ji, ji! ¦ Hihi!
+Hihihi… ¦ Heeheehee… ¦ Jijiji… ¦ Hihihi…
+Pas ici ! ¦ Not here! ¦ ¡Aquí no! ¦ Hier nicht!
+Froid ! Enfin… chut. ¦ Cold! I mean… shh. ¦ ¡Frío! Digo… chis. ¦ Kalt! Ich mein… pst.
+Tu brûles ? ¦ Getting warmer? ¦ ¿Caliente, caliente? ¦ Wird's schon heiß?
+Pfff… hi hi ! ¦ Pfff… hee hee! ¦ Pfff… ¡ji, ji! ¦ Pfff… hihi!
+Y a pas de cachette, ici ! ¦ There's nowhere to hide here! ¦ ¡Aquí no hay escondites! ¦ Hier kann man sich nirgends verstecken!
+Où est Puce ? ¦ Where's Puce? ¦ ¿Dónde está Puce? ¦ Wo ist Puce?
+Une minute pour la trouver ¦ One minute to find her ¦ Un minuto para encontrarla ¦ Eine Minute, um sie zu finden
+écoute son rire, cherche sa queue ¦ listen for her giggle, look for her tail ¦ escucha su risa, busca su cola ¦ hör auf ihr Kichern, such ihren Schwanz
+Trouvée ! Trop fort ! ¦ You found me! So good! ¦ ¡Me encontraste! ¡Qué crack! ¦ Gefunden! Du bist gut!
+Trouvée ! ¦ Found her! ¦ ¡Encontrada! ¦ Gefunden!
+En %d secondes ¦ In %d seconds ¦ En %d segundos ¦ In %d Sekunden
+Un dessin de Puce ¦ A drawing by Puce ¦ Un dibujo de Puce ¦ Ein Bild von Puce
+Il est accroché chez toi ¦ It's hanging in your house ¦ Está colgado en tu casa ¦ Es hängt bei dir zu Hause
+J'ai gagnééé ! ¦ I wooon! ¦ ¡He ganadooo! ¦ Gewonneeen!
+Puce a gagné ! ¦ Puce wins! ¦ ¡Gana Puce! ¦ Puce hat gewonnen!
+Reparle-lui pour une revanche ¦ Talk to her again for a rematch ¦ Vuelve a hablarle para la revancha ¦ Sprich sie an für eine Revanche
+Oh, mon petit Pli. ¦ Oh, my little Pli. ¦ Ay, mi pequeño Pli. ¦ Oh, mein kleiner Pli.
+Tu sens le papier timbré. ¦ You smell of stamps. ¦ Hueles a papel sellado. ¦ Du duftest nach Briefpapier.
+Hum. Bien. Très bien. ¦ Ahem. Good. Very good. ¦ Ejem. Bien. Muy bien. ¦ Hm. Gut. Sehr gut.
+C'est… administratif ? ¦ Is this… official? ¦ ¿Esto es… oficial? ¦ Ist das… amtlich?
+Allez, viens là ! ¦ Come here, you! ¦ ¡Anda, ven aquí! ¦ Na komm schon her!
+Costaud, le câlin ! ¦ What a squeeze! ¦ ¡Vaya abrazote! ¦ Kräftig, kräftig!
+Mmh… tiède… ¦ Mmm… cosy… ¦ Mmm… calentito… ¦ Mmh… warm…
+Bouge plus, je dors. ¦ Don't move, I'm asleep. ¦ No te muevas, duermo. ¦ Halt still, ich schlafe.
+…Trois secondes. ¦ …Three seconds. ¦ …Tres segundos. ¦ …Drei Sekunden.
+On n'en parle à personne. ¦ Not a word to anyone. ¦ De esto, ni palabra. ¦ Kein Wort zu niemandem.
+CÂLIIIN ! ¦ HUUUG! ¦ ¡ABRAZOOO! ¦ KUSCHEEELN!
+Encore ! Encore ! ¦ Again! Again! ¦ ¡Otra! ¡Otra! ¦ Noch mal! Noch mal!
+Quel arbre affectueux ! ¦ What an affectionate tree! ¦ ¡Qué árbol tan cariñoso! ¦ Welch ein zärtlicher Baum!
+Très moelleux, ce tronc. ¦ Very soft trunk, this. ¦ Muy mullido, este tronco. ¦ Sehr weich, dieser Stamm.
+Merci, petit facteur. ¦ Thank you, little postman. ¦ Gracias, carterito. ¦ Danke, kleiner Postbote.
+Ça réchauffe la lampe. ¦ That warms the lamp. ¦ Eso calienta la lámpara. ¦ Das wärmt die Lampe.
+Attention, ça pique ! ¦ Careful, I'm prickly! ¦ ¡Cuidado, que pincho! ¦ Vorsicht, ich pikse!
+Je pourrais… dormir là. ¦ I could… sleep right here. ¦ Podría… dormirme aquí. ¦ Ich könnte… hier einschlafen.
+Une maille, deux mailles… ¦ One stitch, two stitches… ¦ Un punto, dos puntos… ¦ Eine Masche, zwei Maschen…
+Bien chaud. Bon point. ¦ Nice and warm. Good stitch. ¦ Calentito. Buen punto. ¦ Schön warm. Gute Masche.
+Câlin EXPRESS ! ¦ EXPRESS hug! ¦ ¡Abrazo EXPRÉS! ¦ EXPRESS-Umarmung!
+Record battu ! ¦ New record! ¦ ¡Récord batido! ¦ Rekord!
+Un accord parfait. ¦ A perfect chord. ¦ Un acorde perfecto. ¦ Ein perfekter Akkord.
+En do majeur, je vous prie. ¦ In C major, if you please. ¦ En do mayor, por favor. ¦ In C-Dur, wenn ich bitten darf.
+J'entends ton cœur. ¦ I can hear your heart. ¦ Oigo tu corazón. ¦ Ich höre dein Herz.
+Tu es mûr à point. ¦ You're perfectly ripe. ¦ Estás en tu punto. ¦ Du bist genau richtig reif.
+Tes souvenirs viendront s'y ranger ¦ Your keepsakes will find their place here ¦ Aquí se guardarán tus recuerdos ¦ Hier finden deine Andenken Platz
+Bien dormi ! ¦ Slept well! ¦ ¡Has dormido bien! ¦ Gut geschlafen!
+Bonne sieste ! ¦ Nice nap! ¦ ¡Buena siesta! ¦ Schönes Nickerchen!
+Une belle journée commence ¦ A lovely day begins ¦ Empieza un día precioso ¦ Ein schöner Tag beginnt
+La première lettre rattrapée ¦ The first letter you caught ¦ La primera carta atrapada ¦ Der erste gefangene Brief
+Le moulin de Zéphyrine ¦ Zéphyrine's windmill ¦ El molino de Zéphyrine ¦ Zéphyrines Mühle
+La vieille longue-vue d'Oscar ¦ Oscar's old spyglass ¦ El viejo catalejo de Oscar ¦ Oscars altes Fernrohr
+Le Phare, rallumé ¦ The Lighthouse, lit again ¦ El Faro, encendido de nuevo ¦ Der Leuchtturm, wieder an
+Un coquillage du lagon, pour Toufik ¦ A lagoon shell, for Toufik ¦ Una concha de la laguna, para Toufik ¦ Eine Muschel aus der Lagune, für Toufik
+Un tambour de la course de Ficelle ¦ A drum from Ficelle's race ¦ Un tambor de la carrera de Ficelle ¦ Eine Trommel aus Ficelles Rennen
+La citrouille de Marron, entière ¦ Marron's pumpkin, in one piece ¦ La calabaza de Marron, entera ¦ Marrons Kürbis, am Stück
+Le tour de Flanelle, vu du ciel ¦ Around Flanelle, seen from the sky ¦ La vuelta a Flanelle, desde el cielo ¦ Rund um Flanelle, vom Himmel aus
+Le nid où dormait un chapeau ¦ The nest where a hat slept ¦ El nido donde dormía un sombrero ¦ Das Nest, in dem ein Hut schlief
+La dernière note des Grandes Orgues ¦ The Great Organ's last note ¦ La última nota del Gran Órgano ¦ Der letzte Ton der Großen Orgel
+Un reste de l'écharpe de Tricotin ¦ Leftovers from Tricotin's scarf ¦ Un resto de la bufanda de Tricotin ¦ Ein Rest von Tricotins Schal
+Flanelle dort. Il ne sonne plus ¦ Flanelle is asleep. It no longer rings ¦ Flanelle duerme. Ya no suena ¦ Flanelle schläft. Er klingelt nicht mehr
+Un lampion de la fête des deux îles ¦ A lantern from the party of the two islands ¦ Un farolillo de la fiesta de las dos islas ¦ Eine Laterne vom Fest der zwei Inseln
+Un dessin de Puce, cache-cache champion ¦ A drawing by Puce, hide-and-seek champion ¦ Un dibujo de Puce, campeona del escondite ¦ Ein Bild von Puce, Meisterin im Verstecken
+Toute la pêche du lagon, en miniature ¦ The lagoon's whole catch, in miniature ¦ Toda la pesca de la laguna, en miniatura ¦ Der ganze Lagunenfang, in klein
+Comment s'appelle-t-il ? ¦ What's its name? ¦ ¿Cómo se llama? ¦ Wie heißt es?
+Flocon ¦ Snowy ¦ Copito ¦ Flöckchen
+Biscotte ¦ Biscuit ¦ Galleta ¦ Keks
+Nuage ¦ Cloudy ¦ Nube ¦ Wölkchen
+Édouard ¦ Edward ¦ Eduardo ¦ Eduard
+Bienvenue, %s ! ¦ Welcome, %s! ¦ ¡Hola, %s! ¦ Willkommen, %s!
+Il te suivra partout ¦ It will follow you everywhere ¦ Te seguirá a todas partes ¦ Es folgt dir überallhin
+%s te suit ! ¦ %s is following you! ¦ ¡%s te sigue! ¦ %s folgt dir!
+%s part se promener ¦ %s goes for a stroll ¦ %s se va de paseo ¦ %s geht spazieren
+Tu le croiseras sur les îles ; la nuit, il dort devant chez toi ¦ You'll run into it on the islands; at night, it sleeps outside your house ¦ Te lo cruzarás por las islas; de noche duerme ante tu casa ¦ Du triffst es auf den Inseln; nachts schläft es vor deinem Haus
+adopter ce mouton ¦ adopt this sheep ¦ adoptar esta oveja ¦ dieses Schaf adoptieren
+encore une caresse, et il ne voudra plus te quitter ¦ one more stroke and it won't want to leave you ¦ una caricia más y no querrá separarse de ti ¦ noch einmal streicheln, und es will nie mehr weg
+à côté de lui : le laisser se promener, ou le rappeler ¦ next to it: let it wander, or call it back ¦ a su lado: dejarla pasear o llamarla ¦ neben ihm: laufen lassen oder zurückrufen
+quand le bouchon plonge ¦ when the float dips ¦ cuando se hunda el corcho ¦ wenn der Schwimmer abtaucht
+ranger la canne ¦ put the rod away ¦ guardar la caña ¦ Angel einpacken
+plus vite, dès que le bouchon plonge ¦ faster, as soon as the float dips ¦ más rápido, en cuanto se hunda el corcho ¦ schneller, sobald der Schwimmer abtaucht
+Un poisson-écharpe ¦ A scarf fish ¦ Un pez bufanda ¦ Ein Schalfisch
+Frileux, mais très élégant ¦ Always cold, but very elegant ¦ Friolero, pero muy elegante ¦ Verfroren, aber sehr elegant
+Un poisson-oreiller ¦ A pillow fish ¦ Un pez almohada ¦ Ein Kissenfisch
+Il ronfle. Doucement, on le remet ¦ It's snoring. Put it back, gently ¦ Ronca. Con cuidado, al agua otra vez ¦ Er schnarcht. Leise, wir setzen ihn zurück
+Un poisson-lune ¦ A moonfish ¦ Un pez luna ¦ Ein Mondfisch
+Il a l'air de savoir quelque chose ¦ It looks like it knows something ¦ Parece que sabe algo ¦ Er sieht aus, als wüsste er etwas
+Une botte ¦ A boot ¦ Una bota ¦ Ein Stiefel
+Pointure : beaucoup trop grand ¦ Size: far too big ¦ Talla: grande no, enorme ¦ Größe: viel zu groß
+Une bouteille ¦ A bottle ¦ Una botella ¦ Eine Flasche
+Un réveil ¦ An alarm clock ¦ Un despertador ¦ Ein Wecker
+Il retarde de cent hivers ¦ It's a hundred winters slow ¦ Atrasa cien inviernos ¦ Er geht hundert Winter nach
+« Bonjour. Fin du message. » ¦ “Hello. End of message.” ¦ «Hola. Fin del mensaje.» ¦ „Hallo. Ende der Nachricht.“
+« Rendez-moi ma botte. — Un inconnu » ¦ “Give me back my boot. — A stranger” ¦ «Devuélvame mi bota. — Un desconocido» ¦ „Gebt mir meinen Stiefel zurück. — Ein Unbekannter“
+« Celui qui lit ceci est très gentil. » ¦ “Whoever reads this is very kind.” ¦ «Quien lea esto es muy majo.» ¦ „Wer das liest, ist sehr lieb.“
+« La mer est grande, j'ai vérifié. » ¦ “The sea is big. I checked.” ¦ «El mar es grande, lo he comprobado.» ¦ „Das Meer ist groß, ich hab nachgesehen.“
+« Ne réveillez pas l'eau. » ¦ “Do not wake the water.” ¦ «No despierten al agua.» ¦ „Bitte das Wasser nicht wecken.“
+Joli. ¦ Nice one. ¦ Bonito. ¦ Schön.
+Zzz… bravo. ¦ Zzz… well done. ¦ Zzz… bravo. ¦ Zzz… bravo.
+Moi, j'ai eu une algue. ¦ I once got some seaweed. ¦ Yo una vez saqué un alga. ¦ Ich hatte mal eine Alge.
+Doucement, tu réveilles l'eau. ¦ Easy, you'll wake the water. ¦ Despacio, despiertas al agua. ¦ Sachte, du weckst das Wasser.
+Toute la pêche du lagon ¦ The lagoon's whole catch ¦ Toda la pesca de la laguna ¦ Der ganze Lagunenfang
+Un petit bocal t'attend chez toi ¦ A little fishbowl awaits you at home ¦ Una pecerita te espera en casa ¦ Zu Hause wartet ein kleines Glas auf dich
+
+// --- correspondances
+Un concert de plus ¦ One more concert ¦ Un concierto más ¦ Noch ein Konzert
+Séraphin joue au kiosque, à la tombée du jour ¦ Séraphin plays at the bandstand at nightfall ¦ Séraphin toca en el quiosco al anochecer ¦ Séraphin spielt abends am Pavillon
+Le club des Fonceurs ¦ The Speedsters' Club ¦ El club de los Veloces ¦ Der Klub der Flitzer
+Puce et Ficelle ont leur quartier général à Flanelle ¦ Puce and Ficelle have their headquarters on Flanelle ¦ Puce y Ficelle tienen su cuartel general en Flanelle ¦ Puce und Ficelle haben ihr Hauptquartier auf Flanelle
+L'inauguration ¦ The grand opening ¦ La inauguración ¦ Die Einweihung
+Le pont a ses deux arches fleuries ¦ The bridge has its two flowered arches ¦ El puente tiene sus dos arcos con flores ¦ Die Brücke hat ihre zwei Blumenbögen
+Qui a froid ? ¦ Who's cold? ¦ ¿Quién tiene frío? ¦ Wer friert?
+Les lampadaires du village portent la laine ¦ The village lampposts are wearing wool ¦ Las farolas del pueblo van de lana ¦ Die Dorflaternen tragen Wolle
+Un lac qui se tait ¦ A quiet lake ¦ Un lago que calla ¦ Ein See, der schweigt
+Toufik a son coin de pêche à Flanelle ¦ Toufik has his fishing spot on Flanelle ¦ Toufik tiene su rincón de pesca en Flanelle ¦ Toufik hat seinen Angelplatz auf Flanelle
+Une partie à deux ¦ A game for two ¦ Una partida a dos ¦ Eine Partie zu zweit
+Oscar vient jouer aux échecs chez Lichen ¦ Oscar comes to play chess at Lichen's ¦ Oscar viene a jugar al ajedrez con Lichen ¦ Oscar kommt zum Schachspielen zu Lichen
+Des soleils au phare ¦ Suns at the lighthouse ¦ Soles en el faro ¦ Sonnen am Leuchtturm
+Les tournesols fleurissent au pied du phare ¦ Sunflowers bloom at the foot of the lighthouse ¦ Los girasoles florecen al pie del faro ¦ Sonnenblumen blühen am Fuß des Leuchtturms
+Une lettre pour %s ¦ A letter for %s ¦ Una carta para %s ¦ Ein Brief für %s
+Une réponse pour %s ¦ A reply for %s ¦ Una respuesta para %s ¦ Eine Antwort für %s
+Porte la lettre à %s ¦ Take the letter to %s ¦ Llévale la carta a %s ¦ Bring %s den Brief
+Rapporte la réponse à %s ¦ Take the reply back to %s ¦ Llévale la respuesta a %s ¦ Bring %s die Antwort
+%s a une lettre à te confier ¦ %s has a letter for you to carry ¦ %s tiene una carta que confiarte ¦ %s hat einen Brief für dich
+
+// --- le courrier du jour
+Un mot pour toi ¦ A note for you ¦ Una nota para ti ¦ Post für dich
+Ton courrier du jour ¦ Your mail today ¦ Tu correo de hoy ¦ Deine Post von heute
+Un petit mot t'attend dans une boîte aux lettres ¦ A little note awaits you in a mailbox ¦ Una notita te espera en un buzón ¦ In einem Briefkasten wartet ein Zettel auf dich
+Le mot de %s ¦ %s's note ¦ La nota de %s ¦ Der Zettel von %s
+%s t'envoie une carte : elle est chez toi ¦ %s sent you a card: it's at your house ¦ %s te manda una postal: está en tu casa ¦ %s schickt dir eine Karte: Sie ist bei dir zu Hause
+Merci, Pli ! ¦ Thank you, Pli! ¦ ¡Gracias, Pli! ¦ Danke, Pli!
+Oh, merci ! ¦ Oh, thank you! ¦ ¡Oh, gracias! ¦ Oh, danke!
+Tu es gentil, tu sais. ¦ You're so kind, you know. ¦ Eres muy amable, ¿sabes? ¦ Du bist lieb, weißt du.
+Merci, merci ! ¦ Thank you, thank you! ¦ ¡Gracias, gracias! ¦ Danke, danke!
+Mon petit Pli,\nun facteur qui court ne voit rien.\nAssieds-toi sur un banc, un moment, et regarde passer le vent. ¦ My little Pli,\na postman who runs sees nothing.\nSit on a bench for a while and watch the wind go by. ¦ Mi pequeño Pli:\nun cartero que corre no ve nada.\nSiéntate un rato en un banco y mira pasar el viento. ¦ Mein kleiner Pli,\nein Postbote, der rennt, sieht nichts.\nSetz dich eine Weile auf eine Bank und schau dem Wind zu.
+S'asseoir un moment sur un banc ¦ Sit on a bench for a while ¦ Sentarse un rato en un banco ¦ Eine Weile auf einer Bank sitzen
+Facteur.\nUn mouton m'a regardé de travers.\nVa le caresser. Pas pour moi. Pour lui. ¦ Postman.\nA sheep gave me a funny look.\nGo and stroke it. Not for me. For the sheep. ¦ Cartero:\nUna oveja me miró mal.\nVe a acariciarla. No por mí. Por ella. ¦ Postbote.\nEin Schaf hat mich schief angeguckt.\nGeh es streicheln. Nicht für mich. Fürs Schaf.
+Caresser un mouton ¦ Stroke a sheep ¦ Acariciar una oveja ¦ Ein Schaf streicheln
+Pli !\nBernique fait semblant d'aller bien.\nFais-lui un gros câlin, et ne dis pas que ça vient de moi ! ¦ Pli!\nBernique is pretending to be fine.\nGive him a big hug, and don't say it's from me! ¦ ¡Pli!\nBernique hace como que está bien.\nDale un buen abrazo, ¡y no digas que es de mi parte! ¦ Pli!\nBernique tut so, als ginge es ihm gut.\nDrück ihn mal ganz fest, und sag nicht, dass das von mir kommt!
+Faire un câlin à Bernique ¦ Give Bernique a hug ¦ Dar un abrazo a Bernique ¦ Bernique umarmen
+Pli !\nJ'ai repassé le vent ce matin.\nPlane un bon coup et dis-moi s'il fait des plis ! ¦ Pli!\nI ironed the wind this morning.\nGo for a good glide and tell me if there are any creases left! ¦ ¡Pli!\nEsta mañana he planchado el viento.\n¡Planea un buen rato y dime si le quedan arrugas! ¦ Pli!\nIch hab heute früh den Wind gebügelt.\nGleite mal richtig und sag mir, ob er noch Falten hat!
+Planer quatre secondes d'affilée ¦ Glide for four seconds in a row ¦ Planear cuatro segundos seguidos ¦ Vier Sekunden am Stück gleiten
+Cher Pli,\naujourd'hui je m'ennuie TROP.\nViens faire « Youpi » devant moi !\n(C'est la touche 2. J'ai vérifié.) ¦ Dear Pli,\nI'm SO bored today.\nCome and do “Yippee” in front of me!\n(It's the 2 key. I checked.) ¦ Querido Pli:\nhoy me aburro UN MONTÓN.\n¡Ven a hacer «Yupi» delante de mí!\n(Es la tecla 2. Lo he comprobado.) ¦ Lieber Pli,\nheute ist mir SO langweilig.\nKomm und mach „Juhu“ vor mir!\n(Das ist die Taste 2. Hab ich geprüft.)
+Faire « Youpi » devant Puce, touche 2 ¦ Do “Yippee” in front of Puce, 2 key ¦ Hacer «Yupi» delante de Puce, tecla 2 ¦ „Juhu“ vor Puce machen, Taste 2
+Cher Pli,\nle champignon rouge, si on saute dessus, il fait BOING.\nTu peux le faire pour moi ? Très fort ? ¦ Dear Pli,\nif you jump on the red mushroom, it goes BOING.\nCan you do it for me? Really loud? ¦ Querido Pli:\nsi saltas sobre la seta roja, hace BOING.\n¿Lo haces por mí? ¿Muy fuerte? ¦ Lieber Pli,\nwenn man auf den roten Pilz springt, macht er BOING.\nMachst du das für mich? Ganz laut?
+Rebondir sur un champignon rouge ¦ Bounce on a red mushroom ¦ Rebotar en una seta roja ¦ Auf einem roten Pilz hüpfen
+Cher Pli,\nje me suis entraînée à me cacher.\nMême moi je ne me trouve plus.\nOn joue ? ¦ Dear Pli,\nI've been practising hiding.\nEven I can't find me any more.\nShall we play? ¦ Querido Pli:\nhe practicado para esconderme.\nYa no me encuentro ni yo.\n¿Jugamos? ¦ Lieber Pli,\nich hab Verstecken geübt.\nNicht mal ich finde mich noch.\nSpielen wir?
+Trouver Puce à cache-cache ¦ Find Puce at hide-and-seek ¦ Encontrar a Puce al escondite ¦ Puce beim Verstecken finden
+Pli,\nça mord, mais je dors.\nTu veux bien attraper quelque chose à ma place ?\nN'importe quoi. Zzz. ¦ Pli,\nthey're biting, but I'm asleep.\nWould you catch something for me?\nAnything. Zzz. ¦ Pli:\npican, pero estoy dormido.\n¿Pescas algo por mí?\nLo que sea. Zzz. ¦ Pli,\nsie beißen, aber ich schlafe.\nFängst du was für mich?\nIrgendwas. Zzz.
+Pêcher quelque chose, au bout de la jetée ¦ Catch something at the end of the pier ¦ Pescar algo al final del muelle ¦ Etwas angeln, am Ende des Stegs
+Monsieur le facteur,\nil est INTERDIT de dévaler les pentes assis sur une cape.\nPersonne n'obéit. Faites donc comme tout le monde. ¦ Dear Postman,\nit is FORBIDDEN to slide down slopes sitting on a cape.\nNobody obeys. So do as everybody does. ¦ Señor cartero:\nestá PROHIBIDO bajar las cuestas sentado en una capa.\nNadie obedece. Haga usted como todo el mundo. ¦ Herr Postbote,\nes ist VERBOTEN, auf einem Umhang die Hänge hinabzusausen.\nKeiner hält sich dran. Machen Sie es also wie alle.
+Glisser sur la cape, touche C ¦ Slide on your cape, C key ¦ Deslizarse en la capa, tecla C ¦ Auf dem Umhang rutschen, Taste C
+Cher arbre,\nd'après mes calculs, il manque à Lichen un câlin.\nJe n'ai pas trouvé d'erreur. ¦ Dear tree,\naccording to my calculations, Lichen is one hug short.\nI found no error. ¦ Querido árbol:\nsegún mis cálculos, a Lichen le falta un abrazo.\nNo he hallado ningún error. ¦ Lieber Baum,\nnach meinen Berechnungen fehlt Lichen eine Umarmung.\nIch fand keinen Fehler.
+Faire un câlin à Lichen ¦ Give Lichen a hug ¦ Dar un abrazo a Lichen ¦ Lichen umarmen
+Petit facteur,\nd'ici je vois l'île respirer.\nVa au belvédère, et regarde-la d'en face.\nElle aime bien. ¦ Little postman,\nfrom here I can see the island breathing.\nGo to the lookout and look it in the eye.\nIt likes that. ¦ Pequeño cartero:\ndesde aquí veo respirar a la isla.\nVe al mirador y mírala de frente.\nLe gusta. ¦ Kleiner Postbote,\nvon hier sehe ich die Insel atmen.\nGeh zum Aussichtspunkt und schau ihr ins Gesicht.\nDas mag sie.
+Aller au belvédère, à l'ouest ¦ Go to the lookout, to the west ¦ Ir al mirador, al oeste ¦ Zum Aussichtspunkt gehen, im Westen
+Cher Pli,\nje bâille rien qu'en écrivant.\nRentre chez toi et dors une vraie nuit, pour deux. ¦ Dear Pli,\njust writing this makes me yawn.\nGo home and have a proper night's sleep, for both of us. ¦ Querido Pli:\nbostezo solo de escribirte.\nVete a casa y duerme una noche entera, por los dos. ¦ Lieber Pli,\nich gähne schon beim Schreiben.\nGeh heim und schlaf eine ganze Nacht durch, für uns beide.
+Dormir chez toi jusqu'au matin ¦ Sleep at home until morning ¦ Dormir en casa hasta la mañana ¦ Zu Hause bis zum Morgen schlafen
+PLI !\nLa montgolfière ! Celle du pont !\nMonte dedans ! Et si tu SAUTES en route, c'est encore mieux ! ¦ PLI!\nThe hot-air balloon! The one by the bridge!\nGet in! And if you JUMP out on the way, it's even better! ¦ ¡PLI!\n¡El globo! ¡El del puente!\n¡Súbete! Y si SALTAS por el camino, ¡mejor todavía! ¦ PLI!\nDer Ballon! Der an der Brücke!\nSteig ein! Und wenn du unterwegs SPRINGST, ist es noch besser!
+Faire un tour en montgolfière ¦ Go for a balloon ride ¦ Dar una vuelta en globo ¦ Eine Ballonfahrt machen
+Facteur,\nGirolle a l'air d'avoir froid.\nUn câlin, c'est un tricot sans aiguilles. ¦ Postman,\nGirolle looks cold.\nA hug is just knitting without needles. ¦ Cartero:\nGirolle parece tener frío.\nUn abrazo es un jersey sin agujas. ¦ Postbote,\nGirolle scheint zu frieren.\nEine Umarmung ist Stricken ohne Nadeln.
+Faire un câlin à Girolle ¦ Give Girolle a hug ¦ Dar un abrazo a Girolle ¦ Girolle umarmen
+Cher ami,\nMarron croit que je l'ignore. J'accordais.\nAllez lui faire « Coucou » de ma part. Touche 1. ¦ Dear friend,\nMarron thinks I'm ignoring him. I was tuning.\nGo and say “Hello” from me. 1 key. ¦ Querido amigo:\nMarron cree que lo ignoro. Estaba afinando.\nVaya a decirle «Hola» de mi parte. Tecla 1. ¦ Lieber Freund,\nMarron glaubt, ich beachte ihn nicht. Ich habe gestimmt.\nSagen Sie ihm „Hallo“ von mir. Taste 1.
+Faire « Coucou » à Marron, touche 1 ¦ Say “Hello” to Marron, 1 key ¦ Decirle «Hola» a Marron, tecla 1 ¦ Marron „Hallo“ sagen, Taste 1
+Pli,\nles bancs de Flanelle sont bien mûrs.\nAssieds-toi sur l'un d'eux. Écoute.\nÇa pousse. ¦ Pli,\nFlanelle's benches are nice and ripe.\nSit on one of them. Listen.\nThings are growing. ¦ Pli:\nlos bancos de Flanelle ya están maduros.\nSiéntate en uno. Escucha.\nTodo crece. ¦ Pli,\nFlanelles Bänke sind schön reif.\nSetz dich auf eine. Lausche.\nEs wächst.
+S'asseoir sur un banc de Flanelle ¦ Sit on a bench on Flanelle ¦ Sentarse en un banco de Flanelle ¦ Auf einer Bank auf Flanelle sitzen
+
+// --- conversations de passage
+Une lettre pour la mairie. ¦ A letter for the town hall. ¦ Una carta para el ayuntamiento. ¦ Ein Brief fürs Rathaus.
+Encore des compliments ? ¦ More compliments? ¦ ¿Más elogios? ¦ Schon wieder Lob?
+Une facture. ¦ A bill. ¦ Una factura. ¦ Eine Rechnung.
+Ah. ¦ Ah. ¦ Ah. ¦ Ah.
+Le vent est bien, aujourd'hui. ¦ Nice wind today. ¦ Buen viento, el de hoy. ¦ Schöner Wind heute.
+Merci, je l'ai repassé. ¦ Thanks, I ironed it. ¦ Gracias, lo he planchado. ¦ Danke, frisch gebügelt.
+Ça se voit ! ¦ It shows! ¦ ¡Se nota! ¦ Das sieht man!
+Une galette ? ¦ A pancake? ¦ ¿Una torta? ¦ Ein Pfannkuchen?
+Je suis au régime. ¦ I'm on a diet. ¦ Estoy a dieta. ¦ Ich bin auf Diät.
+Deux, alors. ¦ Two, then. ¦ Dos, entonces. ¦ Dann zwei.
+Deux. ¦ Two. ¦ Dos. ¦ Zwei.
+Je peux être facteur ? ¦ Can I be a postman? ¦ ¿Puedo ser cartera? ¦ Kann ich Postbotin werden?
+Tu sais lire ? ¦ Can you read? ¦ ¿Sabes leer? ¦ Kannst du lesen?
+Presque ! ¦ Nearly! ¦ ¡Casi! ¦ Fast!
+Presque, ça ira. ¦ Nearly will do. ¦ Con casi, basta. ¦ Fast reicht.
+Pourquoi tu marches doucement ? ¦ Why do you walk so slowly? ¦ ¿Por qué andas tan despacio? ¦ Warum gehst du so langsam?
+Je réfléchis. ¦ I'm thinking. ¦ Estoy pensando. ¦ Ich denke nach.
+À quoi ? ¦ About what? ¦ ¿En qué? ¦ Worüber?
+À marcher. ¦ About walking. ¦ En andar. ¦ Übers Gehen.
+Trop de bruit, au village. ¦ Too noisy, that village. ¦ Demasiado ruido, en el pueblo. ¦ Zu laut, das Dorf.
+Il y a toi, moi, et un merle. ¦ There's you, me and a blackbird. ¦ Estamos tú, yo y un mirlo. ¦ Hier sind du, ich und eine Amsel.
+Trop de merles. ¦ Too many blackbirds. ¦ Demasiados mirlos. ¦ Zu viele Amseln.
+T'as déjà rigolé ? ¦ Have you ever laughed? ¦ ¿Te has reído alguna vez? ¦ Hast du schon mal gelacht?
+Une fois. ¦ Once. ¦ Una vez. ¦ Einmal.
+C'était bien ? ¦ Was it nice? ¦ ¿Y qué tal? ¦ War's schön?
+…Oui. ¦ …Yes. ¦ …Bien. ¦ …Ja.
+Bien dormi ? ¦ Sleep well? ¦ ¿Has dormido bien? ¦ Gut geschlafen?
+Je dors encore. ¦ I'm still asleep. ¦ Sigo durmiendo. ¦ Ich schlafe noch.
+Je comprends mieux. ¦ That explains it. ¦ Ahora lo entiendo. ¦ Das erklärt einiges.
+J'ai rêvé de vous. ¦ I dreamt about you. ¦ He soñado con usted. ¦ Ich hab von Ihnen geträumt.
+En quelle tonalité ? ¦ In what key? ¦ ¿En qué tono? ¦ In welcher Tonart?
+En pantoufles. ¦ In slippers. ¦ En pantuflas. ¦ In Pantoffeln.
+Encore un bonnet ? ¦ Another woolly hat? ¦ ¿Otro gorro? ¦ Noch eine Mütze?
+C'est une île, ça prend froid. ¦ It's an island, they catch cold. ¦ Es una isla, se resfrían. ¦ Inseln erkälten sich leicht.
+Soit. ¦ Fair enough. ¦ Sea. ¦ Na dann.
+On fait la course ? ¦ Race you? ¦ ¿Echamos una carrera? ¦ Wettrennen?
+J'ai gagné. ¦ I won. ¦ He ganado. ¦ Gewonnen.
+On n'est pas partis ! ¦ We haven't started! ¦ ¡Si no hemos salido! ¦ Wir sind noch gar nicht los!
+Justement. ¦ Exactly. ¦ Pues por eso. ¦ Eben.
+Plus vite, madame la maire ! ¦ Faster, Madam Mayor! ¦ ¡Más rápido, alcaldesa! ¦ Schneller, Frau Bürgermeisterin!
+Je flâne. C'est officiel. ¦ I'm strolling. It's official. ¦ Paseo. Es oficial. ¦ Ich bummle. Ganz amtlich.
+Tes moutons ronflent faux. ¦ Your sheep snore out of tune. ¦ Tus ovejas roncan desafinadas. ¦ Deine Schafe schnarchen schief.
+Tes citrouilles aussi. ¦ So do your pumpkins. ¦ Y tus calabazas también. ¦ Deine Kürbisse auch.
+Ils s'entendent bien. ¦ They get along. ¦ Hacen buen coro. ¦ Klingt doch gut zusammen.
+Vous entendez ce silence ? ¦ Do you hear that silence? ¦ ¿Oye usted ese silencio? ¦ Hören Sie diese Stille?
+Très bien accordé. ¦ Beautifully tuned. ¦ Muy bien afinado. ¦ Sehr gut gestimmt.
+N'est-ce pas ! ¦ Isn't it just! ¦ ¡Verdad que sí! ¦ Nicht wahr!
+Madame la maire. ¦ Madam Mayor. ¦ Señora alcaldesa. ¦ Frau Bürgermeisterin.
+Monsieur le maire. ¦ Mr Mayor. ¦ Señor alcalde. ¦ Herr Bürgermeister.
+Belle patte. ¦ Nice paw. ¦ Bonita pata. ¦ Schöne Pfote.
+Belle patte aussi. ¦ Nice paw yourself. ¦ La suya también. ¦ Ihre auch.
+T'es rapide comment ? ¦ How fast are you? ¦ ¿Cómo eres de rápida? ¦ Wie schnell bist du?
+Comme ÇA ! ¦ THIS fast! ¦ ¡ASÍ! ¦ SO schnell!
+Trop fort ! ¦ Awesome! ¦ ¡Qué pasada! ¦ Der Hammer!
+
+// --- fête et générique
+Flanelle ¦ Flanelle ¦ Flanelle ¦ Flanelle
+Les deux îles sont à toi ¦ The two islands are yours ¦ Las dos islas son tuyas ¦ Die zwei Inseln gehören dir
+Les habitants ont repris leur vie, et leur courrier ¦ The villagers are back to their lives, and their mail ¦ Los vecinos han vuelto a su vida, y a su correo ¦ Die Bewohner leben wieder ihr Leben, und schreiben Briefe
+Va discuter avec les habitants des villages, des missions t'attendent.\nL'archipel a besoin de son facteur ! ¦ Go and chat with the villagers, they have missions for you.\nThe archipelago needs its postman! ¦ Habla con los vecinos de los pueblos, te esperan misiones.\n¡El archipiélago necesita a su cartero! ¦ Sprich mit den Dorfbewohnern, sie haben Aufträge für dich.\nDer Archipel braucht seinen Postboten!
+a gardé le secret (trois jours, un record) ¦ kept the secret (three days, a record) ¦ guardó el secreto (tres días, todo un récord) ¦ hat dichtgehalten (drei Tage, ein Rekord)
+avait préparé un discours ¦ had prepared a speech ¦ tenía preparado un discurso ¦ hatte eine Rede vorbereitet
+l'a presque dit à tout le monde ¦ almost told everyone ¦ casi se lo cuenta a todos ¦ hat es fast allen verraten
+a réglé le vent ¦ tuned the wind ¦ ajustó el viento ¦ hat den Wind eingestellt
+s'est réveillé exprès ¦ woke up specially ¦ se despertó a propósito ¦ ist extra aufgewacht
+s'est beaucoup amusé, mais chut ¦ had a great time, but shh ¦ se lo pasó en grande, pero chis ¦ hatte großen Spaß, aber pst
+avait tout calculé ¦ had calculated everything ¦ lo tenía todo calculado ¦ hatte alles berechnet
+a tenu la lumière ¦ held the light ¦ sostuvo la luz ¦ hat das Licht gehalten
+a dansé, puis dormi, puis dansé ¦ danced, then slept, then danced ¦ bailó, durmió y volvió a bailar ¦ hat getanzt, geschlafen, getanzt
+a tricoté la nappe ¦ knitted the tablecloth ¦ tejió el mantel ¦ hat die Tischdecke gestrickt
+était là en premier ¦ got there first ¦ llegó la primera ¦ war als Erste da
+a fait le gâteau à l'oreille ¦ baked the cake by ear ¦ hizo la tarta de oído ¦ hat den Kuchen nach Gehör gebacken
+à l'orgue ¦ on the organ ¦ al órgano ¦ an der Orgel
+a livré tout le courrier ¦ delivered all the mail ¦ repartió todo el correo ¦ hat die ganze Post ausgetragen
+Un jeu de Nohan ¦ A game by Nohan ¦ Un juego de Nohan ¦ Ein Spiel von Nohan
+Tu as fini l'histoire principale, mais il te reste encore beaucoup à découvrir.\nPlein de missions t'attendent encore ! ¦ You've finished the main story, but there's still plenty to discover.\nLots of missions are still waiting for you! ¦ Has terminado la historia principal, pero aún te queda mucho por descubrir.\n¡Te esperan un montón de misiones! ¦ Die Hauptgeschichte ist geschafft, aber es gibt noch viel zu entdecken.\nEs warten noch jede Menge Aufträge!
+Fabriqué avec Godot et Blender ¦ Made with Godot and Blender ¦ Hecho con Godot y Blender ¦ Gemacht mit Godot und Blender
+deux outils libres, merci à ceux qui les font ¦ two free tools, thanks to those who make them ¦ dos herramientas libres, gracias a quienes las hacen ¦ zwei freie Programme, danke an alle, die sie machen
+Merci d'avoir joué ¦ Thank you for playing ¦ Gracias por jugar ¦ Danke fürs Spielen
+
+// --- la borne d'une course et son record ; les noms qui ne changent pas
+%s\n%.1f s ¦ %s\n%.1f s ¦ %s\n%.1f s ¦ %s\n%.1f s
+Français ¦ Français ¦ Français ¦ Français
+English ¦ English ¦ English ¦ English
+Español ¦ Español ¦ Español ¦ Español
+Deutsch ¦ Deutsch ¦ Deutsch ¦ Deutsch
+Pli ¦ Pli ¦ Pli ¦ Pli
+Zéphyrine ¦ Zéphyrine ¦ Zéphyrine ¦ Zéphyrine
+Bernique ¦ Bernique ¦ Bernique ¦ Bernique
+Toufik ¦ Toufik ¦ Toufik ¦ Toufik
+Lichen ¦ Lichen ¦ Lichen ¦ Lichen
+Puce ¦ Puce ¦ Puce ¦ Puce
+Oscar ¦ Oscar ¦ Oscar ¦ Oscar
+Aurore ¦ Aurore ¦ Aurore ¦ Aurore
+Girolle ¦ Girolle ¦ Girolle ¦ Girolle
+Tricotin ¦ Tricotin ¦ Tricotin ¦ Tricotin
+Ficelle ¦ Ficelle ¦ Ficelle ¦ Ficelle
+Séraphin ¦ Séraphin ¦ Séraphin ¦ Séraphin
+Marron ¦ Marron ¦ Marron ¦ Marron
+Édredon ¦ Édredon ¦ Édredon ¦ Édredon
+W A S D ¦ W A S D ¦ W A S D ¦ W A S D

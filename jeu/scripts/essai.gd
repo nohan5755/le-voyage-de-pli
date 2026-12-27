@@ -17,6 +17,8 @@ func _ready() -> void:
 	await call("t_" + pre)
 	if not is_inside_tree():
 		return
+	for q in Langue.manques:
+		print("PAS TRADUIT ", q.c_escape())
 	print("BILAN ", ok, " réussis, ", ko, " ratés")
 	get_tree().quit()
 
@@ -528,6 +530,30 @@ func t_accueil() -> void:
 	await att(1.2)
 	await photo("premiere_fois")
 	note("sans partie, trois choix", m._choix().size() == 3 and m.get_child(1).has_focus())
+
+
+func t_langues() -> void:
+	## les drapeaux de l'accueil : le titre, les menus, les réglages et les touches suivent
+	await att(1.0)
+	var d := i.ui.drapeaux
+	i.ui.b_continuer.visible = true
+	for k in [1, 2, 3, 0]:
+		var c: String = Langue.TOUTES[k]
+		d._b[k].pressed.emit()
+		await att(5.2)
+		await photo(c)
+		note("%s : le jeu change de langue" % c, Langue.code == c and i.ui.logo.J == Papier.pieces()[Enseigne._cle()])
+		note("%s : le menu aussi" % c, i.ui.b_continuer.text == ["Continuer", "Continue", "Continuar", "Weiterspielen"][k], i.ui.b_continuer.text)
+		note("%s : les touches" % c, Jeu.touche("Z Q S D") == ("Z Q S D" if k == 0 else "W A S D"))
+		i.ui._carton(true)
+		await att(0.6)
+		await photo(c + "_reglages")
+		i.ui._fermer_carton()
+		i.ui._nouvelle()
+		await att(0.6)
+		await photo(c + "_confirmer")
+		i.ui._fermer_carton()
+	note("retour au français sans rien perdre", Langue.t("Continuer") == "Continuer" and i.ui.b_continuer.text == "Continuer")
 
 
 func t_menu() -> void:
@@ -1469,6 +1495,42 @@ func t_perf() -> void:
 			"  taille ",
 			get_viewport().get_texture().get_size()
 		)
+
+
+func t_allure() -> void:
+	## ce que chaque levier du mode performance fait gagner à la carte graphique, seul puis ensemble ; lieu=village,foret…
+	await debut(12, 0)
+	await _apres_fete()
+	i.ui._bans.clear()
+	var vp := get_viewport().get_viewport_rid()
+	RenderingServer.viewport_set_measure_render_time(vp, true)
+	for e in j.ennemis:  # personne ne doit déplacer Pli pendant la mesure
+		e.process_mode = Node.PROCESS_MODE_DISABLED
+	var L := {"village": [Vector3(3, 1, 6), 0.6, 0.35], "foret": [Vector3(-33, 1, -8), 1.6, 0.35], "nuit": [Vector3(3, 1, 6), 0.6, 0.85], "flanelle": [Vector3(0, 1, 128), 3.1, 0.35], "plage": [Vector3(60, 1, 20), -1.2, 0.35]}
+	for q in Jeu.arg("lieu", "village").split(","):
+		i.monde.vitesse_jour = 0.0
+		i.monde.heure = L[q][2]
+		await poser(L[q][0])
+		i.cam.lacet = L[q][1]
+		i.cam._repos = 0.0
+		await att(1.0)
+		for x in [""] + Allure.LEVIERS + ["tout"]:
+			Allure._actifs = [] if x == "" else (Allure.LEVIERS.duplicate() if x == "tout" else [x])
+			Jeu.adapter()
+			Allure.monde(i.monde)
+			j.global_position = L[q][0]
+			i.cam.lacet = L[q][1]
+			i.cam.tangage = -0.2
+			await att(0.6)
+			var gp := []
+			var t0 := Time.get_ticks_usec()
+			for k in 90:
+				await get_tree().process_frame
+				gp.append(RenderingServer.viewport_get_measured_render_time_gpu(vp))
+			gp.sort()
+			print("IMAGES ", q, " ", x if x else "normal", "  GPU ms ", snappedf(gp[45], 0.01), "  images/s ", roundi(90e6 / (Time.get_ticks_usec() - t0)), "  3D ", get_viewport().scaling_3d_scale, " de ", DisplayServer.window_get_size())
+			if x in ["", "tout"]:
+				await photo("%s_%s" % [q, "leger" if x else "normal"])
 
 
 func t_cout() -> void:

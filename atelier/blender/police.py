@@ -12,7 +12,7 @@ from ossature import *
 from trait import norme, bande
 
 SORTIE = sys.argv[sys.argv.index("--") + 1]
-ACCENTS = {"é": "e aigu", "è": "e grave", "ê": "e circonflexe", "ë": "e trema", "à": "a grave", "â": "a circonflexe", "ä": "a trema", "î": "ı circonflexe", "ï": "ı trema", "ô": "o circonflexe", "ö": "o trema", "ù": "u grave", "û": "u circonflexe", "ü": "u trema", "ç": "c cedille"}  # fmt: skip
+ACCENTS = {"é": "e aigu", "è": "e grave", "ê": "e circonflexe", "ë": "e trema", "à": "a grave", "â": "a circonflexe", "ä": "a trema", "î": "ı circonflexe", "ï": "ı trema", "ô": "o circonflexe", "ö": "o trema", "ù": "u grave", "û": "u circonflexe", "ü": "u trema", "ç": "c cedille", "á": "a aigu", "í": "ı aigu", "ó": "o aigu", "ú": "u aigu", "ñ": "n tilde"}  # fmt: skip
 def union(polys):
     """contour exact de la réunion de polygones convexes"""
     V, F, K = [], [], []
@@ -203,6 +203,8 @@ def police(fichier, nom, w, c, r, flanc, u, titre=False, rabats=False, cren=None
     G = {**capitales(w), **chiffres(w), **signes(w)}
     if not titre:
         G.update(petites(w))
+    for a, b_ in (("¿", "?"), ("¡", "!")):
+        G[a] = retourner(G[b_], 1.0 if titre else X)
     F, noms, car = [(int(0.5 * u), [])], [], {}
     formes = {}
 

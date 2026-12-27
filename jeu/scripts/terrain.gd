@@ -43,6 +43,7 @@ func piece(n: String, pos: Vector3, cap := 0.0, e := 1.0, col := "", maille := "
 	var m := MeshInstance3D.new()
 	maille = n if maille == "" else maille
 	m.mesh = mailles[maille]
+	m.add_to_group("decor")
 	m.lod_bias = 2.5  # les petits détails (cordes, tiges, ferrures) tiennent plus loin
 	m.material_override = mat_decor
 	m.position = pos
@@ -120,7 +121,7 @@ func _touffe(brins := 7, larg := 1.0) -> ArrayMesh:
 	return st.commit()
 
 
-func _semer(mesh: Mesh, mat: Material, pts: Array, ombre := false, portee := 0.0, debut := 0.0, cote := 12.0) -> void:
+func _semer(mesh: Mesh, mat: Material, pts: Array, ombre := false, portee := 0.0, debut := 0.0, cote := 12.0, herbe := false) -> void:
 	## pts : [Transform3D] ; découpe en carreaux pour que la carte graphique ignore ce qui est hors champ
 	var cases := {}
 	for t: Transform3D in pts:
@@ -132,7 +133,19 @@ func _semer(mesh: Mesh, mat: Material, pts: Array, ombre := false, portee := 0.0
 		for t in l:
 			c += t.origin
 		c /= l.size()
+		if herbe:  # mélangés, pour pouvoir n'en montrer qu'une partie sans trou ; voir Allure
+			var g := RandomNumberGenerator.new()
+			g.seed = hash(k)
+			for i in range(l.size() - 1, 0, -1):
+				var j := g.randi_range(0, i)
+				var t: Transform3D = l[i]
+				l[i] = l[j]
+				l[j] = t
 		var n := Fabrique.semis(self, mesh, mat, l, c)
+		if herbe:
+			n.add_to_group("herbe")
+			n.set_meta("portee", portee)
+			n.set_meta("debut", debut)
 		n.extra_cull_margin = 1.0
 		if ombre:
 			n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
@@ -154,8 +167,8 @@ func _herbe(fichier: String, cols: Array, fleurs: Array = plan.Fleurs) -> void:
 			)
 		)
 	var mh := _mat("herbe")
-	_semer(_touffe(), mh, pts, false, 36.0)
-	_semer(_touffe(3, 2.1), mh, pts, false, 92.0, 36.0)
+	_semer(_touffe(), mh, pts, false, 36.0, 0.0, 12.0, true)
+	_semer(_touffe(3, 2.1), mh, pts, false, 92.0, 36.0, 12.0, true)
 	# fleurs : cinq pétales sur une tige, trois couleurs
 	for c in 3:
 		var st := SurfaceTool.new()

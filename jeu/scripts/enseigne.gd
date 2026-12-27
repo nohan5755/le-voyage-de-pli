@@ -53,7 +53,7 @@ var cout := 0  # microsecondes passées à dessiner le renard, pour la galerie
 
 func _init(t: Texture2D) -> void:
 	tx = t
-	J = Papier.pieces().titre
+	J = Papier.pieces()[_cle()]
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -61,6 +61,34 @@ func _init(t: Texture2D) -> void:
 	_fond = _calque(_chronometrer.bind(false))
 	_fond.show_behind_parent = true
 	_face = _calque(_chronometrer.bind(true))
+
+
+static func _cle() -> String:
+	return "titre" if Langue.code == "fr" else "titre_" + Langue.code
+
+
+static func image() -> Texture2D:
+	return load("res://interface/" + ("titre.png" if Langue.code == "fr" else "titres/%s.png" % _cle()))
+
+
+func format() -> Vector2:
+	## sa taille à l'écran : « PLI » a la même dans toutes les langues, 648 points pour le titre français
+	return Vector2(J.taille[0], J.taille[1]) * 648.0 / float(Papier.pieces().titre.taille[0])
+
+
+func decalage() -> Vector2:
+	## de quoi garder le P à la même place d'une langue à l'autre
+	return (Vector2(Papier.pieces().titre.pied[0], Papier.pieces().titre.pied[1]) - _pt("pied")) * _ech()
+
+
+func parler() -> void:
+	## le titre change de langue : ses lettres se déplient de nouveau, et le renard refait son numéro
+	tx = image()
+	J = Papier.pieces()[_cle()]
+	size = format()
+	_choc = {}
+	_bouts = []
+	rejouer()
 
 
 func _notification(q: int) -> void:
@@ -115,8 +143,8 @@ func _base_2d() -> Transform2D:
 	return Transform2D(0.0, _tasse, 0.0, Vector2.ZERO)
 
 
-static func guetteur(t: Texture2D, haut_de: Control, ou: float, u := 47.0) -> void:
-	## le renard passe la tête derrière le bord haut d'un carton ; ou : à quelle fraction de sa largeur
+static func guetteur(t: Texture2D, haut_de: Control, ou: float, apres := 0.0, u := 47.0) -> void:
+	## le renard passe la tête derrière le bord haut d'un carton ; ou : à quelle fraction de sa largeur ; apres : jamais avant ce point
 	var c := Control.new()
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	c.show_behind_parent = true
@@ -125,7 +153,7 @@ static func guetteur(t: Texture2D, haut_de: Control, ou: float, u := 47.0) -> vo
 	r.seul = true
 	r._u = u
 	c.add_child(r)
-	c.resized.connect(func(): r.position = Vector2(c.size.x * ou, -72.0))
+	c.resized.connect(func(): r.position = Vector2(minf(maxf(c.size.x * ou, apres), c.size.x - 130.0), -72.0))
 
 
 static func ressort(x: float) -> float:
@@ -251,8 +279,8 @@ func _numero(d: float) -> void:
 	elif a < GUETTE:  # accroupi, il guette à gauche, à droite, puis se ramasse
 		if _une_fois("i"):
 			_heurt("I", 190.0)
-			_heurt("t9", -260.0)
-			_heurt("t8", -200.0)
+			_heurt("t%d" % (J.pieces.size() - 5), -260.0)  # les deux dernières petites lettres, au-dessus de lui
+			_heurt("t%d" % (J.pieces.size() - 6), -200.0)
 			_confettis(I, 5)
 			Sons.jouer("page", -13, 1.4)
 		var k := a - SURGIT

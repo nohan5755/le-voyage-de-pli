@@ -126,7 +126,14 @@ h2 { font: 400 clamp(38px, 5.2vw, 88px)/1.06 "Pliure Titre", sans-serif; text-tr
 .musique b:nth-child(3) { --quand: -.8s; }
 @keyframes note { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
 @media (max-width: 1080px) { .barre nav { display: none; } .musique { margin-left: auto; } }
-@media (max-width: 800px) { .marque { width: 58px; } .musique span { display: none; } }
+/* les drapeaux : les mêmes que dans le jeu ; celui de la page est levé, les autres un peu en retrait */
+.langues { display: flex; align-items: center; margin-left: 2px; }
+.langues a { width: 58px; padding: 6px 0; scale: .84; transition: scale var(--net) var(--deplie), translate var(--net) var(--deplie); }
+.langues img { display: block; width: 100%; height: auto; }
+.langues a:hover { scale: .94; }
+.langues a[aria-current] { scale: 1.08; translate: 0 -3px; }
+.langues a:active { scale: .8; transition-duration: 0ms; }
+@media (max-width: 800px) { .marque { width: 58px; } .musique span { display: none; } .musique { padding: 0 14px; } .langues a { width: 46px; } }
 
 /* 5. Le bouton Télécharger -------------------------------------------------------- */
 /* un seul bouton (#dl) et deux places vides (.place) ; script.js, « Le bouton », le mène de l'une à l'autre par le coin */
@@ -337,13 +344,15 @@ kbd.touche { min-width: 76px; min-height: 70px; padding: 0 16px; font-size: 24px
 .feuillet p + p { margin-top: .6em; }
 .cachet { position: absolute; right: -34px; top: 50%; width: 290px; translate: 0 -50%; rotate: -9deg; opacity: .82; }
 .cachet text { font: 700 23px "Pliure", sans-serif; fill: var(--encre); }
-.trois { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.2vw, 36px); }
+.quatre { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 1.8vw, 28px); }
+.deux { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px clamp(24px, 4vw, 64px); }
 .billets { margin-top: 48px; padding: 0; list-style: none; }
 .billet { --c: 58px; display: grid; gap: 10px; padding: clamp(22px, 2.6vw, 42px); }
 .billet:nth-child(1) { --f: var(--roux); rotate: -1.2deg; }
 .billet:nth-child(2) { --f: var(--lagon); rotate: .8deg; }
-.billet:nth-child(3) { --f: var(--or); rotate: -.6deg; }
-.billet strong { font-size: clamp(76px, 10.4vw, 190px); line-height: .86; letter-spacing: -.02em; white-space: nowrap; }
+.billet:nth-child(3) { --f: var(--corail); rotate: -.6deg; }
+.billet:nth-child(4) { --f: var(--or); rotate: 1deg; }
+.billet strong { font-size: clamp(76px, 7.8vw, 150px); line-height: .86; letter-spacing: -.02em; white-space: nowrap; }
 .billet span { font-weight: 700; font-size: 1.25em; line-height: 1.2; }
 .besoins { margin-top: 44px; padding: 26px 34px 30px; }
 .besoins dt { font-weight: 700; font-size: 1.4em; }
@@ -352,7 +361,7 @@ kbd.touche { min-width: 76px; min-height: 70px; padding: 0 16px; font-size: 24px
   .mac { padding-block: 90px; }
   .feuillet { padding: 24px 24px 150px; }
   .cachet { right: 12px; top: auto; bottom: 14px; width: 210px; translate: none; }
-  .trois { grid-template-columns: 1fr; }
+  .quatre, .deux { grid-template-columns: 1fr; }
   .billet { grid-template-columns: auto 1fr; align-items: center; gap: 20px; }
   .billet strong { font-size: 76px; }
   .billet span { padding-right: 34px; }
@@ -432,6 +441,6 @@ footer :is(a, .lien):active { color: var(--roux); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition-property: background-color, color, opacity, box-shadow !important; }
-  :is(.marque, .musique, .touche, .rond, .planche button, .coeurs button, .bande:not(#dl)):is(:hover, :active, .appui) { scale: none; translate: none; rotate: none; }
-  :is(.marque, .musique, .touche, .rond, .planche button, .coeurs button, .bande):is(:active, .appui) { opacity: .72; }
+  :is(.marque, .musique, .langues a, .touche, .rond, .planche button, .coeurs button, .bande:not(#dl)):is(:hover, :active, .appui) { scale: none; translate: none; rotate: none; }
+  :is(.marque, .musique, .langues a, .touche, .rond, .planche button, .coeurs button, .bande):is(:active, .appui) { opacity: .72; }
 }

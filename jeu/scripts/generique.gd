@@ -21,13 +21,13 @@ func _init(t: Dictionary) -> void:
 
 func carton(titre: String, sous := "", cote := 0, duree := 2.6) -> void:
 	## cote : -1 à gauche, 1 à droite, 0 au milieu
-	_l.append([titre.to_upper(), Jeu.phrase(sous), cote, TONS[_n % 3], 0.0, duree])
+	_l.append([Langue.capitales(titre), Jeu.phrase(sous), cote, TONS[_n % 3], 0.0, duree])
 	_n += 1
 
 
 func titre(e := 1.0) -> void:
-	logo = Enseigne.new(tx.titre)
-	logo.size = Vector2(648, 648.0 * Papier.pieces().titre.taille[1] / Papier.pieces().titre.taille[0]) * e
+	logo = Enseigne.new(Enseigne.image())
+	logo.size = logo.format() * e
 	add_child(logo)
 	logo.position = Vector2((_c.size.x - logo.size.x) * 0.5, _c.size.y * 0.42 - logo.size.y * 0.5)
 

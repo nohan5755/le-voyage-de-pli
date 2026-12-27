@@ -45,6 +45,8 @@ L'histoire tient en deux nombres : `mission` et `etape`. Le reste en découle :
 | Carnet, carte, affichage en jeu | `interface.gd`, `garde_robe.gd` |
 | Sons, effets, couleurs, petites briques | `sons.gd`, `effets.gd`, `palette.gd`, `fabrique.gd` |
 | Commandes et réglages | `jeu.gd` |
+| Langues : traduire un texte au moment de l'afficher | `langue.gd`, `jeu/langues/*.json` (fabriqués) ; les drapeaux du menu dans `drapeaux.gd` |
+| Mode performance | `allure.gd` |
 | Tests | `essai.gd` ; `film.gd` (les plans de la bande-annonce) |
 | Vues de contrôle | `studio.gd`, `vues.gd`, `galerie.gd`, `icones.gd` |
 
@@ -52,7 +54,11 @@ L'histoire tient en deux nombres : `mission` et `etape`. Le reste en découle :
 
 | Je veux… | Où |
 |---|---|
-| Changer une réplique | `atelier/textes/dialogues.txt`, puis `atelier/venv/bin/python atelier/scripts/voix.py jeu` |
+| Changer une réplique | `atelier/textes/dialogues.txt`, puis `atelier/venv/bin/python atelier/scripts/voix.py jeu` ; puis la même ligne dans `atelier/textes/langues/dialogues_en.txt`, `_es`, `_de`, et `atelier/venv/bin/python atelier/scripts/langues.py` |
+| Changer ou ajouter un texte affiché | le français dans le code, sa ligne dans `atelier/textes/langues/textes.txt`, puis `langues.py`, qui dit ce qui manque |
+| Changer un panneau du village traduit | `atelier/blender/panneaux.py`, puis `atelier/usiner.sh panneaux` |
+| Changer un texte du site | `site/index.html` ou `site/contenu.js`, sa ligne dans `atelier/textes/langues/site.txt`, puis `python3 atelier/scripts/site_langues.py` |
+| Régler le mode performance | `allure.gd` ; mesurer avec l'essai `allure` |
 | Changer la course ou le saut de Pli | les constantes en haut de `joueur.gd` |
 | Changer la vie d'un boss | `PV`, `SEUILS` et `COUPS` dans `boss.gd` |
 | Changer le nombre de souffles sur la chouette | `COUCHES` dans `insomnie.gd` |
@@ -117,6 +123,8 @@ Les fichiers `outils_*.py` contiennent ce que plusieurs générateurs partagent.
 | `atelier/compile.sh` | vérifie que tout le code est valable |
 | `atelier/ranger.sh` | remet le code au propre sans en changer un mot |
 | `PARTIES="m1 boss" atelier/essai.sh` | joue ces parties toutes seules et vérifie chaque étape ; images dans `captures` |
+| `ARGS="langue=de leger=1" PARTIES="m1" atelier/essai.sh` | la même chose en allemand et en mode performance ; « PAS TRADUIT » signale un texte oublié |
+| `PARTIES=allure TAILLE=2560x1600 ARGS="lieu=village,foret" atelier/essai.sh` | mesure ce que chaque levier du mode performance fait gagner, avec une image avant et une après |
 | `atelier/cine.sh col reveil` | photographie des cinématiques |
 | `atelier/vues.sh "x/y/z/cap/tangage"` | photographie un endroit ; `OPT="tete=1 echarpe=1"` : têtes tournées vers le large, écharpe posée |
 | `atelier/usiner.sh "plan ile sols"` | refait ces modèles, tous ensemble, et les importe |

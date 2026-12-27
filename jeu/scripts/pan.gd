@@ -11,19 +11,25 @@ var _pousse := 0.0
 
 static func creer(s: String, f: Callable, rubans: Texture2D, couleur := "papier", c := 27.0) -> Pan:
 	var b := Pan.new()
-	b.text = s
 	b.tx = rubans
-	b.mot = s.to_upper()
 	b.fond = couleur
 	b.corps = c
-	b.long = Papier.ajuster(maxf(Papier.large(b.mot, c) + 84.0, 220.0))
-	b.custom_minimum_size = Vector2(b.long + 34.0, Papier.HAUT + 12.0)
+	b.set_meta("fr", s)
+	b.add_to_group("traduit")
+	b.retraduire()
 	b.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	muet(b)
 	sonner(b, f)
 	b.pressed.connect(func(): b._pousse = 1.0)
 	return b
+
+
+func retraduire() -> void:
+	text = Langue.t(get_meta("fr"))
+	mot = Langue.capitales(get_meta("fr"))
+	long = Papier.ajuster(maxf(Papier.large(mot, corps) + 84.0, 220.0))
+	custom_minimum_size = Vector2(long + 34.0, Papier.HAUT + 12.0)
 
 
 static func muet(b: Button) -> void:

@@ -1,6 +1,6 @@
 """Les images, les vidéos et les voix du site, à partir de ce que le jeu a tourné.
 site.py <plans de film.sh> <images de film_photos> <images de icones que=s, t, c et e> <bande-annonce.mp4 ou -> <dossier du site> [parties...]
-parties du site : images sons galerie clips fonds ; hors du site, si on les demande : habitants voix annonce"""
+parties du site : images sons galerie clips fonds, et titres pour les autres langues ; hors du site, si on les demande : habitants voix annonce"""
 
 import glob, json, os, re, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -191,6 +191,22 @@ def images():
         x.save(f"{O}/images/partage.jpg", quality=88)
 
     return [grandes, timbres, pieces]
+
+
+def titres():
+    """les titres et les images de partage, une par langue. Avant, pour chaque langue :
+    Godot --path jeu res://scenes/galerie.tscn -- langue=en logo=<images de film_photos>/logo_en.png"""
+
+    def un(l, suite):
+        x = Image.open(f"{I}/logo_{l}.png").convert("RGBA")
+        x = x.crop(x.getbbox())
+        webp(x, "titre" + suite, 1400, 88)
+        f = Image.open(f"{O}/images/g-vol.webp").convert("RGB").resize((1200, 675), Image.LANCZOS).crop((0, 22, 1200, 652))
+        x.thumbnail((560, 400), Image.LANCZOS)
+        f.paste(x, (36, 120), x)
+        f.save(f"{O}/images/partage{suite}.jpg", quality=88)
+
+    return [lambda l=l, s=s: un(l, s) for l, s in (("en", "-en"), ("es", "-es"), ("de", "-de"))]
 
 
 VOIX = {

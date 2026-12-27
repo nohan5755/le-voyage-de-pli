@@ -84,7 +84,7 @@ func preparer(a: Aventure) -> void:
 		_bornes[k] = m
 	_kiosque = Fabrique.etiquette(av.monde, 80, 20, 0.004)
 	_kiosque.position = kiosque() + Vector3(0, 4.6, 0)
-	_kiosque.text = "Tournée du jour"
+	Langue.poser(_kiosque, "Tournée du jour")
 	_kiosque.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	_kiosque.visibility_range_end = 32.0
 	_kiosque.visibility_range_end_margin = 5.0
@@ -108,7 +108,7 @@ func appliquer() -> void:
 			libre(k) and (av.courses.en == "" or (av.courses.en == k and k in Courses.LUGES)) and not av.cinema.actif
 		)
 		var r: float = av.faits.get("temps_" + k, 0.0)
-		_bornes[k].get_meta("l").text = Courses.TRACES[k][0] + ("\n%.1f s" % r if r > 0.0 else "")
+		Langue.poser(_bornes[k].get_meta("l"), Courses.TRACES[k][0] + ("\n%.1f s" % r if r > 0.0 else ""))
 
 
 func _annoncer() -> void:

@@ -294,7 +294,7 @@ func souffler(k: String, mot: String, duree := 2.0) -> void:
 		return
 	dire(k, mot)
 	await get_tree().create_timer(duree).timeout
-	if _bulles[k].text == mot and not (_duo and k in _duo.r):
+	if _bulles[k].get_meta("fr", "") == mot and not (_duo and k in _duo.r):
 		_muet(k)
 
 
@@ -777,7 +777,7 @@ func dire(k: String, mot: String) -> void:
 	## quelques mots au-dessus de la tête, qu'on lit en passant
 	var b: Label3D = _bulles[k]
 	var p: Pnj = av.pnj[k]
-	b.text = mot
+	Langue.poser(b, mot)
 	b.visible = true
 	b.position.y = p.hauteur() + (0.42 if p.signe == "" or p.scene else 1.0)
 	b.scale = Vector3.ONE * 0.2

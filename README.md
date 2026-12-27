@@ -1,14 +1,31 @@
-# Le Voyage de Pli, 1.0.1
+# The Journey of Pli · Le Voyage de Pli, 1.1.0
+
+**A free little adventure for Mac.** You are Pli, fox and postman: two living islands, and nightmares to send back to bed. About one hour of story, two hours to see it all.
+
+- **Play it**: get the game from [Releases](../../releases/latest). Mac with Apple silicon (M1 or newer), macOS 13 or newer.
+- **Languages**: English, French, Spanish and German. Click a flag in the main menu.
+- **Small Mac?** Settings, then "Performance mode".
+- **Website**: https://le-voyage-de-pli.pages.dev/en
+
+The code and its documentation are written in French.
+
+---
 
 *L'Archipel Endormi*
 
 Une aventure gratuite pour Mac : Pli, renard et facteur, deux îles vivantes et des cauchemars à renvoyer au lit. Pour jouer, télécharger le jeu dans [Releases](../../releases/latest) : il faut un Mac M1 ou plus récent, et macOS 13 ou plus récent.
 
+## Langues
+
+Français, anglais, espagnol et allemand. Un clic sur un drapeau, en haut à droite du menu principal, change toute l'histoire, les menus, le titre et les panneaux du village. Au premier lancement, le jeu prend la langue du Mac.
+
+Les touches de déplacement suivent la langue : Z Q S D en français, W A S D dans les autres. Si ton clavier est différent : Réglages, puis « Touches de déplacement ». Cela ne change que les lettres affichées, les touches restent à la même place sous les doigts.
+
 ## Commandes
 
 | Action | Touche |
 |---|---|
-| Bouger | Z Q S D ou flèches |
+| Bouger | Z Q S D (W A S D sur un clavier QWERTY ou QWERTZ) ou flèches |
 | Regarder | Souris, molette pour reculer |
 | Sauter | Espace |
 | Frapper | Clic gauche, trois fois de suite |
@@ -33,7 +50,7 @@ Une aventure gratuite pour Mac : Pli, renard et facteur, deux îles vivantes et 
 
 La partie s'enregistre toute seule, à chaque étape, toutes les 20 secondes et à la fermeture. La sauvegarde précédente est gardée en secours.
 
-Si l'image n'est pas fluide : Échap, puis « Image plus légère ».
+Si l'image n'est pas fluide, ou sur un petit Mac : Réglages, puis « Mode performance ». Les ombres, l'herbe lointaine et les détails s'allègent ; les couleurs et les animations ne changent pas.
 
 Réglages des dialogues : Échap, puis « Voix des habitants » et « Dialogues qui s'enchaînent ».
 

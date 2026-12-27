@@ -7,7 +7,30 @@ static var _v := {}
 static func scene(k: String) -> Array:
 	if _d.is_empty():
 		_d = JSON.parse_string(FileAccess.get_file_as_string("res://voix/dialogues.json"))
+		for l in _d.values():
+			for x in l:
+				if x.has("options"):
+					for o in x.options:
+						_traduire(o.ligne)
+						o.suite.map(_traduire)
+				else:
+					_traduire(x)
 	return _d.get(k, [])
+
+
+static func _traduire(l: Dictionary) -> void:
+	## la voix est une langue inventée, la même partout : seul le texte change. vite : de quoi finir de l'écrire à l'heure du français
+	l["lu"] = l.texte.begins_with("«") and l.texte.ends_with("»")
+	l["vite"] = 1.0
+	if Langue.repliques.has(l.id):
+		var q: Array = Langue.repliques[l.id]
+		l["vite"] = maxf(1.0, float(q[0].length()) / maxf(l.texte.length(), 1.0))
+		l.texte = q[0]
+		l.style = q[1]
+
+
+static func oublier() -> void:
+	_d = {}
 
 
 static func a(k: String) -> bool:
