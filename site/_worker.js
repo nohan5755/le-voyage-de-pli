@@ -133,6 +133,22 @@ ${L.map((l) => `<article><b>${OBJETS[l.objet]}${l.note ? ` : ${l.note} sur 5` : 
   return new Response(page, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex", "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'", "Referrer-Policy": "no-referrer" } });
 }
 
+/** Safari ne lit une vidéo ou une musique que par morceaux, et Cloudflare Pages l'envoie toujours entière : on découpe ici */
+async function morceau(q, env) {
+  const m = /^bytes=(\d*)-(\d*)$/.exec(q.headers.get("Range") || "");
+  const r = await env.ASSETS.fetch(new Request(q.url));
+  const h = new Headers(r.headers);
+  h.set("Accept-Ranges", "bytes");
+  if (r.status !== 200 || !m || (!m[1] && !m[2])) return new Response(r.body, { status: r.status, headers: h });
+  const tout = await r.arrayBuffer(), T = tout.byteLength;
+  const a = m[1] ? +m[1] : Math.max(0, T - m[2]), b = m[1] && m[2] ? Math.min(+m[2], T - 1) : T - 1;
+  if (a > b) return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${T}` } });
+  h.set("Content-Range", `bytes ${a}-${b}/${T}`);
+  h.set("Content-Length", b - a + 1);
+  h.delete("ETag");
+  return new Response(tout.slice(a, b + 1), { status: 206, headers: h });
+}
+
 async function repondre(q, env, ctx) {
   const u = new URL(q.url);
   try {
@@ -150,6 +166,7 @@ async function repondre(q, env, ctx) {
     }
     return new Response("Le jeu n'est pas encore rangé ici. Reviens vite !", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
   }
+  if (q.method === "GET" && /^\/(videos|sons)\//.test(u.pathname)) return morceau(q, env);
   if (u.pathname === "/") ctx.waitUntil(compter(q, env, "visite"));
   const r = await env.ASSETS.fetch(q);
   if (u.pathname !== "/" || typeof HTMLRewriter === "undefined") return r;

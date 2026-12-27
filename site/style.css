@@ -191,24 +191,26 @@ h2 { font: 400 clamp(38px, 5.2vw, 88px)/1.06 "Pliure Titre", sans-serif; text-tr
 /* 7. Le crépuscule, puis le Phare ----------------------------------------------------- */
 /* la nuit tombe par couches : trois bancs de nuages, de plus en plus bleus, puis le ciel du Phare, découpé lui aussi en nuages.
    round() : la frise se répète à un nombre entier de pixels, sinon Safari laisse un fil entre deux morceaux */
-.crepuscule, .crepuscule i { position: absolute; left: 0; right: 0; bottom: 0; }
+.crepuscule, .crepuscule i, .aube, .aube i { position: absolute; left: 0; right: 0; bottom: 0; }
 .crepuscule { height: calc(var(--soir) + 1.4vw); }
-.crepuscule i, .histoire { --t: round(clamp(380px, 46vw, 900px), 6px); --n: calc(var(--t) / 6); mask: var(--nuages) var(--dx, 0) 0 / var(--t) var(--n) repeat-x, linear-gradient(#000 0 0) 0 calc(var(--n) - 1px) no-repeat; }
-.crepuscule i { left: -12vw; right: -12vw; background: var(--teinte); }
+.crepuscule i, .histoire, .aube i, .iles { --t: round(clamp(380px, 46vw, 900px), 6px); --n: calc(var(--t) / 6); mask: var(--nuages) var(--dx, 0) 0 / var(--t) var(--n) repeat-x, linear-gradient(#000 0 0) 0 calc(var(--n) - 1px) no-repeat; }
+.crepuscule i, .aube i { left: -12vw; right: -12vw; background: var(--teinte); }
 .crepuscule i:nth-child(1) { --teinte: #d5dcfa; --dx: round(-9vw, 1px); top: 0; }
 .crepuscule i:nth-child(2) { --teinte: #a8b2ee; --dx: round(-31vw, 1px); --t: round(clamp(460px, 56vw, 1100px), 6px); top: 25%; }
 .crepuscule i:nth-child(3) { --teinte: #7384d3; --dx: round(-17vw, 1px); top: 52%; }
-.histoire { --dx: round(-26vw, 1px); --t: round(clamp(500px, 62vw, 1200px), 6px); z-index: 1; margin-top: calc(var(--n) * -.8); display: grid; align-items: center; min-height: 112vh; padding: 20vh var(--bord) 18vh; color: var(--papier); overflow: hidden; background: var(--nuit-creux); }
+.histoire { --dx: round(-26vw, 1px); --t: round(clamp(500px, 62vw, 1200px), 6px); --monte: clamp(150px, 19vw, 380px); z-index: 1; margin-top: calc(var(--n) * -.8); display: grid; align-items: center; min-height: calc(112vh + var(--monte)); padding: 20vh var(--bord) calc(18vh + var(--monte)); color: var(--papier); overflow: hidden; background: #7384d3; }
 /* les bancs glissent les uns sur les autres au fil de la descente, là où le navigateur sait le faire seul */
 @supports (animation-timeline: view()) {
-  .crepuscule i { animation: glisser linear both; animation-timeline: view(); }
+  .crepuscule i, .aube i { animation: glisser linear both; animation-timeline: view(); }
   .crepuscule i:nth-child(1) { --de: -5vw; }
   .crepuscule i:nth-child(2) { --de: 6vw; }
   .crepuscule i:nth-child(3) { --de: -9vw; }
+  .aube i:nth-child(1) { --de: 6vw; }
+  .aube i:nth-child(2) { --de: -5vw; }
 }
 @keyframes glisser { from { translate: var(--de) 0; } to { translate: calc(var(--de) * -1) 0; } }
 
-.histoire .fond { object-position: 50% 30%; }
+.histoire .fond { height: calc(100% - var(--monte)); object-position: 50% 30%; }
 .histoire::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgb(35 38 88 / .88), rgb(35 38 88 / .5) 48%, #0000 66%); }
 /* le Phare s'éteint sous les yeux : deux hoquets, puis le noir */
 .allume { opacity: 0; }
@@ -219,14 +221,20 @@ h2 { font: 400 clamp(38px, 5.2vw, 88px)/1.06 "Pliure Titre", sans-serif; text-tr
 .recit h2 { display: grid; gap: .1em; font-size: clamp(36px, 4.3vw, 76px); }
 .recit p { max-width: 24em; margin-top: 1.5em; font-size: clamp(20px, 1.6vw, 27px); line-height: 1.45; text-wrap: pretty; }
 @media (max-width: 800px) {
-  .histoire { align-items: start; min-height: 0; padding: 38vw var(--bord) 92vw; }
+  .histoire { align-items: start; min-height: 0; padding: 38vw var(--bord) calc(92vw + var(--monte)); }
   .histoire .fond { object-position: 62% 100%; }
   .histoire::before { background: linear-gradient(rgb(35 38 88 / .9) 52%, #0000 84%); }
   .recit { max-width: none; }
 }
 
+/* le jour revient de la même façon : la nuit s'éclaircit, deux bancs de nuages montent, puis le ciel des îles, découpé en nuages.
+   Les teintes vont du dernier bleu du crépuscule à l'azur, en parts égales */
+.aube { z-index: 1; height: calc(var(--monte) * 1.8); background: linear-gradient(#7384d300, #7384d3 44%); }
+.aube i:nth-child(1) { --teinte: color-mix(in srgb, #7384d3 67%, var(--azur)); --dx: round(-31vw, 1px); --t: round(clamp(460px, 56vw, 1100px), 6px); height: var(--monte); }
+.aube i:nth-child(2) { --teinte: color-mix(in srgb, #7384d3 33%, var(--azur)); --dx: round(-9vw, 1px); height: calc(var(--monte) * .66); }
+
 /* 8. Les îles ---------------------------------------------------------------------------- */
-.iles { padding: 104px var(--bord) 80px; background: linear-gradient(var(--azur), var(--ciel) 70%); overflow: hidden; }
+.iles { --dx: round(-20vw, 1px); --t: round(clamp(500px, 62vw, 1200px), 6px); z-index: 2; margin-top: calc(var(--n) * -.8); padding: calc(var(--n) * .8 + 60px) var(--bord) 80px; background: linear-gradient(var(--azur), var(--ciel) 70%); overflow: hidden; }
 .archipel { display: grid; grid-template-columns: minmax(0, 7fr) minmax(340px, 5fr); gap: clamp(24px, 4vw, 72px); align-items: center; margin-top: 30px; }
 .carte { position: relative; justify-self: center; width: 100%; max-width: calc((100vh - 250px) * 1.026); }
 .carte img { width: 100%; height: auto; }
@@ -262,7 +270,6 @@ h2 { font: 400 clamp(38px, 5.2vw, 88px)/1.06 "Pliure Titre", sans-serif; text-tr
 }
 @media (max-width: 1080px) { .archipel { grid-template-columns: 1fr; } .postale { justify-self: center; max-width: 620px; } }
 @media (max-width: 800px) {
-  .iles { padding-top: 90px; }
   .carte { justify-self: start; width: 118%; max-width: none; margin-left: -9%; }
   .postale { rotate: none; }
   .postale .affranchi { right: -4px; width: 82px; }

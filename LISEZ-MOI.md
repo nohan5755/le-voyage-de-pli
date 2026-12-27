@@ -64,7 +64,7 @@ Réglages des dialogues : Échap, puis « Voix des habitants » et « Dialogues 
 
 - `jeu` : le projet Godot
 - `atelier` : les scripts qui fabriquent l'île, les personnages, l'interface et les sons
-- `site` : le site du jeu, prêt ; `MISE-EN-LIGNE.md` dit comment le publier, rien n'est en ligne
+- `site` : le site du jeu, en ligne sur https://le-voyage-de-pli.pages.dev ; `MISE-EN-LIGNE.md` dit comment le mettre à jour
 - `telechargements` : les fichiers du jeu à distribuer
 - `licences` : ce qu'on peut faire du code et de l'univers
 - `captures` : images de contrôle, supprimables
