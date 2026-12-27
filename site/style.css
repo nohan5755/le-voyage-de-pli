@@ -1,0 +1,430 @@
+/* Le Voyage de Pli : les styles du site.
+   Couleurs, lettres, bandes et mouvements viennent du jeu ; les règles sont dans DESIGN_SYSTEM.md, partie « Le site ».
+   Sommaire : 1 lettres et teintes, 2 base, 3 pièces de papier, 4 barre, 5 bouton Télécharger, 6 accueil, 7 crépuscule et Phare,
+   8 îles, 9 clavier, 10 héros, 11 Mac, 12 avis, 13 fin et pied, 14 aide, 15 mouvement réduit.
+   Chaque partie porte ses propres écrans étroits : 1080 px (tablette) et 800 px (téléphone). */
+
+/* 1. Lettres et teintes ------------------------------------------------------ */
+@font-face { font-family: "Pliure Titre"; src: url(polices/Pliure-Titre.ttf); font-display: swap; }
+@font-face { font-family: "Pliure Rabats"; src: url(polices/Pliure-Rabats.ttf); font-display: swap; }
+@font-face { font-family: "Pliure"; src: url(polices/Pliure-Texte.ttf); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Pliure"; src: url(polices/Pliure-Gras.ttf); font-weight: 700; font-display: swap; }
+
+:root {
+  --papier: #fff6e2; --creux: #f3e2c0; --kraft: #dcc7a4;
+  --encre: #3a2433; --discret: #6f5a50; --alerte: #a62c1a;
+  --roux: #fb752c; --roux-fonce: #d9631b;
+  --lagon: #2cb2c7; --lagon-fonce: #1b8ea3; --lagon-encre: #0f6d7e;
+  --or: #ffc53d; --corail: #e85a45; --bleu-avion: #1f7fa8;
+  --azur: #58b6ec; --ciel: #bfe6f3; --nuit: #2f4468; --nuit-creux: #23324f;
+  --avion: repeating-linear-gradient(118deg, var(--corail) 0 22px, var(--papier) 22px 40px, var(--bleu-avion) 40px 62px, var(--papier) 62px 80px);
+  /* une frise de nuages, qui se raccorde à elle-même */
+  --nuages: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 100' preserveAspectRatio='none'%3E%3Cpath d='M-3 100V62h3a46 46 0 0 1 78-22a62 62 0 0 1 112-8a48 48 0 0 1 84 14a40 40 0 0 1 66 4a70 70 0 0 1 124-20a52 52 0 0 1 90 18a42 42 0 0 1 46 14h3V100z'/%3E%3C/svg%3E");
+  --appui: 170ms; --net: 180ms; --ample: 360ms; --page: 500ms;
+  --deplie: cubic-bezier(.2, .9, .25, 1.06); --sort: cubic-bezier(.2, 0, 0, 1);
+  --bord: max(clamp(20px, 5vw, 84px), (100vw - 1560px) / 2);
+}
+
+/* 2. Base --------------------------------------------------------------------- */
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { font: 400 clamp(18px, 1.25vw, 22px)/1.5 "Pliure", "Avenir Next", sans-serif; color: var(--encre); background: var(--ciel); overflow-x: clip; }
+img, video, svg { display: block; max-width: 100%; }
+a, button, input, textarea { color: inherit; }
+button, input, textarea { font: inherit; }
+button { padding: 0; border: 0; background: none; cursor: pointer; }
+/* sans cela, une image de bouton se laisse attraper à la souris, et l'appui se perd */
+button img, .barre a, .marque img, .dl { -webkit-user-drag: none; user-select: none; }
+section { position: relative; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 4px solid var(--or); outline-offset: 4px; box-shadow: 0 0 0 4px var(--encre); }
+
+/* une image du jeu qui remplit sa section */
+.fond { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.passer { position: fixed; z-index: 40; left: -999px; padding: 10px 16px; background: var(--papier); }
+.passer:focus { left: 12px; top: 90px; }
+.passer:active { background: var(--or); }
+
+/* un titre : la lettre au contour d'encre, et par-dessus les petits triangles de ses plis (data-t, posé par script.js) */
+h2 { font: 400 clamp(38px, 5.2vw, 88px)/1.06 "Pliure Titre", sans-serif; text-transform: uppercase; text-wrap: balance; }
+.plis { position: relative; display: block; color: var(--papier); -webkit-text-stroke: .17em var(--encre); paint-order: stroke fill; stroke-linejoin: round; filter: drop-shadow(0 .055em 0 var(--encre)); }
+.plis::after { content: attr(data-t); content: attr(data-t) / ""; position: absolute; inset: 0; font-family: "Pliure Rabats"; color: #eccf9f; -webkit-text-stroke: 0; pointer-events: none; }
+
+/* du texte clair posé sur une image : toujours cerné d'encre */
+.cerne { font-weight: 700; color: var(--papier); -webkit-text-stroke: .24em var(--encre); paint-order: stroke fill; }
+.chapo { max-width: 31em; margin-top: 1.1em; font-size: 1.16em; font-weight: 700; line-height: 1.42; text-wrap: pretty; }
+
+/* 3. Pièces de papier ---------------------------------------------------------- */
+/* une feuille ; --f : sa couleur, --o : la hauteur de son ombre */
+.feuille { position: relative; background: var(--f, var(--papier)); border: 5px solid var(--encre); box-shadow: 0 var(--o, 10px) 0 var(--encre); }
+.feuille.avion { background: linear-gradient(var(--papier) 0 0) center / calc(100% - 28px) calc(100% - 28px) no-repeat, var(--avion); }
+
+/* son coin rabattu ; --c : le côté du coin, --r : la couleur du revers */
+.coin { clip-path: polygon(-10px -10px, calc(100% - var(--c) - 2px) -10px, calc(100% + 10px) calc(var(--c) + 2px), calc(100% + 10px) calc(100% + 18px), -10px calc(100% + 18px)); }
+.coin::after { content: ""; position: absolute; top: -7px; right: -7px; width: var(--c); height: var(--c); background: linear-gradient(45deg, var(--r, var(--papier)) calc(50% - 3px), var(--encre) 0 calc(50% + 3px), #0000 0); }
+
+/* une bande de courrier : au survol elle se retourne, appuyée elle s'écrase */
+.bande { position: relative; isolation: isolate; display: inline-grid; place-items: center; min-height: 64px; padding: 0 1.5em; font: 400 clamp(20px, 1.6vw, 28px)/1 "Pliure Titre", sans-serif; text-transform: uppercase; text-decoration: none; white-space: nowrap; color: var(--papier); -webkit-text-stroke: .2em var(--encre); paint-order: stroke fill; rotate: -1.2deg; transition: scale var(--appui) var(--deplie); }
+.bande::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: skewX(-14deg); border: 5px solid var(--encre); border-radius: 5px; box-shadow: 0 6px 0 var(--encre); background: linear-gradient(var(--f) 0 0) center / 100% calc(100% - 18px) no-repeat, var(--avion); transition: box-shadow var(--net); }
+.bande.roux { --f: var(--roux); }
+.bande.lagon { --f: var(--lagon); }
+.bande > span { padding-top: .08em; }
+.bande:is(:active, .appui) { scale: .95; transition-duration: 0ms; }
+.bande:is(:active, .appui)::before { box-shadow: 0 1px 0 var(--encre); }
+.bande[aria-disabled="true"] { --f: var(--kraft); cursor: default; }
+@media (hover: hover) {
+  .bande:hover:not([aria-disabled="true"]) { animation: volte var(--ample) var(--sort); }
+  .bande.roux:hover:not([aria-disabled="true"]) { --f: var(--roux-fonce); }
+  .bande.lagon:hover { --f: var(--lagon-fonce); }
+}
+@keyframes volte {
+  0%, 100% { transform: perspective(700px) rotateX(0); }
+  45% { transform: perspective(700px) rotateX(-88deg); }
+  46% { transform: perspective(700px) rotateX(88deg); }
+}
+@media (max-width: 800px) { .bande { min-height: 58px; padding-inline: 1.2em; } }
+
+/* un timbre : bord dentelé, marge de papier ; --d : la taille des dents */
+.timbre { filter: drop-shadow(0 6px 0 rgb(58 36 51 / .5)); }
+.timbre img { width: 100%; height: auto; object-fit: cover; padding: calc(var(--d) * 1.6); background: var(--papier); mask: radial-gradient(circle closest-side, #0000 62%, #000 68%) round calc(var(--d) * -1) calc(var(--d) * -1) / calc(var(--d) * 2) calc(var(--d) * 2), linear-gradient(#000 0 0) center / calc(100% - var(--d) * 1.6) calc(100% - var(--d) * 1.6) no-repeat; }
+
+/* un petit bouton carré : avant, après, pause */
+.rond { position: relative; width: 56px; height: 48px; border: 4px solid var(--encre); border-radius: 5px; background: var(--lagon); box-shadow: 0 4px 0 var(--encre); transition: translate var(--appui) var(--deplie), background-color var(--net); }
+.rond::before { content: ""; position: absolute; inset: 0; margin: auto; width: 18px; height: 20px; background: var(--papier); clip-path: polygon(0 0, 100% 50%, 0 100%, 28% 50%); }
+.rond:hover { background: var(--lagon-fonce); }
+.rond:active { translate: 0 4px; box-shadow: none; transition-duration: 0ms; }
+
+.lien { text-decoration: underline; text-underline-offset: .2em; }
+
+/* ce qui arrive se déplie */
+.vient { animation: deplie var(--ample) var(--deplie); }
+@keyframes deplie { from { transform: perspective(700px) rotateX(-80deg); opacity: 0; } }
+
+/* 4. La barre du haut ----------------------------------------------------------- */
+.barre { position: fixed; z-index: 30; top: 14px; left: var(--bord); right: var(--bord); display: flex; align-items: center; gap: 10px; height: 56px; pointer-events: none; }
+.barre > * { pointer-events: auto; }
+.marque { flex: none; width: 66px; transition: rotate var(--net) var(--deplie), scale var(--appui); }
+.marque img { height: auto; }
+.marque:hover { rotate: -6deg; }
+.marque:active { scale: .92; }
+.barre nav, .musique { position: relative; isolation: isolate; display: flex; align-items: center; height: 50px; font-weight: 700; font-size: 19px; }
+.barre nav::before, .musique::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: skewX(-14deg); border: 4px solid var(--encre); border-radius: 5px; background: var(--papier); box-shadow: 0 5px 0 var(--encre); }
+.barre nav { margin-left: auto; padding: 0 12px; }
+.barre nav a { position: relative; display: grid; place-items: center; height: 100%; padding: 0 14px; text-decoration: none; }
+.barre nav a::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 8px; height: 5px; background: var(--roux); transform: skewX(-14deg) scaleX(0); transform-origin: 0 50%; transition: transform var(--net) var(--sort); }
+.barre nav a:is(:hover, [aria-current])::after { transform: skewX(-14deg) scaleX(1); }
+.barre nav a:active { color: #b04a12; translate: 0 2px; }
+.musique { gap: 10px; padding: 0 20px; transition: scale var(--appui) var(--deplie); }
+.musique:hover::before { background: var(--creux); }
+.musique:active { scale: .95; }
+.musique[aria-pressed="true"]::before { background: var(--or); }
+.musique i { display: flex; align-items: flex-end; gap: 3px; height: 20px; }
+.musique b { width: 5px; height: 100%; background: currentColor; transform: scaleY(.25); transform-origin: 50% 100%; }
+.musique[aria-pressed="true"] b { animation: note .62s var(--quand, 0s) ease-in-out infinite alternate; }
+.musique b:nth-child(2) { --quand: -.35s; }
+.musique b:nth-child(3) { --quand: -.8s; }
+@keyframes note { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+@media (max-width: 1080px) { .barre nav { display: none; } .musique { margin-left: auto; } }
+@media (max-width: 800px) { .marque { width: 58px; } .musique span { display: none; } }
+
+/* 5. Le bouton Télécharger -------------------------------------------------------- */
+/* un seul bouton (#dl) et deux places vides (.place) ; script.js, « Le bouton », le mène de l'une à l'autre par le coin */
+.dl { min-height: 72px; font-size: clamp(22px, 1.75vw, 30px); }
+.dl em { display: inline-block; font-style: normal; white-space: pre; overflow: clip; overflow-clip-margin: 6px; vertical-align: bottom; }
+#dl { position: fixed; z-index: 25; right: 24px; bottom: 24px; }
+#dl.mene { inset: 0 auto auto 0; padding: 0; min-height: 0; translate: var(--x) var(--y); width: var(--l); height: var(--h); font-size: var(--corps); }
+.place { visibility: hidden; align-self: flex-start; }
+@media (max-width: 800px) { .dl { min-height: 62px; font-size: 21px; } }
+
+/* 6. L'accueil et sa galerie -------------------------------------------------------- */
+/* --soir : la hauteur du crépuscule, sous le premier écran ; --bas : ce que la scène garde de marge sous l'écran */
+.accueil { --soir: clamp(130px, 17vw, 290px); --bas: 4vw; height: calc(100svh + var(--soir)); overflow: hidden; background: var(--ciel); }
+.scene { position: absolute; inset: 0 0 auto; height: calc(100svh + var(--bas)); overflow: hidden; }
+.scene video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.scene .entre { animation: volet .52s var(--sort); }
+@keyframes volet { from { clip-path: polygon(100% 0, 100% 0, 100% 100%, 114% 100%); } to { clip-path: polygon(-14% 0, 100% 0, 100% 100%, 0 100%); } }
+.enseigne { position: absolute; left: var(--bord); top: 0; width: min(43vw, 74svh, 700px); height: 100svh; padding-top: 56px; display: flex; flex-direction: column; justify-content: center; }
+.enseigne h1 img { width: 100%; height: auto; }
+.accroche { max-width: 21em; margin-top: 1em; font-size: clamp(21px, 1.75vw, 29px); line-height: 1.25; text-wrap: balance; }
+.enseigne .place { margin-top: 26px; }
+.galerie { position: absolute; right: var(--bord); top: calc(100svh - 30px); translate: 0 -100%; display: grid; grid-template-columns: auto auto; align-items: center; justify-items: end; gap: 12px 14px; }
+.legende { grid-column: 1 / -1; font-size: clamp(20px, 1.6vw, 26px); line-height: 1.2; }
+.planche { display: flex; gap: 8px; }
+.planche .timbre { --d: 4px; }
+.planche button { width: clamp(58px, 5.2vw, 84px); transition: translate var(--net) var(--deplie), scale var(--appui) var(--deplie); }
+.planche button:hover { translate: 0 -4px; }
+.planche button:active { scale: .92; transition-duration: 0ms; }
+.planche [aria-pressed="true"] { translate: 0 -9px; }
+.planche [aria-pressed="true"] img { background: var(--roux); }
+.pause { width: 48px; height: 46px; background: var(--papier); }
+.pause:hover { background: var(--creux); }
+.pause::before { width: 16px; height: 18px; clip-path: none; background: linear-gradient(90deg, var(--encre) 36%, #0000 36% 64%, var(--encre) 64%); }
+.pause[aria-pressed="true"]::before { clip-path: polygon(0 0, 100% 50%, 0 100%); background: var(--encre); }
+/* en hauteur (téléphone, tablette debout) : l'image monte, Pli passe au-dessus du titre */
+@media (max-width: 800px), (max-aspect-ratio: 1/1) {
+  .scene video { top: -22%; height: 122%; object-position: var(--ou, 82%) 50%; }
+  .scene::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(#0000, rgb(35 50 79 / .8) 60%); }
+  .enseigne { --timbre: min(9.8vw, 72px); width: auto; right: var(--bord); justify-content: flex-end; padding-bottom: calc(3svh + var(--timbre) + 25px); }
+  .enseigne h1 { width: min(64%, 30svh); }
+  .enseigne .place { margin-top: 16px; }
+  .accroche { margin-top: .7em; font-size: 1.05em; }
+  .galerie { left: var(--bord); top: 97svh; justify-content: space-between; gap: 8px; }
+  .legende { display: none; }
+  .planche { gap: 5px; }
+  .planche .timbre { --d: 2.6px; }
+  .planche button { width: min(9.8vw, 72px); }
+  .pause { width: 40px; height: 38px; }
+}
+
+/* couché (téléphone de côté) : tout doit tenir, bouton compris */
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .enseigne { width: 46vw; padding-top: 0; }
+  .enseigne h1 { width: 58svh; margin-left: 74px; }
+  .enseigne .place { margin-top: 12px; }
+  .accroche { max-width: none; margin-top: .5em; font-size: 1em; }
+  .legende { display: none; }
+  .planche button { width: 46px; }
+  .planche .timbre { --d: 2.6px; }
+}
+
+/* 7. Le crépuscule, puis le Phare ----------------------------------------------------- */
+/* la nuit tombe par couches : trois bancs de nuages, de plus en plus bleus, puis le ciel du Phare, découpé lui aussi en nuages.
+   round() : la frise se répète à un nombre entier de pixels, sinon Safari laisse un fil entre deux morceaux */
+.crepuscule, .crepuscule i { position: absolute; left: 0; right: 0; bottom: 0; }
+.crepuscule { height: calc(var(--soir) + 1.4vw); }
+.crepuscule i, .histoire { --t: round(clamp(380px, 46vw, 900px), 6px); --n: calc(var(--t) / 6); mask: var(--nuages) var(--dx, 0) 0 / var(--t) var(--n) repeat-x, linear-gradient(#000 0 0) 0 calc(var(--n) - 1px) no-repeat; }
+.crepuscule i { left: -12vw; right: -12vw; background: var(--teinte); }
+.crepuscule i:nth-child(1) { --teinte: #d5dcfa; --dx: round(-9vw, 1px); top: 0; }
+.crepuscule i:nth-child(2) { --teinte: #a8b2ee; --dx: round(-31vw, 1px); --t: round(clamp(460px, 56vw, 1100px), 6px); top: 25%; }
+.crepuscule i:nth-child(3) { --teinte: #7384d3; --dx: round(-17vw, 1px); top: 52%; }
+.histoire { --dx: round(-26vw, 1px); --t: round(clamp(500px, 62vw, 1200px), 6px); z-index: 1; margin-top: calc(var(--n) * -.8); display: grid; align-items: center; min-height: 112vh; padding: 20vh var(--bord) 18vh; color: var(--papier); overflow: hidden; background: var(--nuit-creux); }
+/* les bancs glissent les uns sur les autres au fil de la descente, là où le navigateur sait le faire seul */
+@supports (animation-timeline: view()) {
+  .crepuscule i { animation: glisser linear both; animation-timeline: view(); }
+  .crepuscule i:nth-child(1) { --de: -5vw; }
+  .crepuscule i:nth-child(2) { --de: 6vw; }
+  .crepuscule i:nth-child(3) { --de: -9vw; }
+}
+@keyframes glisser { from { translate: var(--de) 0; } to { translate: calc(var(--de) * -1) 0; } }
+
+.histoire .fond { object-position: 50% 30%; }
+.histoire::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgb(35 38 88 / .88), rgb(35 38 88 / .5) 48%, #0000 66%); }
+/* le Phare s'éteint sous les yeux : deux hoquets, puis le noir */
+.allume { opacity: 0; }
+.histoire.veille .allume { opacity: 1; }
+.histoire.nuit .allume { animation: eteindre 1.5s linear; }
+@keyframes eteindre { 0%, 22% { opacity: 1; } 27% { opacity: .35; } 36%, 58% { opacity: .95; } 63% { opacity: .2; } 72% { opacity: .55; } 100% { opacity: 0; } }
+.recit { position: relative; z-index: 2; max-width: min(56vw, 900px); }
+.recit h2 { display: grid; gap: .1em; font-size: clamp(36px, 4.3vw, 76px); }
+.recit p { max-width: 24em; margin-top: 1.5em; font-size: clamp(20px, 1.6vw, 27px); line-height: 1.45; text-wrap: pretty; }
+@media (max-width: 800px) {
+  .histoire { align-items: start; min-height: 0; padding: 38vw var(--bord) 92vw; }
+  .histoire .fond { object-position: 62% 100%; }
+  .histoire::before { background: linear-gradient(rgb(35 38 88 / .9) 52%, #0000 84%); }
+  .recit { max-width: none; }
+}
+
+/* 8. Les îles ---------------------------------------------------------------------------- */
+.iles { padding: 104px var(--bord) 80px; background: linear-gradient(var(--azur), var(--ciel) 70%); overflow: hidden; }
+.archipel { display: grid; grid-template-columns: minmax(0, 7fr) minmax(340px, 5fr); gap: clamp(24px, 4vw, 72px); align-items: center; margin-top: 30px; }
+.carte { position: relative; justify-self: center; width: 100%; max-width: calc((100vh - 250px) * 1.026); }
+.carte img { width: 100%; height: auto; }
+/* un lieu : un losange, dont la pointe touche l'endroit */
+.carte button { position: absolute; width: 48px; height: 48px; margin: -48px 0 0 -24px; }
+.carte button::before { content: ""; position: absolute; left: 7px; top: 3px; width: 34px; height: 34px; border: 4px solid var(--encre); border-radius: 4px; background: linear-gradient(135deg, #ffe08a 50%, var(--or) 50%); rotate: 45deg; box-shadow: 4px 4px 0 var(--encre); transition: scale var(--net) var(--deplie); }
+.carte button:hover::before { scale: 1.14; }
+.carte button:active::before { scale: .9; }
+.carte [aria-pressed="true"]::before { scale: 1.3; background: linear-gradient(135deg, #ff9a5c 50%, var(--roux) 50%); }
+.carte [aria-pressed="true"]:active::before { scale: 1.12; }
+.carte span { position: absolute; z-index: 2; left: 50%; bottom: 58px; translate: -50% 6px; padding: 5px 12px; background: var(--papier); border: 3px solid var(--encre); font-weight: 700; font-size: 17px; line-height: 1.2; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity var(--net), translate var(--net) var(--sort); }
+.carte button:is(:hover, :focus-visible, [aria-pressed="true"]) span { opacity: 1; translate: -50% 0; }
+/* chez toi : une petite maison à oreilles, son nom sur le côté */
+.carte .chez { z-index: 1; width: 60px; height: 62px; margin: -56px 0 0 -30px; }
+.carte .chez::before { inset: 2px 4px 4px; width: auto; height: auto; border: 0; rotate: none; box-shadow: none; background: url(images/chez.svg) center / contain no-repeat; }
+.carte .chez[aria-pressed="true"]::before { scale: 1.22; }
+.carte .chez[aria-pressed="true"]:active::before { scale: 1.06; }
+.carte .chez span { left: 68px; bottom: 16px; translate: -6px 0; }
+.carte .chez:is(:hover, :focus-visible, [aria-pressed="true"]) span { translate: 0; }
+
+.postale { padding: 18px 18px 22px; rotate: 1.4deg; }
+.postale .vue { width: 100%; height: auto; }
+.postale .affranchi { position: absolute; right: 2px; top: -26px; width: 104px; height: auto; rotate: 6deg; filter: drop-shadow(0 4px 0 rgb(58 36 51 / .5)); }
+.postale h3 { margin-top: 18px; font-size: 1.75em; line-height: 1.1; }
+.postale p { min-height: 4.4em; margin-top: .4em; line-height: 1.42; }
+.tourne { display: flex; align-items: center; gap: 16px; margin-top: 12px; font-weight: 700; }
+.tourne .rond:first-child::before { scale: -1 1; }
+.postale.tourne-page { animation: page var(--page) var(--sort); }
+@keyframes page {
+  0%, 100% { transform: perspective(1400px) rotateY(0); }
+  50% { transform: perspective(1400px) rotateY(calc(var(--sens) * -90deg)); }
+  50.1% { transform: perspective(1400px) rotateY(calc(var(--sens) * 90deg)); }
+}
+@media (max-width: 1080px) { .archipel { grid-template-columns: 1fr; } .postale { justify-self: center; max-width: 620px; } }
+@media (max-width: 800px) {
+  .iles { padding-top: 90px; }
+  .carte { justify-self: start; width: 118%; max-width: none; margin-left: -9%; }
+  .postale { rotate: none; }
+  .postale .affranchi { right: -4px; width: 82px; }
+}
+
+/* 9. Le clavier ------------------------------------------------------------------------------ */
+.jouer { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 72px); align-items: center; min-height: 100vh; padding: 110px var(--bord) 90px; background: var(--lagon); overflow: hidden; }
+.jouer::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 18px; background: var(--avion); border-bottom: 5px solid var(--encre); }
+.jouer > div { position: relative; }
+.geste { --c: 36px; --r: var(--creux); --o: 6px; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 24px; min-height: 9.4em; margin-top: 1.8em; padding: 20px 28px 20px 24px; }
+.geste strong { font-size: 1.55em; line-height: 1.1; }
+.geste p { margin-top: .25em; line-height: 1.35; }
+
+/* une touche, dessinée en grand, sur le clavier ou sur le pad */
+.touche { display: grid; place-items: center; min-width: 0; font: 700 clamp(12px, 1.05vw, 17px)/1 "Pliure", sans-serif; color: var(--papier); -webkit-text-stroke: 4px var(--encre); paint-order: stroke fill; background: var(--roux); border: 3px solid var(--encre); border-radius: 6px; box-shadow: 0 4px 0 var(--encre); }
+button.touche { transition: translate var(--appui) var(--deplie), background-color var(--net), box-shadow var(--appui); }
+button.touche:hover { background: var(--roux-fonce); }
+button.touche[aria-pressed="true"] { color: var(--encre); -webkit-text-stroke: 0; background: var(--or); }
+button.touche:is(:active, .appui) { translate: 0 4px; box-shadow: none; transition-duration: 0ms; }
+kbd.touche { min-width: 76px; min-height: 70px; padding: 0 16px; font-size: 24px; border-width: 5px; border-radius: 9px; box-shadow: 0 6px 0 var(--encre); }
+
+.portable { justify-self: center; width: min(100%, (100vh - 170px) * 1.03); }
+.ecran { width: 88%; margin: 0 auto; padding: 1.7%; background: var(--encre); border-radius: 18px 18px 0 0; }
+.ecran video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6px 6px 0 0; background: var(--nuit); }
+.socle { padding: 2.6% 4.2% 2.2%; background: var(--papier); border: 5px solid var(--encre); border-radius: 8px 8px 22px 22px; box-shadow: 0 10px 0 var(--encre); }
+.clavier { display: grid; gap: 5px; }
+.rang { display: flex; gap: 5px; }
+.rang > * { flex: 1 1 0; height: clamp(26px, 5.1vh, 46px); }
+.rang [data-k="espace"] { flex-grow: 5; }
+.rang i { display: grid; place-items: center; min-width: 0; font: 700 clamp(12px, 1.05vw, 17px)/1 "Pliure", sans-serif; color: var(--discret); background: var(--creux); border: 2px solid var(--kraft); border-radius: 6px; }
+.pad { display: grid; grid-template-columns: 1fr 1fr; width: 46%; height: clamp(44px, 9vh, 78px); margin: 2.2% auto 0; }
+.pad .touche:first-child { border-radius: 9px 0 0 9px; border-right-width: 1px; }
+.pad .touche:last-child { border-radius: 0 9px 9px 0; border-left-width: 2px; }
+@media (max-width: 1080px) { .jouer { grid-template-columns: 1fr; padding-top: 90px; } .portable { width: min(100%, 720px); } }
+/* sur téléphone, il ne reste que les touches qui servent */
+@media (max-width: 800px) {
+  .geste { grid-template-columns: 1fr; gap: 14px; min-height: 15em; align-content: start; }
+  .geste .touche { justify-self: start; min-height: 58px; }
+  .socle { padding: 12px 10px; }
+  .clavier { grid-template-columns: repeat(5, 1fr); gap: 9px; }
+  .rang { display: contents; }
+  .rang i, .rang [data-double] { display: none; }
+  .rang .touche { height: 50px; font-size: 16px; }
+  .rang [data-k="espace"] { grid-column: 1 / -1; order: 1; }
+  .pad { width: 100%; height: 56px; margin-top: 14px; }
+  .pad .touche { font-size: 16px; }
+}
+
+/* 10. Ton héros : les timbres, mêlés à tout ce que Pli porte ou danse ----------------------------- */
+.heros { padding: 104px 0 96px; background: var(--roux); border-block: 5px solid var(--encre); overflow: hidden; }
+.heros h2 { max-width: 15em; margin: 0 var(--bord) 52px; }
+/* --h : la hauteur d'un rouleau ; sa longueur en découle, 8372 × 360 dans l'image */
+.rouleau { --h: 180px; --w: calc(var(--h) * 8372 / 360); display: grid; gap: 26px; }
+.rouleau i { width: calc(100vw + var(--w)); height: var(--h); background: url(images/rouleau1.webp) 0 0 / var(--w) var(--h) repeat-x; animation: rouleau 110s linear infinite paused; }
+.rouleau i:last-child { background-image: url(images/rouleau2.webp); animation-direction: reverse; }
+.rouleau.vu:not(:hover) i { animation-play-state: running; }
+@keyframes rouleau { to { transform: translateX(calc(var(--w) * -1)); } }
+@media (max-width: 800px) { .heros { padding-block: 76px; } .heros h2 { margin-bottom: 32px; } .rouleau { --h: 120px; gap: 16px; } }
+
+/* 11. Sur ton Mac ----------------------------------------------------------------------------------- */
+.mac { padding: 116px var(--bord) 120px; background: var(--ciel); overflow: hidden; }
+.mac .fond { object-position: 50% 30%; }
+.feuillet { width: min(100%, 1000px); margin-top: 36px; padding: 30px 284px 34px 36px; line-height: 1.45; text-wrap: pretty; }
+.feuillet b { font-size: 1.32em; line-height: 1.25; }
+.feuillet p + p { margin-top: .6em; }
+.cachet { position: absolute; right: -34px; top: 50%; width: 290px; translate: 0 -50%; rotate: -9deg; opacity: .82; }
+.cachet text { font: 700 23px "Pliure", sans-serif; fill: var(--encre); }
+.trois { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.2vw, 36px); }
+.billets { margin-top: 48px; padding: 0; list-style: none; }
+.billet { --c: 58px; display: grid; gap: 10px; padding: clamp(22px, 2.6vw, 42px); }
+.billet:nth-child(1) { --f: var(--roux); rotate: -1.2deg; }
+.billet:nth-child(2) { --f: var(--lagon); rotate: .8deg; }
+.billet:nth-child(3) { --f: var(--or); rotate: -.6deg; }
+.billet strong { font-size: clamp(76px, 10.4vw, 190px); line-height: .86; letter-spacing: -.02em; white-space: nowrap; }
+.billet span { font-weight: 700; font-size: 1.25em; line-height: 1.2; }
+.besoins { margin-top: 44px; padding: 26px 34px 30px; }
+.besoins dt { font-weight: 700; font-size: 1.4em; }
+.besoins dd { margin: 4px 0 0; line-height: 1.42; }
+@media (max-width: 800px) {
+  .mac { padding-block: 90px; }
+  .feuillet { padding: 24px 24px 150px; }
+  .cachet { right: 12px; top: auto; bottom: 14px; width: 210px; translate: none; }
+  .trois { grid-template-columns: 1fr; }
+  .billet { grid-template-columns: auto 1fr; align-items: center; gap: 20px; }
+  .billet strong { font-size: 76px; }
+  .billet span { padding-right: 34px; }
+  .besoins { padding: 22px 24px; }
+}
+
+/* 12. L'avis des joueurs -------------------------------------------------------------------------------- */
+.avis { --sol: 140px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 90px); align-items: start; padding: 130px var(--bord) var(--sol); background: var(--or); border-top: 5px solid var(--encre); overflow: hidden; }
+.avis > div { align-self: stretch; display: flex; flex-direction: column; }
+/* Pli court au ras du sol de la section */
+.avis > div img { width: min(74%, 440px); height: auto; margin: auto 0 calc(var(--sol) * -1) 8%; padding-top: 30px; }
+.lettre { display: grid; gap: 24px; padding: clamp(26px, 3.4vw, 54px); }
+.lettre fieldset { min-width: 0; padding: 0; border: 0; }
+.lettre :is(legend, label) { font-weight: 700; }
+.lettre legend { margin-bottom: 10px; }
+.lettre small { font-size: .9em; font-weight: 400; color: var(--discret); }
+.objets { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 16px; }
+.objets label { position: relative; }
+.objets input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.objets span { display: grid; place-items: center; min-height: 52px; padding: 0 clamp(15px, 1.7vw, 24px); background: var(--creux); border: 4px solid var(--encre); transform: skewX(-14deg); transition: background-color var(--net), translate var(--net) var(--deplie), box-shadow var(--net); }
+.objets label:hover span { background: var(--kraft); }
+.objets input:active + span { translate: 0 3px; }
+.objets input:checked + span { translate: 0 -4px; background: var(--roux); box-shadow: 0 5px 0 var(--encre); }
+.objets input:focus-visible + span { outline: 4px solid var(--lagon-encre); outline-offset: 4px; }
+.coeurs { display: flex; gap: 4px; }
+.coeurs button { padding: 5px 7px; transition: scale var(--appui) var(--deplie); }
+.coeurs button:hover { scale: 1.12; }
+.coeurs button:active { scale: .88; transition-duration: 0ms; }
+.coeurs img { width: 42px; height: 42px; }
+.champ { display: grid; gap: 8px; }
+.champ :is(input, textarea) { width: 100%; padding: 12px 16px; background: #fff; border: 4px solid var(--encre); border-radius: 0; resize: vertical; transition: border-color var(--net); }
+.champ :is(input, textarea)::placeholder { color: var(--discret); opacity: 1; }
+.champ :is(input, textarea):focus { outline: 4px solid var(--lagon); outline-offset: 0; border-color: var(--lagon-encre); box-shadow: none; }
+.erreur { color: var(--alerte); font-weight: 700; }
+.erreur:empty { display: none; }
+.piege { position: absolute; left: -9999px; }
+.envoi { display: grid; justify-items: start; gap: 18px; line-height: 1.35; }
+.lettre.partie { animation: partir .62s cubic-bezier(.5, 0, .9, .4) forwards; }
+@keyframes partir {
+  30% { transform: perspective(1200px) rotateX(-18deg) scale(.94); }
+  100% { transform: perspective(1200px) translate(70vw, -60vh) rotate(24deg) scale(.2); }
+}
+@media (max-width: 800px) { .avis { --sol: 90px; grid-template-columns: 1fr; padding-top: 90px; } .avis > div img { display: none; } .lettre { padding: 32px 26px; } }
+
+/* 13. La fin et le pied --------------------------------------------------------------------------------------- */
+.fin { display: grid; align-items: end; min-height: 100vh; padding: 24vh var(--bord) 11vh; background: var(--nuit-creux); border-top: 5px solid var(--encre); overflow: hidden; }
+.carton { justify-self: center; width: min(1060px, 100%); padding: clamp(34px, 4.4vw, 70px) clamp(28px, 4.4vw, 70px); }
+.carton h2 { max-width: 64%; font-size: clamp(34px, 4.3vw, 70px); }
+.carton p { margin: 1.1em 0 1.4em; font-weight: 700; font-size: 1.2em; }
+.carton .place { min-width: 11em; }
+.carton img { position: absolute; right: 2%; bottom: 0; width: min(37%, 400px); height: auto; }
+@media (max-width: 800px) {
+  .fin { padding-top: 60vw; }
+  .carton { padding: 40px 32px 72vw; }
+  .carton h2 { max-width: none; }
+  .carton img { right: 9%; bottom: 22px; width: min(40vw, 240px); }
+}
+
+footer { display: grid; gap: 8px; padding: 40px var(--bord) 46px; background: var(--encre); color: var(--papier); font-size: .94em; }
+footer :is(a, .lien) { text-underline-offset: .2em; transition: color var(--net); }
+footer :is(a, .lien):hover { color: var(--or); }
+footer :is(a, .lien):active { color: var(--roux); }
+
+/* 14. L'aide de la première ouverture ---------------------------------------------------------------------------- */
+.ouvrir { position: fixed; width: min(94vw, 680px); max-height: 92vh; margin: auto; padding: clamp(28px, 4vw, 52px); color: var(--encre); line-height: 1.42; }
+.ouvrir[open] { animation: ouvrir var(--ample) var(--sort); }
+.ouvrir::backdrop { background: rgb(35 24 42 / .72); }
+@keyframes ouvrir { from { transform: perspective(1400px) rotateX(-70deg); opacity: 0; } }
+.ouvrir h2 { font-size: clamp(26px, 2.5vw, 40px); }
+.ouvrir :is(p, ol) { margin-top: 1em; }
+.ouvrir ol { padding-left: 1.4em; }
+.ouvrir li { margin-top: .5em; padding-left: .3em; }
+.ouvrir li::marker { font-weight: 700; color: var(--alerte); }
+.ouvrir div { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 26px; }
+
+/* 15. Mouvement réduit : tout répond encore, mais plus rien ne se déplace -------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-property: background-color, color, opacity, box-shadow !important; }
+  :is(.marque, .musique, .touche, .rond, .planche button, .coeurs button, .bande:not(#dl)):is(:hover, :active, .appui) { scale: none; translate: none; rotate: none; }
+  :is(.marque, .musique, .touche, .rond, .planche button, .coeurs button, .bande):is(:active, .appui) { opacity: .72; }
+}

@@ -1,0 +1,57 @@
+config_version=5
+[application]
+config/name="Le Voyage de Pli"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Godot/app_userdata/L'Archipel Endormi"
+config/version="1.0.1"
+config/icon="res://icone.png"
+run/main_scene="res://scenes/aventure.tscn"
+config/features=PackedStringArray("4.8", "Forward Plus")
+boot_splash/bg_color=Color(0.56, 0.82, 0.95, 1)
+boot_splash/show_image=false
+[autoload]
+Jeu="*res://scripts/jeu.gd"
+[display]
+window/size/viewport_width=1600
+window/size/viewport_height=900
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/dpi/allow_hidpi=true
+[physics]
+3d/physics_engine="Jolt Physics"
+[rendering]
+environment/ssao/quality=1
+environment/ssao/half_size=true
+lights_and_shadows/directional_shadow/size=4096
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
+anti_aliasing/quality/msaa_3d=1
+textures/vram_compression/import_etc2_astc=true
+textures/vram_compression/import_s3tc_bptc=true
+[shader_globals]
+rafale={
+"type": "float",
+"value": 0.0
+}
+pluie={
+"type": "float",
+"value": 0.0
+}
+mouille={
+"type": "float",
+"value": 0.0
+}dore={
+"type": "float",
+"value": 0.0
+}
+nuit={
+"type": "float",
+"value": 0.0
+}
+joueur={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}
+vent={
+"type": "vec3",
+"value": Vector3(1, 0, 0.35)
+}

@@ -1,0 +1,863 @@
+// Une scène par bloc « # clé ». Réplique : « Nom [jeu] : texte ». Récit : « * : texte ».
+// Jeu : humeur (joie fier effort mal triste peur murmure dort), geste, plan (gros large deux epaule contre bas), vers:Lieu, coupe
+// Texte : *important*  ~tremblé~  _chuchoté_  {rire} {soupir} {hum} {baille} {oh} {hop} {grr} {ronfle}
+// Réponse au choix : « ? texte », puis les répliques décalées qui la suivent
+
+# Cachet.10
+Cachet [salue joie large] : {oh} *Pli* ! Pile à l'heure.
+Cachet [reflechit] : Enfin… à l'heure du facteur.
+Pli [salue fier] : Facteur Pli, au rapport !
+Cachet [soupir gros] : {soupir} Un coup de vent a emporté trois lettres. Un *vrai* coup de vent, hein.
+Cachet [regarde_ailleurs murmure] : Pas du tout moi qui ai ouvert la fenêtre…
+? [curieux] La fenêtre était grande ouverte.
+	Cachet [sursaut coupe] : Quelle fenêtre ? {rire} Il n'y a pas de fenêtre !
+? [oui joie] Le vent, bien sûr…
+	Cachet [oui joie] : Voilà. Un vent *très* mal élevé.
+Cachet [montre vers:Lettre0] : La première a filé par là, dans la clairière. Chez les *Grognons*.
+Pli [curieux] : Les… quoi ?
+Cachet [penche murmure gros] : Des mauvais rêves. Ça grogne, ça boude…
+Cachet [ouvre joie bas] : …et *pouf* ! Ça éclate en plumes.
+Cachet [montre vers:Lettre1] : La deuxième est au cerisier du promontoire. La troisième, dans les buttes du sud-ouest.
+Cachet [tape joie] : Un bon coup de cape, et on n'en parle plus. *File* !
+
+# Cachet.11
+Cachet [non] : Il en manque encore !
+Cachet [montre_haut] : Suis les rayons de lumière. Une lettre perdue, ça brille d'*impatience*.
+
+# Cachet.epreuve
+Pli [montre_objet fier] : Et… *trois* !
+Cachet [ouvre joie gros] : {oh} Même pas froissées !
+Cachet [reflechit] : Reste une petite formalité. L'*épreuve du facteur*.
+Pli [curieux coupe] : La quoi ?
+Cachet [montre vers:Mairie joie] : Le tour du village, au pas de *course* ! La mairie, les moutons, et retour ici.
+Cachet [tape effort] : Dix cerceaux. Et je *chronomètre*.
+
+# Cachet.13
+Cachet [montre vers:Mairie] : Eh bien ? Les cerceaux, dans l'ordre !
+Cachet [penche joie] : Et *plonge* dans les virages. C'est comme ça que je faisais, à ton âge. Allez, en *piste* !
+
+# Cachet.12
+Cachet [sursaut joie gros] : {oh} Déjà ? J'ai à peine eu le temps de faire *tamponner* mon chronomètre !
+Cachet [tape fier] : Te voilà facteur *pour de bon*, mon petit.
+Pli [joie joie_saute] : {rire} Pour de bon !
+Cachet [reflechit coupe] : Attends, attends. Il y en a une *quatrième*, collée derrière.
+Cachet [penche gros] : Pas de timbre. Et ce cachet… {hum} c'est celui d'*Aurore*.
+Pli [curieux] : La gardienne du Phare ? Celle qui a disparu ?
+Cachet [oui murmure] : Celle-là même. « Pour Zéphyrine. Le jour où le vent tombera. »
+
+# Cachet.12b
+Cachet [peur gros] : ~C'était…~ le vent. {hum} Sûrement le vent.
+Pli [non] : Le vent, il fait pas trembler les *bancs*.
+Cachet [montre vers:Moulin coupe] : Au moulin ! Par l'ouest ! *Vite*, vite !
+
+# Cachet.colis
+Cachet [salue] : Tu vas vers les petites îles ? J'ai un colis pour *Puce*.
+Cachet [compte] : C'est marqué « fragile ». « Haut ». « Bas ». Et… « *surprise* ».
+Pli [reflechit] : Je le tiens dans quel sens ?
+Cachet [ouvre joie gros] : Dans tous ! L'un après l'autre. C'est plus *prudent*. {rire}
+
+# Cachet.libre2
+Cachet [montre vers:Moulin] : Zéphyrine habite tout en haut du moulin.
+Cachet [penche murmure] : Elle est plus aimable qu'elle n'en a l'air. _De peu._
+# Cachet.libre3
+Cachet [montre vers:Lagon] : La plage ? Tout droit, vers l'est.
+Cachet [rit] : Toufik y pêche. {rire} Enfin… il y *dort*, avec une canne.
+# Cachet.libre4
+Cachet [montre vers:Terrier] : Lichen a son terrier dans la forêt.
+Cachet [tape effort] : Frappe *fort*. Il est un peu sourd.
+Cachet [penche murmure] : Surtout quand ça l'arrange.
+# Cachet.libre5
+Cachet [triste montre vers:Phare] : Une lettre pour Aurore… {soupir} Si longtemps qu'on n'a rien livré là-haut.
+Pli [fier] : Le courrier passe toujours.
+Cachet [oui joie gros] : *Toujours*. Sois prudent, mon petit.
+# Cachet.libre6
+Cachet [ouvre joie large] : Tu sens ? On *avance* !
+Cachet [rit] : Vingt ans de service. C'est la première fois que la poste va *jusqu'aux clients*. {rire}
+
+# Zephyrine.20
+Zephyrine [croise effort] : Si c'est une facture, je ne suis *pas là*.
+Pli [montre_objet] : C'est une lettre d'Aurore.
+Zephyrine [sursaut coupe gros] : {oh} Aurore ? *Donne* !
+Zephyrine [lit] : « Chère Zéphyrine. Si tu lis ceci, c'est que l'air ne bouge plus. »
+Zephyrine [lit murmure] : « Ne t'inquiète pas. ~Il~ retient son souffle. »
+Zephyrine [reflechit gros] : « Il » ? Qui ça, *il* ?
+Pli [hausse] : Le vent ?
+Zephyrine [tape effort bas] : Le vent, je m'en charge ! Mais mon moulin a perdu ses *trois ailes* !
+Zephyrine [montre vers:Aile0 effort] : Ces sales Grognons les ont traînées dans les bois. {grr}
+? [fier joie_saute] Je vais les retrouver !
+	Zephyrine [joie] : Ah ! Enfin un facteur qui *livre* dans les deux sens.
+? [reflechit] Et je gagne quoi ?
+	Zephyrine [rit coupe] : {rire} Il négocie, le petit ! J'aime bien.
+Zephyrine [penche joie gros] : Rapporte-les-moi, et je t'apprendrai ce que ta cape sait *vraiment* faire.
+
+# Zephyrine.21
+Zephyrine [compte] : Trois ailes ! Une au nord, dans la forêt. Une tout à l'ouest. Une au sud.
+Zephyrine [ouvre] : Grandes, bleues et blanches. Difficiles à confondre avec un *champignon*.
+
+# Zephyrine.22
+Pli [montre_objet fier] : Livraison ! *Trois* ailes, une adresse.
+Zephyrine [joie joie_saute gros] : Mes ailes ! Mes belles, mes grandes…
+Zephyrine [effort recule coupe] : Recule-toi. Un… deux… et *HOP* ! {hop}
+
+# Zephyrine.22b
+Zephyrine [ecoute murmure gros] : Tu as senti ? Il *monte*, ce vent.
+Zephyrine [montre_bas] : Il ne vient pas du ciel. Il vient… _d'en dessous_.
+Pli [joie joie_saute coupe] : J'ai *volé* ! Je volais ! T'as vu ?
+Zephyrine [rit joie] : {rire} Ta cape est taillée dans la toile du Phare, facteur !
+Zephyrine [montre_haut] : Tu sautes. Tu gardes *Espace*. Et elle te porte.
+Zephyrine [montre vers:Cerceau] : J'ai accroché quatre cerceaux jusqu'à la forêt. Le linge attendra.
+
+# Zephyrine.23
+Zephyrine [montre vers:Cerceau] : Prends ton élan, saute de la butte et garde *Espace* !
+Zephyrine [montre_haut] : Trop bas ? Passe dans le grand souffle. Il te remontera.
+
+# Zephyrine.24
+Zephyrine [rit joie] : {rire} Tu as fait peur à tout mon *linge*, là-haut !
+Pli [joie_saute joie] : Encore ! Je peux recommencer ?
+Zephyrine [penche fier gros] : Mieux que ça. La *descente du moulin*. D'ici jusqu'à la place du village, sans toucher terre.
+Zephyrine [compte] : Sept cerceaux. Ma grand-mère la faisait en douze secondes… avec un sac de *farine*.
+Pli [effort] : Et moi, avec une sacoche !
+Zephyrine [montre vers:Mairie effort coupe] : Alors *saute*, facteur !
+
+# Zephyrine.25
+Zephyrine [montre_haut joie] : Garde *Espace*, et vise le milieu des cerceaux. On remonte !
+
+# Zephyrine.galette
+Zephyrine [salue joie] : Tu tombes bien ! Notre maire a commandé une *galette*.
+Zephyrine [penche gros] : Il la veut chaude. Brûlante, même.
+Zephyrine [compte effort coupe] : Quarante secondes avant qu'elle tiédisse. Vole, bondis, *roule* !
+Pli [curieux] : Je peux la goûter ?
+Zephyrine [montre vers:Mairie effort coupe] : *FILE* !
+
+# Zephyrine.froide
+Zephyrine [croise] : Froide ? {soupir}
+Zephyrine [joie montre vers:Mairie] : Allez, une autre sort du four. Quarante secondes, facteur !
+
+# Zephyrine.libre
+Zephyrine [soupir joie] : Ça tourne, ça moud, ça ronronne… {soupir}
+Zephyrine [ouvre joie] : Un vrai *bonheur*. Merci, petit facteur.
+# Zephyrine.libre6
+Zephyrine [ouvre joie large] : Le vent de face ! Le soleil dans le dos !
+Zephyrine [fier] : Mon moulin est devenu une *hélice*. J'ai toujours su qu'il irait loin.
+
+# Toufik.30
+Toufik [chut murmure gros] : Chut… Écoute la plage.
+Pli [ecoute murmure] : _C'est la mer ?_
+Toufik [rit] : {rire} Quelle mer ? On est au-dessus des *nuages*, petit.
+Toufik [montre vers:Lagon] : C'est le lagon. Il monte… il descend…
+Toufik [dort gros] : Six secondes. Toujours pareil. Il monte… il desc… {ronfle}
+Pli [penche] : Toufik ?
+Toufik [sursaut coupe] : *HEIN* ! J'ai compté ! C'est mon métier, de ne rien faire.
+Pli [montre_objet] : J'ai du courrier pour Puce et Oscar. Sur les petites îles.
+Toufik [reflechit] : {hum} Trop loin pour sauter. Tiens. Mon vieux *crochet*. Couds-le à ta cape.
+Toufik [montre_haut joie] : Tu vises un anneau doré, clic droit (un clic à deux doigts sur le pavé tactile)… et *hop* !
+Pli [peur] : Et si je rate ?
+Toufik [hausse] : …Ne rate pas. {rire}
+
+# Toufik.coquillages
+Toufik [regarde_ailleurs] : Dis, facteur… Je fais un collier pour… pour *personne*.
+Pli [curieux] : Pour personne ?
+Toufik [penche murmure gros] : _Pour Zéphyrine._
+? [joie penche] Oooh…
+	Toufik [mal cache coupe] : Pas de « oooh » !
+? [non] Je n'ai rien entendu.
+	Toufik [oui joie] : Ça, c'est un bon facteur.
+Toufik [compte] : Il me manque *cinq* coquillages. Et si tu lui en parles… je te repêche.
+
+# Toufik.coq0
+Toufik [montre vers:Lagon] : Aucun pour l'instant. Regarde autour du lagon, sous les palmiers.
+# Toufik.coq1
+Toufik [compte] : Un sur cinq. {hum} Ça fait un collier pour un doigt.
+# Toufik.coq2
+Toufik [compte] : Deux sur cinq. Des boucles d'oreilles, à la rigueur.
+# Toufik.coq3
+Toufik [compte joie] : Trois sur cinq ! Continue, tout autour du lagon.
+# Toufik.coq4
+Toufik [compte joie] : Quatre ! Encore *un*. Je ne dors plus. Enfin… presque.
+
+# Toufik.coqfin
+Pli [montre_objet joie] : Les *cinq* !
+Toufik [joie gros] : {oh} Et nacrés, en plus ! Elle va…
+Toufik [regarde_ailleurs coupe] : Enfin, *personne* va adorer.
+
+# Toufik.libre
+Toufik [ecoute] : Le lagon respire de plus en plus fort, tu ne trouves pas ?
+Toufik [dort] : Moi, ça me berce… ça me b… {ronfle}
+# Toufik.libre6
+Toufik [salue joie] : Je pêche en *avançant*, maintenant !
+Toufik [hausse] : Toujours rien au bout. Mais ce n'est jamais *le même rien*.
+
+# Puce.31
+Puce [joie joie_saute large] : Un facteur ! Un *vrai* ! Tu es venu en *volant* ?
+Pli [fier] : Eh bien, en fait je…
+Puce [joie_saute coupe] : Refais-le ! Non ! *D'abord* ma lettre !
+Puce [lit gros] : « Petite Puce. Toi qui veux voir le monde, sache qu'il te *regarde* aussi. »
+Puce [curieux] : Ça veut dire quoi ?
+Pli [reflechit] : Je crois qu'elle écrit la même lettre à tout le monde. En morceaux.
+Puce [penche murmure gros] : La nuit, je colle mon oreille par terre. Ça fait ~boum~… ~boum~…
+Puce [hausse] : Oscar dit que c'est la *géologie*.
+Puce [montre vers:Oscar joie coupe] : Va le voir ! Son île est là-bas ! Prends mes anneaux, c'est mes *balançoires* !
+
+# Puce.colis
+Puce [joie_saute joie] : Pour moi ? {oh} Oh ! *OH* !
+Puce [compte joie gros] : Une boussole ! Une corde ! Et un… un bocal de *confiture* !
+Puce [fier ouvre bas] : Le kit complet de l'*exploratrice* !
+Puce [penche murmure] : Quand j'aurai vu toutes les îles, j'irai voir ce qu'il y a _en dessous_.
+
+# Puce.libre
+Puce [curieux gros] : Tu crois qu'il y a des îles qui *marchent*, quelque part ?
+Pli [hausse] : Une île, ça marche pas… {hum} Si ?
+# Puce.libre6
+Puce [joie joie_saute large] : ON BOUGE ! Pli ! On *BOUGE* !
+Puce [ouvre joie coupe] : C'est le plus beau jour de ma *vie* ! Et j'en ai déjà eu plein ! {rire}
+
+# Oscar.32
+Oscar [regarde_ailleurs] : {hum} Qui va là ? Un arbre ?
+Oscar [salue] : Bonjour, *arbre*.
+Pli [non] : C'est le facteur, monsieur Oscar.
+Oscar [sursaut coupe] : {oh} Un arbre *facteur* ! Lisez, lisez ! J'ai égaré mes lunettes.
+Pli [lit] : « Cher Oscar. Vos calculs étaient justes. J'aurais dû vous croire. »
+Oscar [ouvre gros] : *Justes* ?
+Oscar [compte] : Alors l'archipel a bien un pouls. Un souffle. Quatre pattes, sans doute…
+Pli [peur recule] : Des pattes ? Les îles ont des *pattes* ?
+Oscar [penche murmure gros] : Nous n'habitons pas sur des îles, jeune homme.
+Oscar [ouvre bas seisme] : Nous habitons sur des ~*dormeurs*~.
+Oscar [montre vers:Terrier] : Allez trouver Lichen, au terrier. Il connaît une *porte* dans la colline.
+Oscar [oui] : Il fera semblant que non.
+Pli [reflechit] : La grande île… c'est loin, d'ici.
+Oscar [compte joie] : Pas par les airs ! Neuf cerceaux, d'île en île. J'ai calculé la trajectoire *au millimètre*.
+Oscar [regarde_ailleurs murmure] : _Enfin. Sans mes lunettes._
+Oscar [montre vers:Cabane effort] : Le vent tourne. Partez *maintenant* !
+# Oscar.33
+Oscar [salue] : Encore vous, l'arbre ? Le vent tourne, *vite* ! Gardez Espace, et suivez les cerceaux.
+
+# Oscar.lunettes
+Oscar [regarde_ailleurs] : Pardon, arbre. Auriez-vous vu mes *lunettes* ?
+Oscar [montre vers:Lunettes] : Je les ai perdues dans une grotte de la grande île. Au nord-ouest de la colline.
+Oscar [joie] : Un endroit charmant. L'air y est tiède… Il en sort par ~bouffées~.
+# Oscar.lunettes1
+Oscar [montre vers:Lunettes] : La grotte *tiède*, au nord-ouest de la colline. Suivez les bouffées d'air, mon cher arbre.
+# Oscar.lunettesfin
+Pli [montre_objet] : Vos lunettes, monsieur Oscar.
+Oscar [joie gros] : {oh} Mes lunettes ! Voyons, voyons…
+Oscar [sursaut recule gros] : Oh. Vous êtes un *renard*.
+Oscar [oui] : Voilà qui explique beaucoup de choses. {rire}
+
+# Oscar.libre
+Oscar [reflechit] : Un dormeur de cette taille doit faire des rêves *gigantesques*.
+Oscar [peur murmure] : Et, hélas… des ~cauchemars~ à l'avenant.
+# Oscar.libre6
+Oscar [compte fier] : Vitesse : neuf mètres par seconde. Cap : plein est.
+Oscar [joie ouvre] : Humeur du véhicule : *excellente* !
+
+# Lichen.40
+Lichen [croise effort] : Une porte ? *Quelle* porte ?
+Lichen [regarde_ailleurs] : Il n'y a pas de porte. Pas dans la colline aux colonnes. Pas *juste au nord*.
+Pli [hausse] : Oscar a dit que vous feriez semblant.
+Lichen [soupir gros] : {grr} Le hibou parle trop.
+Lichen [penche murmure] : Bon. Cette porte, c'est l'entrée de ses *rêves*. À lui. À l'île.
+Lichen [montre vers:Phare] : Depuis que le Phare est éteint, il fait des cauchemars. Tes Grognons, c'est des *miettes*.
+Pli [peur] : Et… le reste du gâteau ?
+Lichen [bas gros] : Au fond. ~Tout~ au fond.
+Lichen [penche] : Chasse-le, et rapporte la *Braise*. La lumière du Phare. Aurore me l'a confiée.
+Lichen [regarde_ailleurs] : Je l'ai cachée là-dessous.
+Pli [sursaut coupe] : Chez le *cauchemar* ?!
+Lichen [hausse] : J'ai eu de meilleures idées.
+Lichen [tape effort] : Bouge pas. *J'ouvre*.
+
+# Lichen.41
+Lichen [montre vers:Porte] : La colline, au nord. La porte est ouverte.
+Lichen [oui] : Prends des forces avant. Il n'est pas *commode*.
+
+# Lichen.44
+Lichen [montre_haut effort] : La lettre ! Elle file vers le *village* !
+Lichen [tape] : Remonte sur la colline et *saute*. Moi, je ne cours plus depuis longtemps.
+
+# Lichen.berceuse
+Lichen [croise] : Toi qui cours partout… {hum}
+Lichen [regarde_ailleurs triste] : Jadis, le Phare chantait. La berceuse… c'était *la mienne*.
+Lichen [montre vers:Melodie] : Le vent a emporté la partition, là-bas, à la pointe nord-ouest.
+Lichen [effort coupe] : C'est pas pour moi !
+Lichen [penche murmure gros] : …Enfin si. _Je dors mal, sans elle._
+# Lichen.berceuse1
+Lichen [montre vers:Melodie] : La pointe nord-ouest. Tout au bout.
+Lichen [non] : Et ne la lis pas à voix haute. Tu t'endormirais *debout*.
+# Lichen.berceusefin
+Pli [montre_objet] : La partition ! À peine mâchouillée.
+Lichen [lit gros] : Do… mi… sol… Oui. C'est *elle*.
+* : Le vieux blaireau fredonne. Sous vos pieds, très bas, quelqu'un fredonne aussi.
+Pli [ecoute murmure] : _Il… il chante avec vous ?_
+Lichen [joie oui gros] : Tu vois ? {soupir} Il s'en *souvient*.
+
+# Lichen.libre
+Lichen [croise] : {grr} On m'avait promis une retraite *au calme*.
+# Lichen.libre6
+Lichen [salue joie] : Je lui ai dit bonjour, ce matin.
+Lichen [ouvre] : Il m'a *répondu*.
+Lichen [soupir] : {soupir} J'ai mis une heure à ramasser mes casseroles.
+
+# Bernique.galettefin
+Bernique [joie ouvre gros] : Ma galette ! *Fumante* !
+Bernique [fier] : Vous êtes l'honneur de la fonction *publique* ! {rire}
+# Bernique.chapeau
+Bernique [cache gros] : *Halte* ! Ne me regardez pas !
+Pli [penche] : Monsieur le maire ? Vous êtes là-dedans ?
+Bernique [cache murmure] : _Il n'y a personne._ Un maire sans chapeau n'est qu'un *crustacé*.
+Bernique [effort montre vers:Nid] : Un oiseau me l'a *volé* ! Il en a fait un nid ! Au nord-ouest, passé la forêt !
+Bernique [fier] : Rapportez-le, et je vous *décore*.
+# Bernique.chapeau1
+Bernique [cache] : Le nid ! Au nord-ouest, dans une clairière !
+Bernique [oui] : Si l'oiseau est là, négociez. Mais *fermement*.
+# Bernique.chapeaufin
+Pli [montre_objet] : Un chapeau de maire, un !
+Bernique [joie joie_saute gros] : Mon *chapeau* !
+Bernique [reflechit] : {hum} Il sent un peu l'œuf.
+Bernique [fier ouvre bas] : Qu'importe ! L'autorité est *restaurée* !
+# Bernique.libre
+Bernique [ouvre fier] : Chers *concitoyens* ! …Ah. C'est vous.
+Bernique [reflechit] : Je répète mon discours. Sur la parfaite *immobilité* de notre commune.
+# Bernique.libre6
+Bernique [peur ouvre] : La commune se *déplace* ! Je vais devoir refaire tous les panneaux. ~Tous~.
+Bernique [joie joie_saute coupe] : Quel *progrès* !
+
+# Aurore.50
+Aurore [salue gros] : Tu as grimpé tout ça… pour une *lettre*.
+Pli [soupir] : Elle est… {soupir} un peu haute… votre boîte.
+Aurore [rit joie epaule] : {rire} Alors le courrier passe encore. Tant mieux.
+Pli [montre_objet] : Il y en a une pour vous. Elle vient de *tout le monde*.
+Aurore [lit gros] : « Le vent souffle d'en bas, la plage respire et le sol a un cœur. »
+Aurore [triste gros] : « On n'a pas *peur*. Reviens. »
+Aurore [regarde_ailleurs montre vers:Lampe] : {soupir} Des siècles durant, le Phare a chanté pour qu'ils dorment.
+Aurore [penche murmure gros] : Un soir, j'ai entendu l'île murmurer : « _Encore cinq minutes ?_ »
+Pli [curieux contre] : Elle voulait… se *réveiller* ?
+Aurore [oui] : Alors j'ai éteint. Mais on ne se réveille pas d'un coup. D'abord viennent les ~cauchemars~.
+Aurore [triste] : Je n'ai pas osé vous le dire.
+? [oui] On vous pardonne.
+	Aurore [joie gros] : …Merci, facteur. {soupir}
+? [hausse joie] Fallait envoyer une lettre !
+	Aurore [rit joie coupe] : {rire} J'en ai envoyé *quatre* !
+Pli [montre_objet fier bas] : J'ai la *Braise*.
+Aurore [joie ouvre gros] : Alors rallumons. Pas pour les endormir, cette fois.
+Aurore [montre vers:Horizon joie gros] : Pour leur montrer la *route*.
+
+# Aurore.libre6
+Aurore [montre vers:Horizon joie] : Regarde l'horizon. Il vient *vers nous*.
+Aurore [oui] : Merci, facteur.
+
+# cine.arrivee
+Cachet : Dans l'archipel des Somnelles, un *Phare* chantait chaque nuit pour endormir les îles.
+Cachet [murmure] : Oui, les *îles*. Ici, elles dorment. On croit que c'est une façon de parler.
+Cachet [peur] : Et puis une nuit… il s'est ~éteint~. Et les mauvais rêves sont sortis se promener.
+Cachet [joie] : Heureusement, le courrier, lui, passe *toujours* !
+Pli [effort] : Reviens *iciii* !
+Pli [joie] : {rire} Je t'ai eue !
+# cine.secousse
+Cachet [peur] : ~Hou là, hou là~… *Tiens-toi* !
+Pli [peur] : ~Qu'est-ce que c'est ?!~
+# cine.moulin
+Zephyrine [effort] : Et de une ! Et de *deux* ! Et de…
+Zephyrine [joie] : *TROIS* !
+Pli [peur] : ~Ouaaaah~ !
+Pli [joie] : {rire} Je *vole* !
+# cine.porte
+Lichen [effort] : *Debout*, là-dedans !
+Pli [murmure] : _Il y a quelqu'un ?_
+Pli [peur] : ~Il y a quelqu'un.~
+# cine.boss
+Pli [curieux] : Ohé ? Je viens pour la Braise…
+Pli [peur] : ~Oh non. Oh non non non~…
+Pli [effort] : Bon. *Livraison express*.
+# cine.reveil
+Pli [joie] : Et *voilà*.
+Aurore [murmure] : _Bonjour, mon grand._
+Puce [joie] : Ça *BOUGE* !
+Bernique [peur] : ~Ma commune~ !
+Pli [joie] : {rire} En *route* !
+Cachet [joie] : On ne sait pas encore où elle va. Mais une chose est sûre…
+Cachet [fier] : Il y aura du courrier à *livrer*.
+
+// ───────────── Chapitre 2 : l'île qui ne dort pas ─────────────
+
+# Cachet.60
+Cachet [salue joie large] : {oh} Te voilà ! Regarde ce qui vient de tomber sur mon *comptoir*.
+Cachet [montre_objet penche gros] : Une feuille. Rousse. Avec une *adresse* dessus.
+Pli [curieux] : Un érable ? On n'a pas d'érable, ici.
+Cachet [non murmure] : _Non. On n'en a pas._
+Cachet [lit] : « Pour mon frère. En dessous. »
+? [reflechit] En dessous de quoi ?
+	Cachet [montre_bas gros] : De *nous*, mon petit. De nous.
+? [sursaut] L'île a une famille ?!
+	Cachet [rit] : {rire} Tout le monde a une famille. Même les *cailloux*.
+Cachet [montre vers:Belvedere] : Son œil est à l'ouest, au bout du belvédère. Porte-lui ça.
+Cachet [penche murmure] : Et parle *fort*. Il a de toutes petites oreilles.
+# Cachet.61
+Cachet [montre vers:Belvedere] : Tout à l'ouest ! Tu longes la forêt, et tu t'arrêtes avant de *tomber*.
+# Cachet.libre7
+Cachet [ouvre joie] : Une deuxième île ! {oh} Tu imagines le nombre de *boîtes aux lettres* ?
+Cachet [montre vers:Pont7] : Le pont est au sud. Ne chatouille pas, en passant.
+# Cachet.libre12
+Cachet [soupir joie] : Deux îles, une tournée. {soupir} Je vais demander une *augmentation*.
+Cachet [montre] : Va donc voir au kiosque. Il y a toujours quelque chose à livrer, maintenant.
+
+# Bernique.libre7
+Bernique [effort ouvre] : Un pont en *pattes* ! Sans permis ! Sans *rambarde* !
+Bernique [penche murmure gros] : _C'est très émouvant. Ne le dites à personne._
+# Puce.libre7
+Puce [joie_saute joie] : T'as vu ? T'as *VU* ? Elle est toute orange !
+Puce [ouvre] : Moi, je dis que c'est une île qui a mangé trop de *carottes*. {rire}
+# Toufik.libre7
+Toufik [dort] : Une île qui ne dort jamais… {baille} La pauvre.
+Toufik [sursaut coupe] : Moi, je dors *pour elle*. C'est gratuit.
+# Zephyrine.libre7
+Zephyrine [ecoute] : Tu entends ce vent, au sud ? Il ne tourne pas rond. Il est *fatigué*.
+Zephyrine [oui] : Un vent fatigué, ça fait des bêtises. Ouvre l'œil.
+# Lichen.libre7
+Lichen [croise] : {grr} Deux fois plus d'île. Deux fois plus de *bruit*.
+Lichen [regarde_ailleurs] : …Il a l'air content, de tenir sa main.
+# Oscar.libre7
+Oscar [oui] : Une deuxième île. C'était dans mes *calculs*. {hum} Pas celui-là. Un autre.
+# Aurore.libre7
+Aurore [montre vers:Orgues] : Moi, j'ai un phare. Elle, elle a des *orgues*. Un jour, elles se sont tues.
+Aurore [triste] : Depuis, elle garde les yeux ouverts.
+
+# Girolle.70
+Girolle [sursaut coupe gros] : *HALTE* ! Qui va là ? Je ne dors pas ! Je n'ai *pas* dormi !
+Pli [salue] : Facteur Pli. J'arrive d'en face. Par… la patte.
+Girolle [baille soupir] : {baille} Pardon, petit. Girolle, maire de Nuit-Blanche. Ça fait *cent nuits* qu'on veille.
+Pli [curieux] : Cent nuits ?!
+Girolle [montre_bas triste gros] : C'est elle. *Flanelle*. Elle n'arrive plus à s'endormir.
+Girolle [ouvre effort] : Alors elle souffle, elle soupire, elle se retourne… et nous, on *vole* !
+Girolle [montre vers:Orgues] : Avant, les Grandes Orgues la berçaient. Et puis plus rien. Et le vent a fermé le col.
+? [fier] Je vais aller voir !
+	Girolle [rit coupe] : {rire} Avec ce vent dans la figure ? Tu reviendrais par le *toit*.
+? [reflechit] Et si on soufflait plus fort que lui ?
+	Girolle [joie joie_saute] : {oh} *Ça*, c'est une idée de facteur !
+Girolle [penche gros] : Ta cape. C'est de la toile de phare, non ? Elle a avalé du vent toute sa vie.
+Girolle [effort ouvre bas] : Eh bien, qu'elle le *rende* ! Appuie sur F, gonfle… et souffle !
+Girolle [montre vers:Moulinet0] : Réveille nos trois moulinets. S'ils tournent, ils *mangeront* la tempête.
+# Girolle.71
+Girolle [montre vers:Moulinet0] : Trois moulinets ! Un en bas du village, un sur la butte à l'ouest, un chez les moutons.
+Girolle [ouvre] : Mets-toi devant, appuie sur *F*… et souffle tout !
+# Girolle.72
+Girolle [joie joie_saute gros] : {oh} Ils tournent ! Ils *tournent* ! Le col est ouvert !
+Pli [fier] : Et maintenant ?
+Girolle [baille] : {baille} Maintenant, il faut prévenir toute l'île. Et moi, je ne tiens plus *debout*.
+Girolle [montre vers:Moulinet1 effort] : Les crêtes rousses ! Huit cerceaux, de la butte jusqu'à la bergerie. Tricotin te verra arriver de *loin*.
+Pli [joie_saute joie coupe] : Le courrier *express* !
+# Girolle.73
+Girolle [montre vers:Moulinet1] : Depuis la butte, petit. Tu gardes Espace, et tu suis les cerceaux. {baille} Allez, *hop* !
+# Girolle.libre
+Girolle [joie] : Tu entends ? {soupir} Presque plus de vent. J'ai failli fermer un œil. *Un*.
+Girolle [montre vers:Orgues] : Continue, petit. On compte sur toi. On compte aussi les moutons, mais ça ne marche pas.
+# Girolle.libre12
+Girolle [baille joie] : {baille} J'ai dormi *neuf heures*. {soupir} J'avais oublié que j'avais des rêves.
+Girolle [rit] : Dans le dernier, j'étais une *baignoire*. C'était très bien.
+
+# Tricotin.80
+Tricotin [compte] : Une maille à l'endroit… une maille à l'envers… une maille *volée* !
+Pli [curieux] : Volée ?
+Tricotin [effort croise gros] : Mes pelotes ! Trois ! Des petits masqués, avec des *sacs* !
+Tricotin [soupir triste] : Je tricotais une écharpe pour Flanelle. Elle a le cou dans les courants d'air, la pauvre bête.
+? [joie] Une écharpe pour une île ?
+	Tricotin [fier] : Quarante mètres. Et je n'ai pas *compté* les franges.
+? [non] C'est pour ça qu'elle ne dort pas ?
+	Tricotin [hausse] : Essaie donc de dormir avec un torticolis de *trois cents ans*.
+Tricotin [montre vers:Pelote0] : Attention, là-bas, ça crache des *marrons*. Des Crache-marrons. Ils portent bien leur nom.
+Tricotin [penche gros] : Donne ta cape. Un point de croix, un double nœud… là. Bien *matelassée*.
+Tricotin [effort bas] : Clic droit (un clic à deux doigts sur le pavé tactile), et tu te caches derrière. Juste au *bon moment*… et le marron retourne chez sa mère !
+# Tricotin.81
+Tricotin [montre vers:Pelote0] : Mes trois pelotes, facteur ! Une à l'est, une au sud… et la dernière *court*.
+Tricotin [tape] : Clic droit (un clic à deux doigts sur le pavé tactile) quand ça arrive. Pas avant, pas après. *Pendant*.
+# Tricotin.82
+Pli [montre_objet fier] : Trois pelotes ! À peine *mordillées*.
+Tricotin [joie joie_saute gros] : Ma laine ! {oh} Ma belle laine !
+Tricotin [effort coupe] : Pousse-toi, il me reste *onze mètres*. Clic, clic, clic, clic…
+* : Le bélier tricote si vite que ses aiguilles font des étincelles.
+Tricotin [fier ouvre bas] : *Fini* ! Tiens-la par ce bout. Et surtout, ne la lâche pas.
+# Tricotin.libre
+Tricotin [compte] : Une maille à l'endroit… {baille} une maille à l'envers…
+Tricotin [joie] : Elle lui va bien, hein ? Le violet, ça *réchauffe*.
+# Tricotin.libre0
+Tricotin [croise] : Pas maintenant, je compte. Quatre mille douze… quatre mille… {grr} *Perdu*.
+# Tricotin.libre12
+Tricotin [penche murmure] : _Chut. Elle dort._ {soupir} J'attaque les *chaussettes*.
+
+# Ficelle.90
+Ficelle [joie_saute joie] : Attention devant ! Attention derrière ! Attention *partout* ! {rire}
+Ficelle [penche gros] : T'es le facteur ? T'es rapide ? T'es rapide *comment* ?
+Pli [fier] : Très.
+Ficelle [rit coupe] : {rire} Moi, je suis *plus* que très.
+Pli [reflechit] : Je dois aller aux Grandes Orgues.
+Ficelle [montre vers:Orgues] : C'est fermé ! La clé, c'est moi qui l'ai. Je la garde pour quelqu'un qui sait *tomber*.
+? [curieux] Tomber ? Tout le monde sait tomber.
+	Ficelle [non joie] : Tout le monde sait *s'écraser*. C'est pas pareil !
+? [peur] C'est haut comment ?
+	Ficelle [montre_haut joie] : Assez pour avoir le temps d'y *penser*. {rire}
+Ficelle [effort ouvre bas] : Tu sautes à côté d'un tambour. En l'air, tu tapes F. Et *BOUM* ! Il te renvoie en l'air !
+Ficelle [montre vers:Tambour0] : Tu vois mes trois tambours ? Fais-les sonner. D'en *haut*.
+# Ficelle.91
+Ficelle [montre vers:Tambour0] : Tu sautes, tu tapes F… et *BOUM* ! Là-haut, tu vises le suivant, et tu *retapes* F !
+Ficelle [joie_saute] : Trois tambours ! Je veux les entendre d'ici !
+# Ficelle.92
+Ficelle [joie joie_saute gros] : *Boum, boum, boum* ! T'es doué pour tomber, toi !
+Ficelle [effort penche] : Bon. Maintenant, la *vraie* question.
+Ficelle [montre vers:Piliers0 effort] : Seize cerceaux. Quarante-cinq *secondes*. Des souffles, des plongeons, un tambour. Si tu rates, tu recommences. Si tu réussis… *la clé* !
+# Ficelle.93
+Ficelle [joie_saute joie] : On y retourne ? Allez ! *Allez* ! Seize cerceaux !
+# Ficelle.94
+Ficelle [joie joie_saute gros] : T'as *VU* ça ? T'as volé comme une… comme une *lettre recommandée* !
+Pli [soupir joie] : {soupir} Et la clé ?
+Ficelle [montre_objet fier] : Promis, c'est promis. La clé des Orgues. Elle fait *do dièse* quand on la tourne.
+# Ficelle.libre
+Ficelle [joie] : Je m'entraîne à tomber *vers le haut*. {rire} J'y suis presque.
+# Ficelle.libre0
+Ficelle [montre vers:Piliers0] : Reviens quand Tricotin aura fini son écharpe ! D'ici là, je *plane*. Occupée.
+# Ficelle.libre12
+Ficelle [murmure penche] : _Chut ! Elle dort._ On fait la course… mais *doucement*.
+
+# Seraphin.100
+Seraphin [salue fier] : Bienvenue, jeune homme, au plus grand instrument du *monde*.
+Pli [montre_haut curieux] : On dirait des cailloux.
+Seraphin [mal coupe gros] : *Des cailloux* ! {soupir} Des *tuyaux*, monsieur. Deux cent douze. Accordés par la mer.
+Seraphin [triste] : Chaque soir, je jouais, et Flanelle s'endormait. Et puis, une nuit, *quelque chose* est entré dans le souffle.
+Seraphin [murmure gros] : _Quelque chose qui ne ferme jamais les yeux._
+Pli [peur] : Un cauchemar ?
+Seraphin [non] : Pire. L'*Insomnie*. Elle s'est assise sur la dernière note, et elle ne veut plus se lever.
+? [effort] Je vais la faire lever.
+	Seraphin [fier] : Voilà qui est bien dit. *Allegro*.
+? [peur] Elle est grande ?
+	Seraphin [reflechit] : Grande… disons. {hum} *Fortissimo*.
+Pli [montre_objet] : J'ai la clé de Ficelle.
+Seraphin [joie ouvre bas] : Do dièse ! {oh} Alors, reculez. *J'ouvre*.
+# Seraphin.101
+Seraphin [montre vers:Orgues] : La porte est ouverte. Souffler, parer, piquer… Vous avez toute la *partition*.
+Seraphin [oui] : Rapportez-moi la dernière note. C'est un *la*.
+# Seraphin.110
+Seraphin [sursaut joie gros] : {oh} Ce *la* ! Vous l'avez ! Vous l'avez *vraiment* !
+Pli [montre_objet fier] : Un peu poussiéreux, mais entier.
+Seraphin [reflechit] : Une berceuse, jeune homme, cela s'*annonce*. Si l'île s'endort sans prévenir, les habitants tomberont du lit.
+Seraphin [montre vers:Event2 ouvre] : Faites la *grande ronde*. Onze cerceaux, tout autour de Flanelle. Quand ils vous verront passer, ils souffleront leurs lampes.
+Pli [effort] : Une dernière tournée !
+Seraphin [salue fier] : *Presto*, facteur !
+# Seraphin.111
+Seraphin [montre vers:Event2] : La ronde n'est pas finie ! De cerceau en cerceau, et *legato*.
+# Seraphin.libre0
+Seraphin [croise soupir] : Les Orgues sont fermées, jeune homme. Revenez avec une *clé*. Ou une clé de *sol*, à la rigueur.
+# Seraphin.libre
+Seraphin [joie] : La note ! {soupir} Allez au promontoire, à l'ouest. Je vous accompagne d'ici. *Pianissimo*.
+# Seraphin.libre12
+Seraphin [salue joie] : Écoutez… Plus *rien*. Le plus beau morceau que j'aie jamais joué.
+
+# Marron.libre
+Marron [salue] : Moi, c'est Marron. J'y vois pas grand-chose, mais j'*écoute* les citrouilles.
+Marron [penche murmure] : _Celle-là, elle ment sur son âge._
+# Marron.libre12
+Marron [joie] : Depuis que l'île dort, elles poussent en *ronflant*. {rire}
+# Marron.citrouille
+Marron [tape] : Dis, le facteur ! J'ai une citrouille pour Girolle. La soupe de ce soir.
+Marron [penche gros] : Elle est mûre. *Très* mûre. Un choc, et c'est de la purée.
+Pli [curieux] : Et si je me fais attaquer ?
+Marron [reflechit] : Alors ce sera une *purée*. {rire} Allez, doucement !
+# Marron.citrouille1
+Marron [montre vers:PNJ_Girolle] : Chez Girolle, au milieu du village. Et pas un coup ! Pas *un* !
+# Marron.puree
+Marron [soupir] : De la purée. {soupir} C'est bon aussi, remarque. Allez, j'en ai une autre.
+# Girolle.citrouillefin
+Girolle [joie gros] : Entière ! {oh} Pas une bosse ! On va pouvoir faire la *soupe*.
+Girolle [montre joie] : Tu es de Flanelle, maintenant, petit. Officiellement. J'ai un *tampon*.
+
+# Cachet.merci
+Cachet [joie] : Du courrier *pour moi* ? {oh} D'habitude, c'est moi qui l'envoie.
+# Bernique.merci
+Bernique [salue gros] : Livré *avant* que je le demande ! Je vais faire voter une médaille.
+# Puce.merci
+Puce [joie_saute] : C'est pour moi ?! C'est pour moi ! {rire} C'est *quoi* ?
+# Toufik.merci
+Toufik [joie] : Pas une goutte d'eau dessus. Tu deviens *bon*, petit.
+# Zephyrine.merci
+Zephyrine [ouvre] : Porté par le vent, je parie. {rire} Merci, mon grand !
+# Lichen.merci
+Lichen [salue] : Oh… _merci_. Pose-le là, sur la mousse. Doucement.
+# Oscar.merci
+Oscar [salue] : À l'heure. À la *seconde*. Je l'écris dans mon journal.
+# Aurore.merci
+Aurore [joie] : Tu as grimpé tout ça pour une lettre ? {rire} Tu es bien un facteur.
+# Girolle.merci
+Girolle [joie gros] : Du courrier à Nuit-Blanche ! {oh} Je l'encadre. Le *timbre* aussi.
+# Tricotin.merci
+Tricotin [compte] : Un colis… *deux* ficelles… Pardon. L'habitude. Merci !
+# Ficelle.merci
+Ficelle [joie_saute] : T'as mis combien de temps ? *Combien* ? Pas mal ! Pas mal.
+# Seraphin.merci
+Seraphin [salue] : Ponctuel comme un métronome. *Bravo*, jeune homme.
+# Marron.merci
+Marron [ecoute] : Attends… ça fait *froutch* quand on secoue. {rire} C'est ce que je voulais !
+
+# cine.traversee
+Pli [effort] : *MONSIEUR L'ÎLE* ! Du courrier !
+Edredon [curieux] : Hmmm… Petit… facteur.
+Pli [joie] : C'est une feuille. Ça dit… « Je n'arrive pas à dormir. »
+Edredon [triste] : Flanelle. Ma petite sœur.
+Edredon : Cent hivers… que je dors. Et elle… qui m'attendait.
+Pli [fier] : Alors on y va ?
+Edredon [joie] : On y va. *Accroche-toi*.
+Pli [peur] : ~Oh. Elle est… grande.~
+Flanelle [triste] : Édredon ? C'est… toi ?
+Edredon [joie] : Donne la patte… petite sœur.
+Cachet [joie] : Et c'est ainsi que l'archipel gagna un pont, une saison… et beaucoup de *courrier*.
+# cine.col
+Girolle [joie] : Ils *tournent* ! Ils tournent, tous les trois !
+Pli [joie] : Le vent… il *tombe* !
+# cine.echarpe
+Pli [effort] : Tenez-vous… bien… *droite* !
+Flanelle [joie] : Oh… C'est… *doux*.
+# cine.orgues
+Seraphin [fier] : *Do dièse* !
+Pli [peur] : ~Ça respire, là-dedans.~
+# cine.insomnie
+Pli [curieux] : Excusez-moi… il faudrait vous lever. C'est pour dormir.
+Pli [peur] : ~D'accord. Restez assise.~
+Pli [effort] : Bon. Cette fois, c'est *moi* qui souffle.
+# cine.berceuse
+Pli [fier] : J'ai retrouvé la note. C'était un *la*.
+Edredon [joie] : Celle de maman. Je la… connais.
+Flanelle [triste] : Et si je m'endors… vous serez encore là ?
+Pli [joie] : Le courrier passe *toujours*.
+Edredon [murmure] : Je te tiens… la patte.
+Flanelle [dort] : Alors… bonne… nuit…
+Cachet [murmure] : Cette nuit-là, pour la première fois depuis cent nuits, personne ne compta les moutons.
+Cachet [joie] : Et le lendemain matin… il y avait du courrier à *livrer*.
+
+// ————— Après l'histoire : la fête, puis la vie de tous les jours
+
+# Cachet.fete
+Cachet [chut murmure gros] : _Pli. Suis-moi au kiosque. Et ne pose *aucune* question._
+Pli [curieux] : Pourquoi ?
+Cachet [soupir coupe] : {soupir} C'était *une question*, ça.
+
+# cine.fete
+Cachet [murmure] : _Garde les yeux fermés… Attends… Attends…_
+Puce [joie] : *SURPRISE* !
+Pli [joie] : {oh} Tout ça… pour *moi* ?
+Bernique [fier] : Pour le facteur de *deux* îles ! J'avais préparé un discours de six pages.
+Cachet [joie] : Il l'a perdu. C'est moi qui l'ai *trié*. {rire}
+Zephyrine [joie] : Souffle, petit ! Et pas trop fort, ta cape est *dressée* !
+Seraphin [fier] : Mesdames, messieurs… un, deux, un deux *trois* !
+Girolle [joie] : Un lampion chacun. Un vœu chacun. Et on *lâche* tout !
+Pli [murmure] : _Bonne nuit, Édredon. Bonne nuit, Flanelle._
+Pli [curieux] : {baille} Oh ? Une lettre… *pour moi* ?
+Cachet [joie] : « Pour Pli. De la part de *tout le monde*. »
+Cachet [joie] : « Tu as porté tous nos mots. Voici le nôtre : *merci*. »
+
+# Cachet.revoir
+Cachet [soupir joie] : {soupir} Quelle fête… J'ai encore des *confettis* dans le chignon.
+? [joie] On la refait ?
+	Cachet [tape joie] : *Vendu* ! Allez, au kiosque !
+? [oui] C'était parfait.
+	Cachet [oui joie] : Ne le dis pas à Bernique. Il voudra refaire son *discours*.
+
+// ————— Les correspondances : une lettre, une réponse, et le village change
+
+# Seraphin.concert_a
+Seraphin [ouvre fier] : Un concert par île, c'est bien. Un concert sur *l'autre* île, c'est mieux.
+Seraphin [soupir] : Seulement, un orgue de voyage, sans vent… c'est une *armoire*.
+Seraphin [montre_objet] : Portez ce mot à Zéphyrine. Elle s'y connaît, en courants d'air.
+# Zephyrine.concert_b
+Zephyrine [lit] : « Chère madame, auriez-vous un peu de *vent* à me prêter ? » {rire} Il est poli, celui-là !
+Zephyrine [montre_haut joie] : Réponds-lui que le vent du kiosque est à lui. Tous les soirs. Je le *règle* moi-même.
+# Seraphin.concert_c
+Seraphin [joie gros] : {oh} *Tous les soirs* ! Vite, mes partitions ! Mes pantoufles !
+Seraphin [reverence fier] : Au kiosque d'Édredon, à la tombée du jour. Je vous garde le *premier rang*.
+
+# Toufik.peche_a
+Toufik [baille] : {baille} Sur ma plage, il y a des vagues. Ça fait du *bruit*, une vague.
+Toufik [reflechit] : Il paraît que Marron connaît un lac qui se tait. Demande-lui, tiens.
+# Marron.peche_b
+Marron [lit] : Je lis pas bien, mais ça *sent* la sieste. {rire} C'est Toufik !
+Marron [oui joie] : Dis-lui de venir au ponton. L'eau y dort, les poissons aussi. Je lui prête mon *parasol*.
+# Toufik.peche_c
+Toufik [sursaut joie] : Un lac qui *dort* ? Avec un *parasol* ?
+Toufik [etire] : J'y vais. Doucement. Je suis déjà arrivé, dans ma tête. {baille}
+
+# Puce.club_a
+Puce [joie_saute joie] : J'ai eu une idée ! La *meilleure* ! Un club de gens qui vont *VITE* !
+Puce [compte] : Dedans il y a moi. {hum} C'est tout.
+Puce [montre_objet] : Donne ça à Ficelle. Mais *cours* ! Sinon ça compte pas !
+# Ficelle.club_b
+Ficelle [lit joie] : « Veux-tu être *aussi* rapide que moi ? » {rire} Elle rigole ? *PLUS* !
+Ficelle [tape] : Dis-lui oui ! Dis-lui qu'on fait une *cabane* ! Dis-lui que c'est moi le *drapeau* !
+# Puce.club_c
+Puce [joie_saute joie gros] : Elle a dit oui ? Elle a dit *OUI* !
+Puce [salue fier] : Toi, t'es membre d'honneur. Le mot de passe, c'est… *zou* !
+
+# Tricotin.tricot_a
+Tricotin [compte] : Mes moutons sont habillés. Flanelle aussi. Il me reste *soixante-dix* pelotes.
+Tricotin [penche murmure] : _Demande à Cachet qui a froid, chez vous. Qu'elle soit précise._
+# Cachet.tricot_b
+Cachet [lit] : « Qui a froid ? » {hum} Personne. À part…
+Cachet [montre_haut joie] : Les *lampadaires* ! Toute la nuit dehors, et pas une plainte. Écris-lui ça !
+# Tricotin.tricot_c
+Tricotin [sursaut] : Des *lampadaires* ?
+Tricotin [reflechit joie] : {hum} Une seule jambe. Pas de manches. C'est du *gâteau*. Va voir, au village !
+
+# Girolle.pont_a
+Girolle [reflechit] : Ce pont n'a jamais été *inauguré*. On marche dessus comme ça, sans ruban, sans rien.
+Girolle [oui] : Porte ma proposition à Bernique. Entre maires, on se *comprend*.
+# Bernique.pont_b
+Bernique [lit fier] : « Cher confrère… » {oh} *Confrère* ! Elle a écrit confrère !
+Bernique [ouvre joie] : Il faut une arche ! Deux arches ! Avec des *fleurs* ! Et mon nom en pet… non. *Pas* mon nom.
+# Girolle.pont_c
+Girolle [rit joie] : Deux arches, des fleurs, et *pas* son nom ? Il a dû beaucoup souffrir.
+Girolle [salue fier] : Alors c'est dit. Je le déclare *ouvert*. Il l'était déjà, mais maintenant, c'est officiel.
+
+# Lichen.echecs_a
+Lichen [croise] : {grr} Je joue aux échecs tout seul. Je *perds* tout le temps.
+Lichen [regarde_ailleurs murmure] : _Le hibou, là-haut. Il doit savoir jouer. Je demande ça comme ça._
+# Oscar.echecs_b
+Oscar [lit] : « Viens. Ou pas. » {hum} C'est l'invitation la plus *chaleureuse* que j'aie reçue.
+Oscar [compte joie] : J'accepte. J'ai calculé *quarante* coups d'avance. Et le goûter.
+# Lichen.echecs_c
+Lichen [sursaut] : Il vient ? *Aujourd'hui* ? {grr} J'ai rien rangé.
+Lichen [regarde_ailleurs joie] : …J'ai fait une table. Au cas où. *Merci*, facteur.
+
+# Aurore.soleils_a
+Aurore [soupir] : Un phare, c'est gris au pied. La nuit, personne ne le voit. Moi, si.
+Aurore [montre vers:PNJ_Marron] : Marron fait pousser des lunes orange. Saurait-il faire pousser des *soleils* ?
+# Marron.soleils_b
+Marron [lit joie] : Des soleils ? J'ai *ça* ! Des graines qui se tournent toutes seules.
+Marron [ecoute] : Elles disent que l'air de la mer leur ira bien. Tiens, tout le *sachet*.
+# Aurore.soleils_c
+Aurore [joie gros] : {oh} Elles ont poussé *pendant que tu montais* ?
+Aurore [admire] : Le jour, elles regarderont le soleil. La nuit… elles regarderont *ma lampe*.
+
+// ————— La nuit, on toque
+
+# Cachet.toque
+Cachet [baille] : {baille} Le courrier ferme à *huit heures*, jeune homme. Même pour le facteur.
+# Bernique.toque
+Bernique [sursaut coupe] : Une urgence ? Un scandale ? {baille} Ah. C'est toi. *Bonne nuit*.
+# Zephyrine.toque
+Zephyrine [baille] : {baille} Le vent dort. Moi aussi. *Presque*.
+# Toufik.toque
+Toufik [dort] : {ronfle} …Hein ? Non non, je dormais *pas*. {ronfle}
+# Lichen.toque
+Lichen [croise] : {grr} Il est tard. {soupir} …Tu veux une *tisane* ? Non ? Tant mieux.
+# Puce.toque
+Puce [murmure joie] : _Chuuut ! Je suis censée *dormir* ! T'as vu les étoiles ?_
+# Girolle.toque
+Girolle [baille joie] : {baille} Tu te rends compte ? On me *réveille*. Ça faisait cent nuits que ça n'arrivait plus !
+# Tricotin.toque
+Tricotin [murmure compte] : _Mille deux cent un moutons… Zut. J'ai *perdu* le compte._
+# Ficelle.toque
+Ficelle [baille] : {baille} Demain, on dort *plus vite*. Comme ça, on se lève avant !
+# Seraphin.toque
+Seraphin [chut murmure] : _La nuit joue un silence en si bémol. Ne l'interrompons pas._
+# Marron.toque
+Marron [ecoute] : J'avais entendu tes pas depuis le *pont*. {baille} Bonne nuit, facteur.
+
+// ————— Ce qu'ils ont vu
+
+# Cachet.v_pluie
+Cachet [montre_haut] : Une averse ? Range tes lettres *sous* la cape. Et toi aussi, tiens.
+# Bernique.v_pluie
+Bernique [cache] : Je suis très bien là-dedans. C'est une carapace *avec vue*.
+# Zephyrine.v_pluie
+Zephyrine [montre_haut joie] : Cinq minutes, pas plus. Je l'ai *dit* au nuage.
+# Lichen.v_pluie
+Lichen [soupir joie] : Enfin un peu de calme. *Tout le monde* est rentré.
+# Puce.v_pluie
+Puce [joie_saute joie] : Celle-là, elle est *PROFONDE* ! Saute dedans ! *Saute* !
+# Ficelle.v_pluie
+Ficelle [joie_saute] : Je passe *entre* les gouttes ! {rire} Bon. Pas *toutes*.
+# Seraphin.v_pluie
+Seraphin [ecoute] : Écoutez les toits… Do, mi, do, mi. La pluie révise ses *gammes*.
+# Tricotin.v_pluie
+Tricotin [soupir] : La laine mouillée, ça *rétrécit*. Et le mouton dedans, il est vexé.
+# Cachet.v_arc
+Cachet [admire] : Il faudra qu'on m'explique qui *livre* ça.
+# Bernique.v_arc
+Bernique [fier ouvre] : Un pont sans pattes, et *sans permis*. Je laisse passer. Il est joli.
+# Puce.v_arc
+Puce [montre_haut joie] : C'est un *toboggan* ! Tu crois que ta cape glisse dessus ?
+# Girolle.v_arc
+Girolle [admire joie] : Cent nuits sans en voir un seul. Laisse-moi *regarder*, petit.
+# Zephyrine.v_vent
+Zephyrine [ecoute joie] : Tu le sens ? Il pousse vers l'est. Ouvre ta cape, il *t'emmène* !
+# Bernique.v_vent
+Bernique [effort] : Mon chapeau est *vissé*. J'ai appris de mes erreurs.
+# Ficelle.v_vent
+Ficelle [joie] : Vent dans le dos, je bats *tout le monde*. Vent de face, c'est l'échauffement.
+# Puce.v_glissade
+Puce [joie_saute joie] : Je t'ai vu ! Sur les *FESSES* ! Tout en bas ! Encore !
+# Cachet.v_glissade
+Cachet [croise] : Une cape de facteur, *en luge*. {soupir} De mon temps, on utilisait le sac.
+# Ficelle.v_glissade
+Ficelle [tape joie] : Le grand toboggan ? Je le fais en *deux* secondes. Bon. En tombant.
+# Bernique.v_glissade
+Bernique [reflechit] : Glisser assis… Moi, j'appelle ça *circuler dignement*.
+# Girolle.v_glissade
+Girolle [rit] : Tu as traversé ma place assis sur ta cape. Un *arrêté* est à l'étude. {rire}
+# Ficelle.v_course
+Ficelle [salue joie] : J'ai chronométré. T'es *presque* moi !
+# Cachet.v_course
+Cachet [oui fier] : Joli temps. J'ai sorti mon chronomètre. Il a *rougi*.
+# Puce.v_course
+Puce [joie] : Quand je serai grande, je serai *toi*. Mais en plus petit.
+# Zephyrine.v_course
+Zephyrine [rit joie] : Tu passes si vite que mes ailes *tournent* toutes seules !
+# Lichen.v_mouton
+Lichen [regarde_ailleurs] : Je t'ai vu avec le mouton. {hum} Il est doux ? Je demande pas pour *moi*.
+# Tricotin.v_mouton
+Tricotin [joie] : Tu les caresses dans le bon sens. Ça se voit au *tricot*.
+# Puce.v_mouton
+Puce [joie] : Le mouton, il a fait *mèèè* ! Ça veut dire « encore ».
+# Cachet.v_veillee
+Cachet [penche joie] : Alors, cette veillée ? On m'a dit qu'il y avait des *histoires*. Et des monstres.
+# Seraphin.v_veillee
+Seraphin [oui] : Un feu, une étape, un feu. Les veillées ont un *excellent* tempo.
+# Lichen.v_veillee
+Lichen [croise] : Descendre sous la colline pour s'amuser. {grr} …C'était *bien* ?
+# Cachet.v_tenue
+Cachet [curieux joie] : Tiens, on a changé de tenue ? Très chic. Le sac est *toujours* réglementaire.
+# Bernique.v_tenue
+Bernique [salue fier] : Quelle allure ! On dirait *moi*, plus jeune. Et plus mince. Et roux.
+# Puce.v_tenue
+Puce [joie_saute] : Trop *BEAU* ! Tu me le prêtes ? Dis oui ! Dis oui !
+# Girolle.v_tenue
+Girolle [oui joie] : Joli costume. Chez nous, l'élégance est *obligatoire*. Depuis ce matin.
+# Seraphin.v_tenue
+Seraphin [reverence] : Monsieur est *superbe*. On dirait un entracte.
+# Tricotin.v_tenue
+Tricotin [penche] : {hum} Belles coutures. Mais ça *manque* de laine.
+# Marron.v_glissade
+Marron [ecoute joie] : *Zzzzou*… C'était toi, ça ? J'ai cru qu'une citrouille s'échappait.
+# Toufik.v_glissade
+Toufik [admire] : Avancer *assis*. {soupir} Pourquoi j'y ai jamais pensé ?
+# Aurore.v_course
+Aurore [montre] : D'ici, on aurait dit une *étincelle*. Tu as fait le tour en un clin d'œil.
+# Oscar.v_course
+Oscar [compte] : Vitesse mesurée : *élevée*. {hum} Très élevée. Je recalcule.
+
+// ————— Cache-cache, et ce qu'on dit après un câlin
+
+# Puce.cache
+Puce [joie_saute joie] : Pli ! Pli ! On joue à *cache-cache* ?
+Puce [penche murmure gros] : Je suis la meilleure. Personne ne me trouve. Même quand personne ne me cherche.
+? [joie oui] D'accord ! Je compte jusqu'à trois.
+	Puce [joie_saute joie coupe] : Ferme les yeux ! *Ferme les yeux* !
+? [hausse] Pas maintenant, j'ai du courrier.
+	Puce [soupir] : Pfff. Le courrier, il se cache *jamais*, lui.
+# Puce.cache2
+Puce [curieux joie] : Une revanche ? J'ai une cachette *secrète* !
+? [joie oui] Une minute, top chrono !
+	Puce [joie_saute joie] : Tricherie *interdite* ! Ferme les yeux !
+? [hausse] Plus tard, promis.
+	Puce [hausse] : Promis, c'est promis. Je *note*.
+# Cachet.v_calin
+Cachet [penche joie] : On me dit que tu distribues des *câlins*. C'est affranchi, ça ?
+# Bernique.v_calin
+Bernique [regarde_ailleurs murmure] : Au sujet du câlin… la mairie n'est pas *contre* une seconde édition.
+# Lichen.v_calin
+Lichen [croise] : Ne t'habitue pas. {hum} …Demain, à la même heure ?
+# Puce.v_calin
+Puce [joie_saute joie] : Tes câlins, ils sentent la *poste* !

@@ -1,0 +1,19 @@
+L'univers du Voyage de Pli
+Copyright (c) 2026 Nohan
+
+Les personnages, leurs noms, l'histoire et les dialogues, les modèles, les images,
+les musiques, les sons, les voix, le titre et la police Pliure sont mis à disposition
+selon les termes de la licence Creative Commons
+Attribution - Pas d'Utilisation Commerciale - Partage dans les Mêmes Conditions 4.0
+International (CC BY-NC-SA 4.0).
+
+En clair, tu peux les partager et les transformer, à trois conditions :
+- citer « Le Voyage de Pli, de Nohan » ;
+- ne pas en faire un usage commercial ;
+- partager ce que tu en fais sous la même licence.
+
+Résumé : https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr
+Texte complet, seul à faire foi : https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.fr
+
+Exception : la police Baloo 2 (jeu/polices/Baloo2.ttf) n'appartient pas à ce jeu.
+Elle est sous licence SIL Open Font License 1.1, jointe dans jeu/polices/Baloo2-OFL.txt.

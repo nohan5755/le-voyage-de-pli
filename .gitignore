@@ -1,0 +1,8 @@
+atelier/venv/
+jeu/.godot/
+captures/
+*.app/
+.DS_Store
+__pycache__/
+*.blend1
+telechargements/
